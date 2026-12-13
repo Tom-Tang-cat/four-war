@@ -1,0 +1,3358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四方领土战 · 4人像素领土战争</title>
+<style>
+:root{
+  --bg:#0b0e18;
+  --bg2:#121729;
+  --panel:#171d31;
+  --panel2:#202844;
+  --panel3:#0f1424;
+  --ink:#f0eedf;
+  --muted:#98a2bd;
+  --line:#3a4364;
+  --black:#05070e;
+  --blue:#4c86e0;
+  --red:#e05d55;
+  --green:#58b06a;
+  --yellow:#d9ab3f;
+  --gold:#e8c14a;
+  --danger:#ff6b6b;
+  --ok:#7ddc8a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Consolas","Courier New","Microsoft YaHei",monospace;
+  font-size:14px;
+  line-height:1.55;
+  overflow:hidden;
+  -webkit-font-smoothing:none;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px),
+    radial-gradient(ellipse at 50% 0%,rgba(76,134,224,.12),transparent 62%),
+    radial-gradient(ellipse at 50% 110%,rgba(224,93,85,.08),transparent 55%);
+  background-size:32px 32px,32px 32px,100% 100%,100% 100%;
+  z-index:0;
+}
+button{font-family:inherit;font-size:inherit;color:inherit}
+canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-rendering:crisp-edges}
+.hidden{display:none!important}
+.tiny{font-size:10px;color:var(--muted);font-weight:400;letter-spacing:.5px}
+.muted{color:var(--muted)}
+.gold{color:var(--gold)}
+.ok{color:var(--ok)}
+.danger{color:var(--danger)}
+#app{height:100%;height:100dvh;display:flex;flex-direction:column;min-height:0}
+.screen{position:relative;z-index:1;width:100%;flex:1;min-height:0;display:none;flex-direction:column}
+.screen.active{display:flex}
+
+/* ---------- 通用像素按钮 ---------- */
+.pbtn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:9px 16px;
+  background:var(--panel2);
+  color:var(--ink);
+  border:3px solid var(--black);
+  box-shadow:4px 4px 0 rgba(0,0,0,.65);
+  cursor:pointer;
+  user-select:none;
+  white-space:nowrap;
+  text-align:center;
+  line-height:1.2;
+  transition:background .08s linear,transform .06s linear,box-shadow .06s linear;
+}
+.pbtn:hover{background:#2a3458;transform:translate(-1px,-1px);box-shadow:5px 5px 0 rgba(0,0,0,.65)}
+.pbtn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 rgba(0,0,0,.65)}
+.pbtn:disabled{opacity:.38;cursor:not-allowed;transform:none;box-shadow:2px 2px 0 rgba(0,0,0,.5);background:#1a2033}
+.pbtn.primary{background:#2b4a86;border-color:#05070e;color:#fff}
+.pbtn.primary:hover{background:#355da8}
+.pbtn:focus-visible,.mini-btn:focus-visible,.build-btn:focus-visible,.size-card:focus-visible,.choice-card:focus-visible,.seg button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.map-input:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-color:var(--gold)}
+.pbtn.gold-btn{background:#4b3c17;color:#ffe9a8;border-color:#05070e}
+.pbtn.gold-btn:hover{background:#604d1c}
+.pbtn.danger-btn{background:#5a2528;color:#ffd6d6}
+.pbtn.danger-btn:hover{background:#743034}
+.pbtn.small{padding:5px 10px;font-size:12px;box-shadow:3px 3px 0 rgba(0,0,0,.65)}
+.pbtn.big{padding:14px 22px;font-size:18px;box-shadow:5px 5px 0 rgba(0,0,0,.7);letter-spacing:2px}
+.pbtn.wide{width:100%}
+
+/* ---------- 主菜单 ---------- */
+#screen-menu{justify-content:flex-start;align-items:center;overflow:auto}
+.menu-deco{position:absolute;inset:auto 0 0 0;height:180px;display:flex;flex-direction:column;pointer-events:none;opacity:.55}
+.deco-row{display:flex;flex:1}
+.deco-row i{flex:1;border-top:2px solid rgba(0,0,0,.4);border-right:2px solid rgba(0,0,0,.2)}
+.menu-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;padding:30px 20px;max-width:760px;text-align:center;margin:auto}
+.kicker{font-size:12px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;border:2px solid #3b3116;padding:4px 12px;background:#171307}
+.game-title{
+  margin:8px 0 0;
+  font-size:clamp(46px,9vw,92px);
+  line-height:.92;
+  letter-spacing:6px;
+  color:#f6f2df;
+  text-shadow:4px 4px 0 #05070e,8px 8px 0 #18203a,10px 10px 0 rgba(0,0,0,.4);
+}
+.game-title span{color:var(--gold);text-shadow:4px 4px 0 #05070e,8px 8px 0 #3a2b0c,10px 10px 0 rgba(0,0,0,.4)}
+.menu-sub{color:#c7cce0;font-size:14px;letter-spacing:4px;margin:6px 0 18px}
+.menu-buttons{display:flex;flex-direction:column;gap:12px;width:min(360px,86vw)}
+.menu-foot{margin-top:18px;color:var(--muted);font-size:11px;letter-spacing:1px}
+.menu-tiles{display:flex;gap:4px;margin-top:16px}
+.menu-tiles i{width:22px;height:22px;border:2px solid var(--black);display:inline-block}
+
+/* ---------- 设置 ---------- */
+#screen-setup{overflow:auto}
+.setup-head{display:flex;align-items:center;gap:14px;padding:16px 22px;border-bottom:3px solid var(--black);background:rgba(18,23,41,.92);position:sticky;top:0;z-index:3}
+.setup-head h2{margin:0;font-size:22px;letter-spacing:3px;color:var(--gold);text-shadow:2px 2px 0 #000}
+.setup-head-right{margin-left:auto;color:var(--muted);font-size:12px}
+.setup-body{width:min(1000px,100%);margin:0 auto;padding:22px;display:grid;grid-template-columns:1fr 1.2fr;gap:16px}
+.setup-card{background:var(--panel);border:3px solid var(--black);box-shadow:6px 6px 0 rgba(0,0,0,.55);padding:16px;min-width:0}
+.setup-card h3{margin:0 0 12px;font-size:15px;letter-spacing:2px;color:var(--gold);border-bottom:2px solid var(--line);padding-bottom:8px}
+.size-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.map-custom{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.map-field{display:flex;align-items:center;gap:7px;background:var(--panel3);border:2px solid var(--line);padding:6px 9px;font-size:12px;color:var(--muted)}
+.map-input{width:62px;background:#0a0d17;border:2px solid var(--line);color:var(--ink);font:inherit;font-size:18px;font-weight:700;text-align:center;padding:3px 2px}
+.map-input:focus{outline:none;border-color:var(--gold)}
+.map-x{color:var(--muted);font-size:16px}
+.preset-label{font-size:10px;color:var(--muted);letter-spacing:2px;margin:2px 0 6px}
+.size-card{background:var(--panel3);border:3px solid var(--line);padding:10px 6px;cursor:pointer;text-align:center;transition:background .08s,border-color .08s}
+.size-card:hover{background:#1c2440}
+.size-card.sel{border-color:var(--gold);background:#2a2410;box-shadow:0 0 0 2px #5a4a1c inset}
+.size-num{font-size:22px;font-weight:700;letter-spacing:1px}
+.size-time{font-size:10px;color:var(--muted);margin-top:2px}
+.size-desc{font-size:11px;color:#c4c9dd;margin-top:6px}
+.hint{font-size:12px;color:var(--muted);line-height:1.6}
+.hint.small{font-size:11px}
+.quick-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.seat-list{display:flex;flex-direction:column;gap:8px}
+.seat-row{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:10px;background:var(--panel3);border:2px solid #2c3553;padding:8px 10px}
+.seat-row.eliminated{opacity:.5}
+.seat-swatch{width:16px;height:16px;border:2px solid var(--black)}
+.seat-name{font-weight:700;letter-spacing:1px;white-space:nowrap}
+.seat-sub{font-size:10px;color:var(--muted);margin-left:6px}
+.seg{display:flex;border:2px solid var(--black);background:#0a0d17}
+.seg button{background:transparent;border:0;padding:5px 10px;color:var(--muted);cursor:pointer;font-size:12px}
+.seg button.on{background:#31406a;color:#fff}
+.seat-row select{background:#0d1220;color:var(--ink);border:2px solid var(--line);padding:5px 6px;font-family:inherit;font-size:12px}
+.setup-start{grid-column:1 / -1;display:flex;flex-direction:column;gap:12px;align-items:stretch}
+#setup-note{text-align:center}
+
+/* ---------- 游戏顶栏 ---------- */
+#screen-game{padding:8px 10px 10px;gap:8px;overflow:hidden;min-height:0}
+.game-head{display:flex;align-items:center;gap:14px;min-height:34px;flex-wrap:wrap;flex:0 0 auto}
+.game-brand{font-size:18px;font-weight:700;letter-spacing:3px;color:var(--gold);text-shadow:2px 2px 0 #000;white-space:nowrap}
+.game-brand .tiny{margin-left:6px}
+.head-status{color:#d7dbea;font-size:12px;letter-spacing:1px;border-left:2px solid var(--line);padding-left:12px}
+.head-status .dot{color:var(--line);margin:0 6px}
+.head-btns{margin-left:auto;display:flex;gap:8px}
+#players-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;flex:0 0 auto}
+.pcard{position:relative;background:var(--panel);border:3px solid var(--black);box-shadow:3px 3px 0 rgba(0,0,0,.5);padding:6px 8px;min-width:0;cursor:pointer}
+.pcard .pc-top{display:flex;align-items:center;gap:6px;min-width:0}
+.pcard .swatch{width:12px;height:12px;border:2px solid var(--black);flex:0 0 auto}
+.pcard .pname{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard .ptag{font-size:9px;color:var(--muted);margin-left:auto;white-space:nowrap}
+.pcard .pstats{display:flex;gap:9px;flex-wrap:wrap;font-size:10.5px;color:#c0c6da;margin-top:3px;white-space:nowrap}
+.pcard .pstats b{color:#fff;font-weight:700}
+.pcard.active{background:#252d4b;outline:2px solid var(--gold);outline-offset:-2px}
+.pcard.dead{opacity:.42;filter:grayscale(1)}
+.pcard:hover{background:#222b49}
+
+/* ---------- 主区域 ---------- */
+.game-main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:10px;flex:1;min-height:0}
+.board-col{display:flex;flex-direction:column;gap:6px;min-width:0;min-height:0}
+#board-wrap{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#0c1020;border:4px solid var(--black);box-shadow:inset 0 0 0 2px #252e4b,6px 6px 0 rgba(0,0,0,.5);overflow:hidden;padding:4px}
+#board-wrap::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:24px 24px;pointer-events:none}
+#board{cursor:crosshair;display:block;position:relative;z-index:1;box-shadow:0 0 0 2px #000}
+#board-hint{position:absolute;z-index:5;pointer-events:none;background:#0a0d18;border:2px solid var(--gold);padding:4px 7px;font-size:11px;color:#f4f0dc;white-space:nowrap;box-shadow:3px 3px 0 #000}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:10.5px;color:var(--muted);padding:0 2px}
+.legend .lg{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.legend i{width:9px;height:9px;display:inline-block;border:1px solid #000}
+.legend i.b{background:var(--blue)} .legend i.r{background:var(--red)} .legend i.g{background:var(--green)} .legend i.y{background:var(--yellow)} .legend i.n{background:#555f78}
+.legend i.move{background:none;border:2px solid #58b06a} .legend i.take{background:none;border:2px solid #4cc7c7} .legend i.annex{background:none;border:2px solid var(--gold)} .legend i.atk{background:none;border:2px solid #ff6b6b}
+.side-panel{display:flex;flex-direction:column;gap:8px;min-height:0;overflow:auto;padding-right:2px}
+.panel{background:var(--panel);border:3px solid var(--black);box-shadow:4px 4px 0 rgba(0,0,0,.5);padding:10px;min-width:0}
+.panel-title{font-size:11px;letter-spacing:2px;color:var(--gold);border-bottom:2px solid var(--line);padding-bottom:6px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.panel-title .tiny{margin-left:auto}
+#cell-panel{min-height:170px}
+.cell-coord{font-size:18px;font-weight:700;color:#fff;letter-spacing:1px}
+.cell-owner{font-size:12px;margin-top:2px}
+.cell-troops{font-size:26px;font-weight:700;color:var(--gold);line-height:1.1;margin:6px 0 0}
+.cell-building{font-size:12px;color:#d7dbea;margin-top:4px}
+.cell-note{font-size:11px;color:var(--muted);margin-top:4px}
+.action-list{display:flex;flex-direction:column;gap:5px;margin-top:8px;max-height:180px;overflow:auto}
+.target-row{display:flex;align-items:center;gap:6px;background:#0f1424;border:2px solid #2d3657;padding:4px 6px;font-size:11.5px}
+.target-row .tr-main{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.target-row .tr-troops{font-weight:700;color:#fff}
+.mini-btn{background:#26345a;border:2px solid #05070e;padding:3px 7px;cursor:pointer;font-size:11px;white-space:nowrap;box-shadow:2px 2px 0 #000}
+.mini-btn:hover{background:#334574}
+.mini-btn:disabled{opacity:.35;cursor:not-allowed}
+.mini-btn.atk{background:#5a2528}.mini-btn.atk:hover{background:#743034}
+.mini-btn.annex{background:#4b3c17;color:#ffe9a8}.mini-btn.annex:hover{background:#604d1c}
+.mini-btn.build{background:#244530}.mini-btn.build:hover{background:#2f5c40}
+.build-title{font-size:11px;color:var(--muted);margin-top:8px}
+.build-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
+.build-btn{text-align:left;background:#142034;border:2px solid #31406a;padding:5px 7px;cursor:pointer;font-size:11px}
+.build-btn:hover{background:#1d2d4a}
+.build-btn.disabled{opacity:.4;cursor:not-allowed}
+.build-btn b{display:block;font-size:12px;color:#fff}
+.build-btn span{color:var(--muted);font-size:10px}
+.log-panel{flex:1;display:flex;flex-direction:column;min-height:90px;overflow:hidden}
+#log-list{overflow:auto;font-size:11px;line-height:1.55;flex:1;min-height:60px;max-height:30vh;padding-right:2px}
+.log-line{padding:3px 0;border-bottom:1px dotted #2b3452;color:#c9cede}
+.log-line .tag{font-size:9px;color:var(--muted);margin-right:4px}
+.log-line.hl{color:#ffe9a8}
+.log-line .seat{font-weight:700}
+.end-turn{flex:0 0 auto;font-size:16px;letter-spacing:3px;width:100%}
+.end-turn.pulse{animation:epulse 1.4s ease-in-out infinite}
+@keyframes epulse{0%,100%{box-shadow:4px 4px 0 #000,0 0 0 0 rgba(232,193,74,.35)}50%{box-shadow:4px 4px 0 #000,0 0 0 5px rgba(232,193,74,.08)}}
+.spectator{position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:40;background:#40161a;border:3px solid #ffd6d6;color:#ffe3e3;padding:6px 14px;font-size:12px;letter-spacing:1px;box-shadow:4px 4px 0 #000}
+
+/* ---------- 教程条 ---------- */
+.tutorial-strip{background:#201a0d;border:3px solid #5b4a1c;box-shadow:4px 4px 0 rgba(0,0,0,.55);padding:8px 10px;display:flex;flex-direction:column;gap:3px;max-height:200px;overflow:auto;flex:0 0 auto}
+.tut-head{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--gold)}
+.tut-head strong{color:#ffe9a8;font-size:12.5px}
+.tut-text{font-size:12px;color:#e7e2ce;line-height:1.5}
+.tut-hint{font-size:11px;color:#b7a36b}
+.tut-actions{display:flex;gap:6px;justify-content:flex-end;margin-top:2px}
+
+/* ---------- 弹窗 / 提示 ---------- */
+.overlay{position:fixed;inset:0;z-index:60;background:rgba(4,6,12,.82);display:none;align-items:center;justify-content:center;padding:16px}
+.overlay.open{display:flex}
+.overlay-box{background:var(--panel);border:4px solid var(--black);box-shadow:8px 8px 0 rgba(0,0,0,.7);width:min(560px,100%);max-height:92vh;overflow:auto;padding:16px;position:relative}
+.overlay-box.wide{width:min(760px,100%)}
+.overlay-box.narrow{width:min(420px,100%)}
+.modal-title{font-size:17px;letter-spacing:2px;color:var(--gold);border-bottom:3px solid var(--line);padding-bottom:8px;margin:0 0 10px;text-shadow:2px 2px 0 #000}
+.modal-sub{font-size:11px;color:var(--muted);margin-top:-4px;margin-bottom:8px}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:14px}
+.rowline{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dotted #2b3452;font-size:12px}
+.rowline b{color:#fff}
+.preview-box{background:#0d1424;border:2px solid #2c3654;padding:8px;margin:8px 0;font-size:12px;line-height:1.7}
+.preview-box .big{font-size:18px;font-weight:700;color:var(--gold)}
+.warn{background:#2a1416;border-left:4px solid var(--danger);padding:6px 8px;color:#ffd2d2;font-size:11.5px;margin:6px 0}
+.info{background:#0d1c2c;border-left:4px solid var(--blue);padding:6px 8px;color:#cfe2ff;font-size:11.5px;margin:6px 0}
+.range-wrap{display:flex;align-items:center;gap:8px;margin:10px 0}
+.range-wrap input[type=range]{flex:1;accent-color:var(--gold);height:22px;cursor:pointer}
+.range-val{width:54px;text-align:right;font-size:18px;font-weight:700;color:var(--gold)}
+.quick-pcts{display:flex;gap:6px;margin:6px 0 4px}
+.quick-pcts button{flex:1}
+.choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.choice-card{background:#101a2c;border:3px solid #31406a;padding:8px;cursor:pointer;text-align:center;transition:background .08s,border-color .08s}
+.choice-card:hover{background:#1a2944;border-color:#5570a8}
+.choice-card.sel{border-color:var(--gold);background:#2a2410}
+.choice-card.disabled{opacity:.42;cursor:not-allowed}
+.choice-card .cc-name{font-weight:700;font-size:13px;color:#fff}
+.choice-card .cc-cost{color:var(--gold);font-size:12px;margin:2px 0}
+.choice-card .cc-desc{font-size:10.5px;color:var(--muted);line-height:1.4}
+.choice-card .cc-build{font-size:10px;color:#9ec5ff;margin-top:3px}
+#toast-root{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none}
+.toast{background:#0d1120;border:2px solid var(--gold);color:#ffe9a8;padding:6px 14px;font-size:12px;box-shadow:4px 4px 0 #000;animation:toastin .16s ease-out}
+.toast.err{border-color:var(--danger);color:#ffd2d2}
+@keyframes toastin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- 说明书 ---------- */
+.manual-box{width:min(960px,100%);max-height:92vh;overflow:auto;padding:20px 24px}
+.manual-head{display:flex;align-items:center;gap:10px;border-bottom:4px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.manual-head h2{margin:0;font-size:26px;letter-spacing:4px;color:var(--gold);text-shadow:3px 3px 0 #000}
+.manual-head .tiny{margin-left:auto}
+.manual-toc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 16px}
+.manual-toc a{color:#bcd0ff;font-size:11px;text-decoration:none;border:1px solid #33405f;padding:2px 7px;background:#0d1422}
+.manual-toc a:hover{border-color:var(--gold);color:#ffe9a8}
+.manual-box h3{font-size:15px;letter-spacing:2px;color:#ffe9a8;margin:20px 0 6px;border-left:5px solid var(--gold);padding-left:8px}
+.manual-box h4{font-size:12.5px;color:#d8dcea;margin:12px 0 4px}
+.manual-box p,.manual-box li{font-size:12px;color:#ced3e3;line-height:1.75}
+.manual-box ul{padding-left:20px;margin:4px 0}
+.manual-box li{margin:2px 0}
+.manual-box table{width:100%;border-collapse:collapse;margin:8px 0;font-size:11.5px}
+.manual-box th,.manual-box td{border:1px solid #364161;padding:5px 7px;text-align:left;vertical-align:top}
+.manual-box th{background:#202a45;color:#ffe9a8;font-weight:700}
+.manual-box td b{color:#fff}
+.manual-note{background:#0e1b2b;border:2px solid #2c4262;padding:8px 10px;margin:10px 0;font-size:11.5px;color:#cfe2ff}
+.manual-close-row{display:flex;justify-content:flex-end;margin-top:16px;position:sticky;bottom:-20px;background:linear-gradient(transparent,var(--panel) 30%);padding:12px 0 2px}
+
+/* ---------- 结算 ---------- */
+.result-win{text-align:center;padding:6px 0 4px}
+.result-win .crown{font-size:34px;line-height:1}
+.result-win .win-name{font-size:28px;font-weight:700;letter-spacing:3px;text-shadow:3px 3px 0 #000;margin:2px 0}
+.result-win .win-sub{color:var(--muted);font-size:12px;letter-spacing:2px}
+.result-table-wrap{width:100%;overflow-x:auto;margin-top:10px}
+.result-table{width:100%;min-width:430px;border-collapse:collapse;font-size:11.5px;margin-top:0}
+.result-table th,.result-table td{border:1px solid #333e5e;padding:4px 6px;text-align:left}
+.result-table th{background:#202a45;color:#ffe9a8}
+.result-table tr.dead td{opacity:.55;text-decoration:line-through}
+.result-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+
+/* ---------- 传屏/回合开始 ---------- */
+.pass-box{text-align:center}
+.pass-swatch{width:46px;height:46px;border:4px solid #05070e;margin:0 auto 8px;box-shadow:4px 4px 0 #000}
+.pass-name{font-size:26px;font-weight:700;letter-spacing:3px;margin:4px 0;text-shadow:3px 3px 0 #000}
+.pass-sub{font-size:12px;color:var(--muted);margin-bottom:8px}
+.pass-stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;font-size:12px;color:#d8dcea;margin:10px 0}
+.pass-stats b{color:#fff}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .pbtn:hover{transform:none}
+}
+
+@media (max-width:980px){
+  #screen-game{overflow:auto;min-height:0}
+  .game-main{grid-template-columns:1fr;flex:none}
+  .board-col{min-height:auto}
+  #board-wrap{min-height:300px;flex:none}
+  .side-panel{display:grid;grid-template-columns:1fr 1fr;overflow:visible;align-items:start}
+  .log-panel{min-height:160px}
+  #cell-panel{grid-row:span 2}
+  .end-turn{grid-column:1 / -1}
+  #players-bar{grid-template-columns:repeat(2,1fr)}
+  .setup-body{grid-template-columns:1fr;padding:14px}
+  .manual-box{padding:14px}
+}
+@media (max-height:560px){
+  .menu-inner{padding:10px 16px;gap:3px}
+  .kicker{font-size:10px;padding:2px 8px}
+  .game-title{font-size:clamp(30px,6.5vw,44px);letter-spacing:3px;margin-top:2px}
+  .menu-sub{font-size:11px;letter-spacing:2px;margin:2px 0 6px}
+  .menu-buttons{gap:6px}
+  .pbtn.big{padding:7px 14px;font-size:14px;letter-spacing:1px}
+  .menu-foot{margin-top:6px;font-size:10px}
+  .menu-tiles{margin-top:4px}
+  .menu-tiles i{width:16px;height:16px}
+}
+@media (max-height:520px) and (min-width:600px){
+  .menu-inner{gap:2px}
+  .menu-buttons{flex-direction:row;width:auto;gap:8px}
+  .menu-buttons .pbtn{min-width:150px}
+}
+
+@media (max-width:600px){
+  .game-head{gap:6px}
+  .setup-head{padding:10px 12px;gap:8px}
+  .setup-head h2{font-size:16px;letter-spacing:1px;white-space:nowrap}
+  .setup-head-right{display:none}
+  .game-brand{font-size:14px;letter-spacing:1px}
+  .head-status{font-size:10.5px;padding-left:6px}
+  .head-btns .pbtn{padding:3px 6px;font-size:10px}
+  .pcard{padding:4px 5px}
+  .pcard .pstats{gap:6px;font-size:9.5px}
+  .pcard .ptag{font-size:8px}
+  .game-main{gap:6px}
+  .side-panel{display:flex;flex-direction:column}
+  .legend{font-size:9.5px;gap:6px}
+  .tutorial-strip{max-height:230px}
+  .result-table{font-size:9.5px;min-width:0}
+  .result-table th,.result-table td{padding:2px 3px;white-space:nowrap}
+  .choice-grid{grid-template-columns:1fr}
+  .menu-sub{letter-spacing:2px;font-size:12px}
+  .setup-head{padding:10px 12px}
+  .setup-head h2{font-size:17px}
+  .setup-body{padding:10px}
+  .size-grid{gap:6px}
+  .seat-row{grid-template-columns:auto 1fr;row-gap:4px}
+  .seat-row .seg{grid-column:2}
+  .seat-row select{grid-column:2}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <section class="screen active" id="screen-menu">
+    <div class="menu-deco" aria-hidden="true">
+      <div class="deco-row"><i style="background:#20304f"></i><i style="background:#2c2233"></i><i style="background:#24382c"></i><i style="background:#3a3220"></i></div>
+      <div class="deco-row"><i style="background:#31405f"></i><i style="background:#4a2c30"></i><i style="background:#2c4a36"></i><i style="background:#4a3d22"></i></div>
+      <div class="deco-row"><i style="background:#4c86e0"></i><i style="background:#e05d55"></i><i style="background:#58b06a"></i><i style="background:#d9ab3f"></i></div>
+    </div>
+    <div class="menu-inner">
+      <div class="kicker">4 人同机 · 像素领土战争</div>
+      <h1 class="game-title">四方<br><span>领土战</span></h1>
+      <div class="menu-sub">调兵 · 抢地 · 建城 · 夺首都</div>
+      <div class="menu-buttons">
+        <button class="pbtn big primary" id="btn-start">开始游戏</button>
+        <button class="pbtn big" id="btn-tutorial">新手教程</button>
+        <button class="pbtn big" id="btn-manual-menu">游戏说明书</button>
+      </div>
+      <div class="menu-tiles" aria-hidden="true"><i style="background:#4c86e0"></i><i style="background:#e05d55"></i><i style="background:#58b06a"></i><i style="background:#d9ab3f"></i><i style="background:#555f78"></i></div>
+      <div class="menu-foot">全程公开 · 单文件离线 · 约 20–30 分钟一局 · v1.2</div>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-setup">
+    <header class="setup-head">
+      <button class="pbtn small" id="btn-setup-back">← 返回</button>
+      <h2>对局设置</h2>
+      <div class="setup-head-right">4 个座位 · 至少 1 名人类</div>
+    </header>
+    <div class="setup-body">
+      <div class="setup-card">
+        <h3>地图尺寸（宽 × 高）</h3>
+        <div class="map-custom">
+          <label class="map-field">宽 <input class="map-input" id="setup-width" type="number" min="5" max="15" step="1" value="9" inputmode="numeric"></label>
+          <span class="map-x">×</span>
+          <label class="map-field">高 <input class="map-input" id="setup-height" type="number" min="5" max="15" step="1" value="9" inputmode="numeric"></label>
+          <span class="hint small">每边 5–15 格</span>
+        </div>
+        <div class="preset-label">快捷预设</div>
+        <div class="size-grid" id="setup-sizes"></div>
+        <div class="hint" id="size-hint" style="margin-top:10px"></div>
+      </div>
+      <div class="setup-card">
+        <h3>座位与难度</h3>
+        <div class="quick-row">
+          <button class="pbtn small" id="btn-preset-1">1 人 + 3 电脑</button>
+          <button class="pbtn small" id="btn-preset-2">2 人 + 2 电脑</button>
+          <button class="pbtn small" id="btn-preset-4">4 人同屏</button>
+        </div>
+        <div class="seat-list" id="setup-seats"></div>
+        <div class="hint" style="margin-top:10px">电脑与人类使用完全相同的规则和公开信息，没有隐藏加成。简单电脑偶尔犹豫、偏好保守进攻；困难电脑几乎不犹豫，会优先夺取高价值建筑并斩首首都。</div>
+      </div>
+      <div class="setup-card setup-start">
+        <div class="hint">同屏玩家共享这一块屏幕，所有资源、兵力与建筑公开。开始后随机决定先手。</div>
+        <button class="pbtn big primary" id="btn-start-game">进入战场 →</button>
+        <div class="hint small" id="setup-note"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-game">
+    <header class="game-head">
+      <div class="game-brand">四方领土战 <span class="tiny">像素战争</span></div>
+      <div class="head-status"><span id="game-round">第 1 回合</span><span class="dot">·</span><span id="game-current">蓝方行动中</span></div>
+      <div class="head-btns">
+        <button class="pbtn small" id="btn-manual-game">说明书</button>
+        <button class="pbtn small" id="btn-menu-game">退出</button>
+      </div>
+    </header>
+    <div id="players-bar"></div>
+    <div class="game-main">
+      <div class="board-col">
+        <div id="board-wrap">
+          <canvas id="board" width="480" height="480"></canvas>
+          <div id="board-hint" class="hidden"></div>
+        </div>
+        <div class="legend" id="board-legend">
+          <span class="lg"><i class="b"></i>蓝</span><span class="lg"><i class="r"></i>红</span><span class="lg"><i class="g"></i>绿</span><span class="lg"><i class="y"></i>黄</span><span class="lg"><i class="n"></i>无主</span>
+          <span class="lg"><i class="move"></i>绿框=调遣/合并</span><span class="lg"><i class="take"></i>青框=占无主</span><span class="lg"><i class="annex"></i>黄框=占空敌格</span><span class="lg"><i class="atk"></i>红框=攻击</span>
+        </div>
+        <div id="tutorial-strip" class="tutorial-strip hidden">
+          <div class="tut-head"><span id="tut-step">教程 1 / 10</span><strong id="tut-title">目标</strong></div>
+          <div id="tut-text" class="tut-text"></div>
+          <div id="tut-hint" class="tut-hint"></div>
+          <div class="tut-actions"><button class="pbtn small" id="btn-tut-reset">重置本步</button><button class="pbtn small" id="btn-tut-skip">跳过教程</button></div>
+        </div>
+      </div>
+      <aside class="side-panel">
+        <div class="panel" id="cell-panel">
+          <div class="panel-title">格子情报</div>
+          <div id="cell-body"><div class="muted" style="font-size:12px;line-height:1.8">点击自己的格子查看可选行动。<br>点击相邻高亮格下达命令。<br>点击其他格只查看公开情报。</div></div>
+          <div id="cell-actions"></div>
+        </div>
+        <div class="panel log-panel">
+          <div class="panel-title">公开战报 <span class="tiny">最近 30 条</span></div>
+          <div id="log-list"></div>
+        </div>
+        <button class="pbtn big end-turn" id="btn-end-turn">结束回合</button>
+      </aside>
+    </div>
+    <div id="spectator-banner" class="spectator hidden">你已被淘汰 · 观战中</div>
+  </section>
+</div>
+
+<div id="toast-root"></div>
+<div class="overlay" id="modal-root"><div class="overlay-box" id="modal-box"></div></div>
+<div class="overlay" id="manual-overlay">
+  <div class="overlay-box manual-box">
+    <div class="manual-head"><h2>四方领土战 · 说明书</h2><span class="tiny">v1.2 · 单文件离线版</span><button class="pbtn small" id="btn-manual-close">关闭</button></div>
+    <div class="manual-toc">
+      <a href="#m-goal">目标</a><a href="#m-start">开局</a><a href="#m-turn">回合</a><a href="#m-troops">调兵</a><a href="#m-combat">攻击</a><a href="#m-annex">占领</a><a href="#m-res">资源</a><a href="#m-build">建筑</a><a href="#m-death">淘汰</a><a href="#m-control">操作</a><a href="#m-ai">难度</a><a href="#m-design">自定规则</a><a href="#m-faq">问答</a>
+    </div>
+    <div class="manual-note">这是一款 4 人同机、全程公开的回合制领土战。所有玩家共享同一块屏幕与同一份情报；没有隐藏手牌、迷雾或随机战斗。每局约 20–30 分钟。</div>
+    <h3 id="m-goal">1. 目标与胜负</h3>
+    <p>每位玩家开局只有一座<b>首都</b>和 30 点兵力。目标是<b>占领其他所有玩家的首都</b>。</p>
+    <ul>
+      <li>首都是你最关键的格子：<b>首都格被敌方占领的瞬间，该玩家立即失败</b>。</li>
+      <li>首都上的兵力可以被清空，<b>清空不等于失败</b>；只要格子归属没变，首都就还在。必须有人对该格执行“占领”，才会淘汰你。</li>
+      <li>当场上只剩一名存活玩家时，游戏立即结束，该玩家获胜。没有积分平局，也没有时间限制。</li>
+    </ul>
+    <h3 id="m-start">2. 开局与地图</h3>
+    <ul>
+      <li>地图<b>宽、高均可自定义，每边 5–15 格</b>，默认 9×9。快捷预设：<b>7×7（快速，约 12–18 分钟）</b>、<b>9×9（标准，约 20–30 分钟）</b>、<b>11×11（大战，约 30–40 分钟）</b>；长条地图也可以。</li>
+      <li>四名玩家各占一个象限，首都随机落在距边界至少 1 格的己方象限内，且两两之间保持最低距离。</li>
+      <li>地图上会随机生成无主设施，数量约每 40 格 1 个（面积不足 40 格时为 0；7×7 为 1 个，9×9 为 2 个，11×11 为 3 个），类型在田地、兵营、矿场中随机。无主设施不生产，必须先派兵进入占领，之后归你所有。</li>
+      <li>先手随机。座位颜色固定为：蓝方、红方、绿方、黄方，对应玩家 1–4。</li>
+      <li>开局库存为 <b>3 粮草、40 金银</b>；每个玩家在自己回合开始时获得建筑生产。因此每个人第一次行动时，实际都会先拿到首都产出，即 <b>4 粮草、60 金银</b>。</li>
+    </ul>
+    <h3 id="m-turn">3. 回合流程</h3>
+    <ol>
+      <li><b>回合开始</b>：当前玩家所有建筑生产（首都 +1 粮 +20 金；田地 +1 粮；矿场 +20 金；兵营在该格 +20 兵）。</li>
+      <li><b>行动</b>：数量不限，只要粮草足够。可以调兵、攻击、占领、建造，顺序随意。</li>
+      <li><b>结束回合</b>：点击“结束回合”，下一位存活玩家开始。被淘汰的座位会被跳过。</li>
+      <li>先手玩家在开局时立即获得一次生产；之后按座位顺序循环。</li>
+    </ol>
+    <p>没有行动点、没有每回合行动次数上限、没有维护费、没有资源上限，也没有撤销。请在下令前看清预览与确认框。</p>
+    <h3 id="m-troops">4. 兵力与调遣</h3>
+    <ul>
+      <li>点击自己的格子，再点击相邻高亮格（含斜向，共 8 个方向），可下达命令。</li>
+      <li><b>调遣</b>消耗 <b>1 粮草</b>。可选择调出该格 1%–100% 的兵力，实际调出量 <b>向下取整</b>；不足 1 兵的调遣无法执行。</li>
+      <li>调到<b>自己的格子</b>：兵力自动合并，原格保留归属。</li>
+      <li>调到<b>无主格</b>：立即占领该格，兵力进入；若该格有无主建筑，建筑一并归你。无主格<b>不能</b>用 1 粮直接“占领”，必须调兵进入。</li>
+      <li>调到<b>敌方格子</b>：不允许。敌方格子必须先攻击清空，再花 1 粮占领。</li>
+      <li>没有兵力的己方格仍然属于你，也可以修建建筑，但不能调遣、攻击或作为“占领”的出发格。</li>
+    </ul>
+    <h3 id="m-combat">5. 攻击与结算</h3>
+    <p>点击自己的有兵格，再点击相邻的敌方有兵格，可发起攻击。攻击消耗 <b>1 粮草</b>。结算只看双方当前兵力，没有随机数：</p>
+    <table>
+      <tr><th>情况</th><th>攻方结果</th><th>守方格结果</th></tr>
+      <tr><td><b>我方兵力 &gt; 敌方</b></td><td>失去等同于敌方兵力的兵，剩余继续留在原格</td><td>兵力归零，<b>归属不变</b>，变成“0 兵敌格”</td></tr>
+      <tr><td><b>我方 = 敌方</b></td><td>兵力归零，<b>仍保留原格归属</b></td><td>兵力归零，归属不变</td></tr>
+      <tr><td><b>我方 &lt; 敌方</b></td><td>兵力归零，<b>仍保留原格归属</b></td><td>失去等同于我方兵力的兵，剩余兵力保留</td></tr>
+    </table>
+    <ul>
+      <li>攻击<b>不会</b>直接转移格子归属，只会清空/削减兵力。要夺地，必须在目标变成 0 兵后执行“占领”。</li>
+      <li>即使攻方兵力归零，出发格仍是攻方的领土；不会因为 0 兵而丢失。</li>
+      <li>攻击敌方首都并清空其兵力，<b>不会</b>淘汰对方；守住 0 兵首都的玩家仍然存活。必须占领该格才会淘汰。</li>
+    </ul>
+    <h3 id="m-annex">6. 占领、建筑转移与首都</h3>
+    <ul>
+      <li>“占领”消耗 <b>1 粮草</b>，目标必须是<b>相邻、属于其他玩家、兵力为 0</b> 的格子；出发格必须是你的领地，且至少 1 兵。</li>
+      <li><b>占领视作一次调兵</b>：弹窗中选择调出出发格 1%–100% 的兵力，实际调出量向下取整；<b>调出多少，目标格就驻军多少</b>，出发格保留剩余兵力。</li>
+      <li>目标格上的建筑一并归你；<b>首都除外</b>：首都建筑会被摧毁，该格变成你的普通领地，原主立即被淘汰。</li>
+      <li>无主格不能“占领”，只能调兵进入。无主建筑也不会生产，直到被某位玩家占有。</li>
+      <li>建筑不能拆除、不能替换；一个格子只能有一座建筑。</li>
+    </ul>
+    <h3 id="m-res">7. 两种资源</h3>
+    <table>
+      <tr><th>资源</th><th>用途</th><th>获取</th></tr>
+      <tr><td><b>粮草</b></td><td>调遣 1、攻击 1、占领 1；每次命令花 1</td><td>首都每回合 +1；每座田地每回合 +1</td></tr>
+      <tr><td><b>金银</b></td><td>在自己的空格上修建建筑</td><td>首都每回合 +20；每座矿场每回合 +20</td></tr>
+    </table>
+    <p>粮草和金银都不会自动消耗，可以跨回合累积。没有维护费，也没有上限。</p>
+    <h3 id="m-build">8. 建筑</h3>
+    <table>
+      <tr><th>建筑</th><th>造价</th><th>每回合产出</th><th>说明</th></tr>
+      <tr><td><b>首都</b></td><td>开局自带，不可修建</td><td>+1 粮草，+20 金银</td><td>该格被占领即失败；不能建造、不能拆除</td></tr>
+      <tr><td><b>田地</b></td><td>30 金银</td><td>+1 粮草</td><td>稳定增加行动次数</td></tr>
+      <tr><td><b>兵营</b></td><td>45 金银</td><td>该格 +20 兵力</td><td>兵力堆在本格，需要自己调去前线</td></tr>
+      <tr><td><b>矿场</b></td><td>40 金银</td><td>+20 金银</td><td>滚雪球式经济建筑</td></tr>
+    </table>
+    <ul>
+      <li>只能在自己<b>没有建筑</b>的格子上修建；建造只花金银，不花粮草，也不消耗行动次数。</li>
+      <li>新建建筑从<b>你的下一个回合开始</b>生产；本回合刚建好不会立即产出。</li>
+      <li>建筑格被占领后，建筑归占领方所有（首都除外，首都会被摧毁）。新主人从自己的下一个回合开始获得产出。</li>
+      <li>玩家死亡后，其非首都建筑会变成无主建筑，不生产；任何玩家都可以通过调兵进入该格来接管。</li>
+    </ul>
+    <h3 id="m-death">9. 淘汰与死亡</h3>
+    <p>只有一种淘汰方式：你的首都格被其他玩家“占领”。触发时立即发生：</p>
+    <ul>
+      <li>该玩家所有领地变为无主，所有兵力清零；</li>
+      <li>首都建筑被摧毁；其他建筑变为无主建筑，不再生产，等待被接管；</li>
+      <li>该玩家的回合被跳过；被淘汰的人类玩家可以继续观战，不能操作。</li>
+    </ul>
+    <p>最后存活的玩家获胜。若你在一局中已被淘汰，界面会进入观战模式，直到分出胜负。</p>
+    <h3 id="m-control">10. 操作与界面</h3>
+    <ul>
+      <li><b>选择</b>：点击自己的格子，周围 8 格会按行动类型亮起边框；再点击目标格下达命令。也可以使用右侧“相邻目标”按钮。</li>
+      <li><b>调遣弹窗</b>：拖动 1%–100% 滑条，或点 25%/50%/75%/100% 快捷按钮；弹窗会预览调出多少、留下多少、目标合并/占领后的兵力。</li>
+      <li><b>攻击/占领弹窗</b>：显示双方兵力与结算预览；确认后才执行。攻击清空目标后，可以立刻再花 1 粮占领。</li>
+      <li><b>建造</b>：选中自己的空格，在右侧选择田地/兵营/矿场；确认后扣金银。</li>
+      <li><b>结束回合</b>：右下角按钮，确认后进入下一位玩家。多人类同屏时会显示“交给下一位玩家”的提示。</li>
+      <li><b>Esc</b>：关闭弹窗或取消选中。电脑行动期间输入会被锁定，等它结束。</li>
+      <li>顶栏四人面板公开显示粮草、金银、领地数、总兵力；点击玩家卡可以定位其首都。</li>
+    </ul>
+    <h3 id="m-ai">11. 难度、随机性与节奏</h3>
+    <ul>
+      <li><b>简单</b>：偶尔犹豫，只在明显优势时进攻，建造较随意；适合第一次接触。</li>
+      <li><b>普通</b>：正常集结与扩张，会攻击弱点、争夺建筑、攻击首都。</li>
+      <li><b>困难</b>：几乎不犹豫，不跳过行动；会优先夺取敌方无兵的高价值建筑、优先斩首首都，并更重视经济。</li>
+      <li>电脑与人类使用相同规则、相同公开信息，没有额外资源或隐藏兵力。</li>
+      <li><b>随机性只存在于开局</b>：首都位置、无主设施类型与位置、先手。战斗、生产、建造都没有随机数，可完全预测。</li>
+      <li>9×9 标准局通常 10–16 个完整回合、20–30 分钟；自定义长条或超大地图会明显改变时长。</li>
+    </ul>
+    <h3 id="m-design">12. 自定规则与设计说明</h3>
+    <p>在原要求之外，为了让规则闭合、可玩并避免僵局，以下细节由本作自行设计：</p>
+    <ul>
+      <li><b>占领按比例调兵驻军</b>：占领不是凭空产生兵力，而是从相邻出发格调兵进入；调出多少就驻军多少，向下取整，出发格至少要有 1 兵。这样既保留 1 粮占领的节奏，也避免“凭空 1 兵”的规则。</li>
+      <li><b>攻击只清空兵力，不转移归属</b>：与“被占领的格子上不一定有兵力，但有兵力的格子一定会被占领”一致；夺取归属必须单独执行“占领”。</li>
+      <li><b>首都 0 兵不淘汰</b>：只有首都格被占领才失败，避免“打空首都即胜”的额外规则。</li>
+      <li><b>无主设施</b>：数量按面积约每 40 格 1 个，面积不足 40 格时为 0；必须先派兵占领，无主建筑不生产。</li>
+      <li><b>建造限制</b>：每格最多一座建筑，不可拆除/替换；新建建筑下一回合才开始生产。</li>
+      <li><b>开局资源与先手生产</b>：3 粮/40 金，先手获得即时生产；四人首回合实际都是 4 粮/60 金起手。</li>
+      <li><b>地图生成约束</b>：宽高各 5–15 格；四象限各一首都，距边界至少 1 格，首都间保持最低切比雪夫距离；整组重抽仍失败时退回四角。</li>
+      <li><b>回合与资源</b>：无行动上限、无维护费、无资源上限、无撤销；死亡玩家的非首都建筑变为无主。</li>
+      <li><b>无随机战斗/事件</b>：保证策略可计算；随机性仅用于开局布置。</li>
+      <li><b>人机与观战</b>：电脑与人类同规则；人类被淘汰后可观战到结束，不提供全 AI 的“纯观战开局”。</li>
+    </ul>
+    <h3 id="m-faq">13. 常见问题</h3>
+    <h4>为什么我不能 1 粮占领旁边的无主格？</h4>
+    <p>无主格不属于任何玩家，只能派兵进入。1 粮“占领”只针对其他玩家的 0 兵格。</p>
+    <h4>为什么敌方 0 兵格不能攻击？</h4>
+      <p>攻击需要目标有兵力。0 兵敌格请使用“占领”（1 粮），并从相邻出发格按比例调兵驻军。</p>
+    <h4>为什么我打空了敌方首都却没赢？</h4>
+    <p>攻击只清空兵力，不改变归属。必须再用 1 粮占领该格，才会淘汰对方。</p>
+    <h4>为什么我的兵营不产兵？</h4>
+    <p>兵营只在你的回合开始时，给<b>兵营所在格</b> +20 兵。若该格被占领，兵营会归新主人。刚建好的兵营要等你下个回合才开始生产。</p>
+    <h4>为什么我的首都只有 0 兵，却还没输？</h4>
+    <p>首都是否失守只看归属。0 兵首都仍然属于你；只要没人执行“占领”，你就还活着。</p>
+    <h4>可以撤销上一步吗？</h4>
+    <p>不能。游戏没有撤销；攻击、占领、调遣都有确认预览，请先看清数字。</p>
+    <h4>可以存档或联网吗？</h4>
+    <p>本作是单文件离线游戏，不存档、不联网、无音效；刷新页面会重新开始。</p>
+    <div class="manual-close-row"><button class="pbtn" id="btn-manual-close2">关闭说明书</button></div>
+  </div>
+</div>
+<script>
+/* ============================================================
+   四方领土战 — core.js
+   纯规则引擎：无 DOM、无外部依赖。可由浏览器与 Node 共同加载。
+   ============================================================ */
+var GameCore = (function () {
+  'use strict';
+
+  var CONFIG = {
+    version: '1.1.0',
+    sizes: [7, 9, 11],
+    defaultSize: 9,
+    defaultWidth: 9,
+    defaultHeight: 9,
+    minDim: 5,
+    maxDim: 15,
+    sizeInfo: {
+      7: { name: '7×7', label: '小', time: '约 12–18 分钟' },
+      9: { name: '9×9', label: '中', time: '约 20–30 分钟' },
+      11: { name: '11×11', label: '大', time: '约 30–40 分钟' }
+    },
+    startFood: 3,
+    startGold: 40,
+    capitalTroops: 30,
+    neutralCount: { 7: 1, 9: 2, 11: 3 },
+    maxActionsPerTurn: 80,
+    annexDefaultPct: 50,
+    colors: ['#4c86e0', '#e05d55', '#58b06a', '#d9ab3f'],
+    colorNames: ['蓝', '红', '绿', '黄'],
+    colorTags: ['P1', 'P2', 'P3', 'P4'],
+    colorLetters: ['1', '2', '3', '4'],
+    aiLevels: { easy: '简单', normal: '普通', hard: '困难' },
+    buildings: {
+      capital: { key: 'capital', name: '首都', cost: 0, food: 1, gold: 20, troops: 0, buildable: false, desc: '每回合 +1 粮草、+20 金银；被占领则淘汰。' },
+      farm:    { key: 'farm',    name: '田地', cost: 30, food: 1, gold: 0,  troops: 0,  buildable: true,  desc: '每回合 +1 粮草。' },
+      barracks:{ key: 'barracks',name: '兵营', cost: 45, food: 0, gold: 0,  troops: 20, buildable: true,  desc: '每回合在本格 +20 兵力。' },
+      mine:    { key: 'mine',    name: '矿场', cost: 40, food: 0, gold: 20, troops: 0,  buildable: true,  desc: '每回合 +20 金银。' }
+    },
+    buildTypes: ['farm', 'barracks', 'mine'],
+    dirs: [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]]
+  };
+
+  /* ---------- 随机数（种子） ---------- */
+  function makeRng(seed) {
+    var a = (seed >>> 0) || 1;
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function randInt(rng, n) { return Math.floor(rng() * n); }
+  function pick(rng, arr) { return arr[randInt(rng, arr.length)]; }
+  function shuffle(rng, arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = randInt(rng, i + 1);
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  /* ---------- 坐标与邻接 ---------- */
+  function idx(width, r, c) { return r * width + c; }
+  function rc(width, i) { return [Math.floor(i / width), i % width]; }
+  function inBounds(width, height, r, c) { return r >= 0 && c >= 0 && r < height && c < width; }
+  function cellCount(state) { return state.width * state.height; }
+  function distCheb(r1, c1, r2, c2) { return Math.max(Math.abs(r1 - r2), Math.abs(c1 - c2)); }
+  function isAdjacentCell(state, a, b) {
+    if (a === b) return false;
+    var w = state.width, h = state.height, total = w * h;
+    if (a < 0 || b < 0 || a >= total || b >= total) return false;
+    var ar = Math.floor(a / w), ac = a % w, br = Math.floor(b / w), bc = b % w;
+    return distCheb(ar, ac, br, bc) === 1;
+  }
+  function neighbors(state, i) {
+    var w = state.width, h = state.height, r = Math.floor(i / w), c = i % w, out = [];
+    for (var k = 0; k < CONFIG.dirs.length; k++) {
+      var nr = r + CONFIG.dirs[k][0], nc = c + CONFIG.dirs[k][1];
+      if (inBounds(w, h, nr, nc)) out.push(nr * w + nc);
+    }
+    return out;
+  }
+
+  /* ---------- 基础状态 ---------- */
+  function makeBaseState(width, height, seats, seed) {
+    var state = {
+      mode: 'normal',
+      width: width,
+      height: height,
+      size: width,
+      seed: seed >>> 0,
+      cells: [],
+      players: [],
+      food: [],
+      gold: [],
+      round: 1,
+      currentSeat: 0,
+      startSeat: 0,
+      cycleSeat: 0,
+      phase: 'playing',
+      winner: null,
+      log: [],
+      actionSeq: 0
+    };
+    for (var i = 0; i < width * height; i++) state.cells.push({ owner: null, troops: 0, building: null });
+    var list = Array.isArray(seats) ? seats : [];
+    for (var s = 0; s < 4; s++) {
+      var src = list[s] || { kind: s === 0 ? 'human' : 'ai', level: 'normal' };
+      var kind = src.kind === 'ai' ? 'ai' : 'human';
+      var level = CONFIG.aiLevels[src.level] ? src.level : 'normal';
+      var name = src.name || ((kind === 'ai' ? '电脑' : '玩家') + (s + 1));
+      state.players.push({
+        seat: s, kind: kind, level: level, name: name,
+        color: CONFIG.colors[s], colorName: CONFIG.colorNames[s],
+        colorTag: CONFIG.colorTags[s], colorLetter: CONFIG.colorLetters[s],
+        alive: true, capital: -1, eliminatedBy: null
+      });
+      state.food.push(CONFIG.startFood);
+      state.gold.push(CONFIG.startGold);
+    }
+    return state;
+  }
+
+  function neutralCountFor(width, height) {
+    var area = width * height;
+    if (area < 40) return 0;
+    return Math.max(0, Math.min(8, Math.round(area / 40)));
+  }
+
+  function generateMap(state, rng) {
+    var w = state.width, h = state.height;
+    var midC = Math.ceil(w / 2), midR = Math.ceil(h / 2);
+    var quads = [
+      { r0: 1, r1: midR - 1, c0: 1, c1: midC - 1 },
+      { r0: 1, r1: midR - 1, c0: midC, c1: w - 2 },
+      { r0: midR, r1: h - 2, c0: 1, c1: midC - 1 },
+      { r0: midR, r1: h - 2, c0: midC, c1: w - 2 }
+    ];
+    var minDist = Math.min(5, Math.max(2, Math.floor(Math.min(w, h) / 2)));
+    var fixed = [[1, 1], [1, w - 2], [h - 2, 1], [h - 2, w - 2]];
+    var quadOrder = shuffle(rng, [0, 1, 2, 3]);
+    var positions = null;
+    // 整组重抽：只有四个首都两两距离都达标才接受，避免“先选到中心点、后面无法补齐”的问题。
+    for (var attempt = 0; attempt < 600 && !positions; attempt++) {
+      var cand = [];
+      var allOk = true;
+      for (var qi = 0; qi < 4; qi++) {
+        var q = quads[qi];
+        var found = null;
+        for (var t = 0; t < 80; t++) {
+          var r = q.r0 + randInt(rng, q.r1 - q.r0 + 1);
+          var c = q.c0 + randInt(rng, q.c1 - q.c0 + 1);
+          var ok = true;
+          for (var p = 0; p < cand.length; p++) {
+            if (distCheb(cand[p][0], cand[p][1], r, c) < minDist) { ok = false; break; }
+          }
+          if (ok) { found = [r, c]; break; }
+        }
+        if (!found) { allOk = false; break; }
+        cand.push(found);
+      }
+      if (allOk) positions = cand;
+    }
+    if (!positions) positions = fixed;
+    for (var s = 0; s < 4; s++) {
+      var seat = quadOrder[s];
+      var pos = positions[s];
+      var ci = idx(w, pos[0], pos[1]);
+      state.cells[ci].owner = seat;
+      state.cells[ci].troops = CONFIG.capitalTroops;
+      state.cells[ci].building = 'capital';
+      state.players[seat].capital = ci;
+    }
+    var count = neutralCountFor(w, h);
+    var candidates = [];
+    for (var rr = 0; rr < h; rr++) {
+      for (var cc = 0; cc < w; cc++) {
+        var id = idx(w, rr, cc);
+        if (state.cells[id].owner !== null) continue;
+        var nearCap = false;
+        for (var k = 0; k < positions.length; k++) {
+          if (distCheb(positions[k][0], positions[k][1], rr, cc) < 2) { nearCap = true; break; }
+        }
+        if (!nearCap) candidates.push(id);
+      }
+    }
+    var shuffled = shuffle(rng, candidates);
+    var types = ['farm', 'barracks', 'mine'];
+    for (var m = 0; m < Math.min(count, shuffled.length); m++) {
+      state.cells[shuffled[m]].building = pick(rng, types);
+    }
+  }
+
+  function normalizeDim(value, fallback) {
+    var n = Math.floor(Number(value));
+    if (!isFinite(n)) return fallback;
+    return Math.max(CONFIG.minDim, Math.min(CONFIG.maxDim, n));
+  }
+
+  function createGame(opts) {
+    opts = opts || {};
+    var base = opts.size != null ? opts.size : CONFIG.defaultSize;
+    var width = normalizeDim(opts.width != null ? opts.width : base, CONFIG.defaultWidth);
+    var height = normalizeDim(opts.height != null ? opts.height : base, CONFIG.defaultHeight);
+    var seed = (opts.seed == null ? (Date.now() & 0xffffffff) : opts.seed) >>> 0;
+    var rng = makeRng(seed);
+    var state = makeBaseState(width, height, opts.seats, seed);
+    generateMap(state, rng);
+    var first = randInt(rng, 4);
+    state.currentSeat = first;
+    state.startSeat = first;
+    state.cycleSeat = first;
+    state.log.push({ t: 'start', seed: seed, width: width, height: height, size: width, first: first });
+    produce(state, first);
+    return state;
+  }
+
+  /* ---------- 生产 ---------- */
+  function incomeInfo(state, seat) {
+    var food = 0, gold = 0;
+    for (var i = 0; i < state.cells.length; i++) {
+      var cell = state.cells[i];
+      if (cell.owner !== seat || !cell.building) continue;
+      var b = CONFIG.buildings[cell.building];
+      if (!b) continue;
+      food += b.food;
+      gold += b.gold;
+    }
+    return { food: food, gold: gold };
+  }
+
+  function produce(state, seat) {
+    var result = { food: 0, gold: 0, troops: [], list: [] };
+    if (state.phase !== 'playing' || !state.players[seat] || !state.players[seat].alive) return result;
+    for (var i = 0; i < state.cells.length; i++) {
+      var cell = state.cells[i];
+      if (cell.owner !== seat || !cell.building) continue;
+      var b = CONFIG.buildings[cell.building];
+      if (!b) continue;
+      if (b.food) { state.food[seat] += b.food; result.food += b.food; }
+      if (b.gold) { state.gold[seat] += b.gold; result.gold += b.gold; }
+      if (b.troops) { cell.troops += b.troops; result.troops.push({ cell: i, amount: b.troops }); }
+      if (b.food || b.gold || b.troops) result.list.push({ cell: i, building: cell.building });
+    }
+    return result;
+  }
+
+  /* ---------- 调遣 ---------- */
+  function fail(reason) { return { ok: false, reason: reason }; }
+
+  function canDispatch(state, seat, from, to, pct) {
+    if (!state || state.phase !== 'playing') return fail('对局已结束');
+    if (state.currentSeat !== seat) return fail('不是你的回合');
+    var total = cellCount(state);
+    if (from < 0 || to < 0 || from >= total || to >= total) return fail('格子越界');
+    if (from === to) return fail('目标无效');
+    if (!isAdjacentCell(state, from, to)) return fail('只能操作相邻的 8 个格子');
+    var src = state.cells[from], dst = state.cells[to];
+    if (src.owner !== seat) return fail('出发格不是你的领地');
+    if (src.troops < 1) return fail('出发格没有兵力');
+    if (dst.owner !== null && dst.owner !== seat) return fail('敌方格子需要攻击或占领');
+    if (state.food[seat] < 1) return fail('粮草不足（需要 1 粮草）');
+    if (typeof pct !== 'number' || !isFinite(pct) || pct < 1 || pct > 100) return fail('调遣比例需在 1–100% 之间');
+    var moved = Math.floor(src.troops * pct / 100);
+    if (moved < 1) return fail('比例太低，调遣兵力为 0');
+    return { ok: true, moved: moved, claimed: dst.owner === null };
+  }
+
+  function dispatch(state, seat, from, to, pct) {
+    var chk = canDispatch(state, seat, from, to, pct);
+    if (!chk.ok) return chk;
+    var src = state.cells[from], dst = state.cells[to];
+    var moved = chk.moved;
+    state.food[seat] -= 1;
+    src.troops -= moved;
+    if (dst.owner === null) { dst.owner = seat; dst.troops = 0; }
+    dst.troops += moved;
+    state.actionSeq++;
+    state.log.push({ t: 'dispatch', seat: seat, from: from, to: to, moved: moved, claimed: chk.claimed });
+    return { ok: true, moved: moved, merged: !chk.claimed, claimed: chk.claimed, food: state.food[seat] };
+  }
+
+  /* ---------- 攻击 ---------- */
+  function canAttack(state, seat, from, to) {
+    if (!state || state.phase !== 'playing') return fail('对局已结束');
+    if (state.currentSeat !== seat) return fail('不是你的回合');
+    var total = cellCount(state);
+    if (from < 0 || to < 0 || from >= total || to >= total) return fail('格子越界');
+    if (!isAdjacentCell(state, from, to)) return fail('只能攻击相邻的 8 个格子');
+    var src = state.cells[from], dst = state.cells[to];
+    if (src.owner !== seat) return fail('出发格不是你的领地');
+    if (src.troops < 1) return fail('出发格没有兵力');
+    if (dst.owner === null) return fail('无主格不能攻击，请直接调遣占领');
+    if (dst.owner === seat) return fail('不能攻击自己的领地');
+    if (dst.troops < 1) return fail('目标没有兵力，请使用“占领”（1 粮草）');
+    if (state.food[seat] < 1) return fail('粮草不足（需要 1 粮草）');
+    return { ok: true };
+  }
+
+  function previewAttack(state, from, to) {
+    var src = state.cells[from], dst = state.cells[to];
+    var A = src.troops, D = dst.troops, result, attackerLeft, defenderLeft;
+    if (A > D) { result = 'win'; attackerLeft = A - D; defenderLeft = 0; }
+    else if (A === D) { result = 'equal'; attackerLeft = 0; defenderLeft = 0; }
+    else { result = 'lose'; attackerLeft = 0; defenderLeft = D - A; }
+    return { ok: true, A: A, D: D, result: result, attackerLeft: attackerLeft, defenderLeft: defenderLeft };
+  }
+
+  function attack(state, seat, from, to) {
+    var chk = canAttack(state, seat, from, to);
+    if (!chk.ok) return chk;
+    var src = state.cells[from], dst = state.cells[to];
+    var A = src.troops, D = dst.troops;
+    state.food[seat] -= 1;
+    var result, attackerLeft, defenderLeft;
+    if (A > D) { src.troops = A - D; dst.troops = 0; result = 'win'; attackerLeft = src.troops; defenderLeft = 0; }
+    else if (A === D) { src.troops = 0; dst.troops = 0; result = 'equal'; attackerLeft = 0; defenderLeft = 0; }
+    else { src.troops = 0; dst.troops = D - A; result = 'lose'; attackerLeft = 0; defenderLeft = dst.troops; }
+    state.actionSeq++;
+    state.log.push({ t: 'attack', seat: seat, from: from, to: to, A: A, D: D, result: result });
+    return { ok: true, result: result, attackerLeft: attackerLeft, defenderLeft: defenderLeft, targetOwner: dst.owner, targetTroops: dst.troops, food: state.food[seat] };
+  }
+
+  /* ---------- 占领（1 粮草，按比例调兵进入相邻敌方 0 兵格） ---------- */
+  function canAnnex(state, seat, from, to, pct) {
+    if (!state || state.phase !== 'playing') return fail('对局已结束');
+    if (state.currentSeat !== seat) return fail('不是你的回合');
+    var total = cellCount(state);
+    if (from < 0 || to < 0 || from >= total || to >= total) return fail('格子越界');
+    if (!isAdjacentCell(state, from, to)) return fail('只能占领相邻的 8 个格子');
+    var src = state.cells[from], dst = state.cells[to];
+    if (src.owner !== seat) return fail('出发格不是你的领地');
+    if (src.troops < 1) return fail('出发格没有兵力，无法调兵占领');
+    if (dst.owner === null) return fail('无主格不能直接占领，请调遣兵力进入');
+    if (dst.owner === seat) return fail('不能占领自己的领地');
+    if (dst.troops !== 0) return fail('目标仍有兵力，需先攻击清空');
+    if (state.food[seat] < 1) return fail('粮草不足（需要 1 粮草）');
+    if (typeof pct !== 'number' || !isFinite(pct) || pct < 1 || pct > 100) return fail('调遣比例需在 1–100% 之间');
+    var moved = Math.floor(src.troops * pct / 100);
+    if (moved < 1) return fail('比例太低，调遣兵力为 0');
+    return { ok: true, moved: moved };
+  }
+
+  function annex(state, seat, from, to, pct) {
+    var chk = canAnnex(state, seat, from, to, pct);
+    if (!chk.ok) return chk;
+    var src = state.cells[from], dst = state.cells[to];
+    var moved = chk.moved;
+    var victim = dst.owner;
+    var wasCapital = state.players[victim] && state.players[victim].capital === to;
+    var building = dst.building;
+    state.food[seat] -= 1;
+    src.troops -= moved;
+    dst.owner = seat;
+    dst.troops = moved;
+    if (wasCapital) {
+      dst.building = null;
+      eliminatePlayer(state, victim, seat);
+    }
+    state.actionSeq++;
+    state.log.push({ t: 'annex', seat: seat, from: from, to: to, moved: moved, left: src.troops, victim: victim, wasCapital: wasCapital, building: building });
+    checkVictory(state);
+    return { ok: true, wasCapital: wasCapital, victim: victim, building: building, moved: moved, left: src.troops, garrison: moved, gameOver: state.phase === 'over', food: state.food[seat], winner: state.winner };
+  }
+
+  /* ---------- 建造 ---------- */
+  function canBuild(state, seat, cellIdx, type) {
+    if (!state || state.phase !== 'playing') return fail('对局已结束');
+    if (state.currentSeat !== seat) return fail('不是你的回合');
+    var cell = state.cells[cellIdx];
+    if (!cell) return fail('格子不存在');
+    if (cell.owner !== seat) return fail('只能在自己的领地上修建');
+    if (cell.building) return fail('该格已有建筑');
+    var b = CONFIG.buildings[type];
+    if (!b || !b.buildable) return fail('无法修建该建筑');
+    if (state.gold[seat] < b.cost) return fail('金银不足（需要 ' + b.cost + ' 金银）');
+    return { ok: true };
+  }
+
+  function build(state, seat, cellIdx, type) {
+    var chk = canBuild(state, seat, cellIdx, type);
+    if (!chk.ok) return chk;
+    var b = CONFIG.buildings[type];
+    state.gold[seat] -= b.cost;
+    state.cells[cellIdx].building = type;
+    state.actionSeq++;
+    state.log.push({ t: 'build', seat: seat, cell: cellIdx, building: type, cost: b.cost });
+    return { ok: true, type: type, cost: b.cost, gold: state.gold[seat] };
+  }
+
+  /* ---------- 淘汰与胜负 ---------- */
+  function eliminatePlayer(state, victim, bySeat) {
+    var p = state.players[victim];
+    if (!p || !p.alive) return;
+    p.alive = false;
+    p.capital = -1;
+    p.eliminatedBy = bySeat;
+    for (var i = 0; i < state.cells.length; i++) {
+      var cell = state.cells[i];
+      if (cell.owner !== victim) continue;
+      if (cell.building === 'capital') cell.building = null;
+      cell.owner = null;
+      cell.troops = 0;
+    }
+    state.log.push({ t: 'eliminate', seat: victim, by: bySeat });
+  }
+
+  function aliveSeats(state) {
+    var out = [];
+    for (var i = 0; i < 4; i++) if (state.players[i].alive) out.push(i);
+    return out;
+  }
+
+  function checkVictory(state) {
+    if (state.phase === 'over') return true;
+    var alive = aliveSeats(state);
+    if (alive.length <= 1) {
+      state.phase = 'over';
+      state.winner = alive.length === 1 ? alive[0] : null;
+      state.log.push({ t: 'victory', winner: state.winner });
+      return true;
+    }
+    return false;
+  }
+
+  function nextAliveSeat(state, from) {
+    for (var k = 1; k <= 4; k++) {
+      var s = (from + k) % 4;
+      if (state.players[s].alive) return s;
+    }
+    return from;
+  }
+
+  function endTurn(state) {
+    if (!state || state.phase !== 'playing') return fail('对局已结束');
+    var next = nextAliveSeat(state, state.currentSeat);
+    if (next === state.currentSeat) return fail('没有其他存活玩家');
+    if (!state.players[state.cycleSeat].alive) {
+      state.cycleSeat = next;
+    } else if (next === state.cycleSeat) {
+      state.round += 1;
+    }
+    state.currentSeat = next;
+    var gains = produce(state, next);
+    state.log.push({ t: 'turn', seat: next, round: state.round, gains: gains });
+    return { ok: true, next: next, gains: gains, round: state.round };
+  }
+
+  /* ---------- 动作分发 ---------- */
+  function applyAction(state, action) {
+    if (!state || !action) return fail('无动作');
+    switch (action.type) {
+      case 'dispatch': return dispatch(state, action.seat, action.from, action.to, action.pct);
+      case 'attack': return attack(state, action.seat, action.from, action.to);
+      case 'annex': return annex(state, action.seat, action.from, action.to, action.pct);
+      case 'build': return build(state, action.seat, action.cell, action.building);
+      case 'end': return endTurn(state);
+      default: return fail('未知动作');
+    }
+  }
+
+  function actionSignature(a) {
+    if (!a) return '';
+    switch (a.type) {
+      case 'dispatch': return 'd|' + a.from + '|' + a.to + '|' + a.pct;
+      case 'attack': return 'a|' + a.from + '|' + a.to;
+      case 'annex': return 'n|' + a.from + '|' + a.to + '|' + a.pct;
+      case 'build': return 'b|' + a.cell + '|' + a.building;
+      case 'end': return 'end';
+      default: return String(a.type);
+    }
+  }
+
+  function countOwned(state, seat) {
+    var c = 0;
+    for (var i = 0; i < state.cells.length; i++) if (state.cells[i].owner === seat) c++;
+    return c;
+  }
+
+  function troopTotal(state, seat) {
+    var t = 0;
+    for (var i = 0; i < state.cells.length; i++) if (state.cells[i].owner === seat) t += state.cells[i].troops;
+    return t;
+  }
+
+  function debugInvariants(state) {
+    var bad = [];
+    var w = state.width;
+    for (var i = 0; i < state.cells.length; i++) {
+      var cell = state.cells[i];
+      var r = Math.floor(i / w), c = i % w;
+      if (cell.troops > 0 && cell.owner === null) bad.push('cell ' + r + ',' + c + ' has troops but no owner');
+      if (cell.troops < 0) bad.push('cell ' + r + ',' + c + ' negative troops');
+      if (cell.owner !== null && !state.players[cell.owner].alive) bad.push('cell ' + r + ',' + c + ' owned by dead player');
+      if (cell.owner === null && cell.troops !== 0) bad.push('cell ' + r + ',' + c + ' neutral with troops');
+    }
+    for (var s = 0; s < 4; s++) {
+      var p = state.players[s];
+      if (p.alive) {
+        if (p.capital < 0) bad.push('alive player ' + s + ' has no capital');
+        else {
+          var cap = state.cells[p.capital];
+          if (!cap || cap.owner !== s || cap.building !== 'capital') bad.push('player ' + s + ' capital mismatch');
+        }
+      } else {
+        if (p.capital !== -1) bad.push('dead player ' + s + ' still has capital');
+        if (countOwned(state, s) > 0) bad.push('dead player ' + s + ' still owns cells');
+      }
+    }
+    if (state.phase === 'over' && aliveSeats(state).length > 1) bad.push('game over but multiple alive');
+    return bad;
+  }
+
+  /* ---------- 教程关卡 ---------- */
+  function createTutorialGame() {
+    var n = 7;
+    var state = makeBaseState(n, n, [
+      { kind: 'human', name: '玩家1' },
+      { kind: 'human', name: '红方' },
+      { kind: 'human', name: '绿方' },
+      { kind: 'human', name: '黄方' }
+    ], 123456);
+    state.mode = 'tutorial';
+    for (var i = 0; i < state.cells.length; i++) { state.cells[i].owner = null; state.cells[i].troops = 0; state.cells[i].building = null; }
+    var C = idx(n, 2, 3);
+    state.cells[C].owner = 0; state.cells[C].troops = 30; state.cells[C].building = 'capital';
+    state.players[0].capital = C;
+    var R = idx(n, 6, 6);
+    state.cells[R].owner = 1; state.cells[R].troops = 30; state.cells[R].building = 'capital';
+    state.players[1].capital = R;
+    state.cells[idx(n, 1, 4)] = { owner: 1, troops: 5, building: null };
+    state.cells[idx(n, 3, 4)] = { owner: 1, troops: 3, building: null };
+    state.cells[idx(n, 3, 2)] = { owner: 1, troops: 30, building: null };
+    state.players[2].alive = false; state.players[2].capital = -1;
+    state.players[3].alive = false; state.players[3].capital = -1;
+    state.food[0] = 10; state.gold[0] = 80;
+    state.food[1] = 0; state.gold[1] = 0;
+    state.food[2] = 0; state.gold[2] = 0; state.food[3] = 0; state.gold[3] = 0;
+    state.round = 1;
+    state.currentSeat = 0; state.startSeat = 0; state.cycleSeat = 0;
+    state.phase = 'playing'; state.winner = null; state.log = []; state.actionSeq = 0;
+    return state;
+  }
+
+  /* ---------- AI ---------- */
+  var AI_CFG = {
+    easy:   { skip: 0.18, attackMargin: 1, buildRandom: 0.5, expandPcts: [33, 50],    annexPct: 50, targetCapital: false, defend: true,  combo: false, marchPct: 50, marchMin: 6, reinforcePct: 50, capGuard: 0,  capDanger: 1, noise: 0.8 },
+    normal: { skip: 0.04, attackMargin: 0, buildRandom: 0.15, expandPcts: [50, 67],   annexPct: 67, targetCapital: true,  defend: true,  combo: true,  marchPct: 50, marchMin: 5, reinforcePct: 50, capGuard: 6,  capDanger: 2, noise: 0.3 },
+    hard:   { skip: 0,    attackMargin: 0, buildRandom: 0,    expandPcts: [50, 67],    annexPct: 67, targetCapital: true,  defend: true,  combo: true,  marchPct: 50, marchMin: 5, reinforcePct: 50, capGuard: 0,  capDanger: 2, noise: 0.05, annexFirst: true }
+  };
+
+  function computeEnemyDist(state, seat) {
+    var w = state.width, N = w * state.height;
+    var out = new Array(N);
+    var enemies = [];
+    for (var i = 0; i < N; i++) {
+      var cell = state.cells[i];
+      if (cell.owner !== null && cell.owner !== seat) enemies.push(i);
+    }
+    for (var j = 0; j < N; j++) {
+      if (!enemies.length) { out[j] = 99; continue; }
+      var r = Math.floor(j / w), c = j % w;
+      var best = 99;
+      for (var k = 0; k < enemies.length; k++) {
+        var er = Math.floor(enemies[k] / w), ec = enemies[k] % w;
+        var d = Math.max(Math.abs(r - er), Math.abs(c - ec));
+        if (d < best) best = d;
+        if (best === 1) break;
+      }
+      out[j] = best;
+    }
+    return out;
+  }
+
+  function aiChooseAction(state, seat, level, rng, memo) {
+    if (!state || state.phase !== 'playing' || state.currentSeat !== seat) return null;
+    var cfg = AI_CFG[level] || AI_CFG.normal;
+    var random = rng || Math.random;
+    var seen = memo || new Set();
+    var me = seat;
+    var p = state.players[me];
+    if (!p || !p.alive) return null;
+    var capIdx = p.capital;
+    var food = state.food[me], gold = state.gold[me];
+    var own = [], enemy = [], neutral = [];
+    for (var i = 0; i < state.cells.length; i++) {
+      var cell = state.cells[i];
+      if (cell.owner === me) own.push(i);
+      else if (cell.owner === null) neutral.push(i);
+      else enemy.push(i);
+    }
+    var enemyDist = computeEnemyDist(state, me);
+    function seenAction(a) { return seen.has(actionSignature(a)); }
+    function choose(list) {
+      var bestA = null, bestS = -Infinity;
+      var noise = typeof cfg.noise === 'number' ? cfg.noise : 0.5;
+      for (var j = 0; j < list.length; j++) {
+        var a = list[j];
+        if (!a || seenAction(a)) continue;
+        var s = (a.score || 0) + random() * noise;
+        if (s > bestS) { bestS = s; bestA = a; }
+      }
+      return bestA;
+    }
+
+    /* 1. 首都补防 */
+    if (cfg.defend && capIdx >= 0 && state.cells[capIdx].owner === me && state.cells[capIdx].troops === 0) {
+      var threat = false;
+      var nb = neighbors(state, capIdx);
+      for (var t1 = 0; t1 < nb.length; t1++) {
+        var ncell = state.cells[nb[t1]];
+        if (ncell.owner !== null && ncell.owner !== me) { threat = true; break; }
+      }
+      if (threat) {
+        var donor = null, donorTroops = 0;
+        for (var t2 = 0; t2 < nb.length; t2++) {
+          var c2 = state.cells[nb[t2]];
+          if (c2.owner === me && c2.troops > donorTroops) { donorTroops = c2.troops; donor = nb[t2]; }
+        }
+        if (donor !== null && food >= 1) {
+          var defense = { type: 'dispatch', seat: me, from: donor, to: capIdx, pct: 100, score: 999 };
+          if (!seenAction(defense)) return defense;
+        }
+      }
+    }
+
+    /* 1b. 首都守备：敌人在附近时，把相邻后方兵力补进首都 */
+    if (cfg.defend && capIdx >= 0 && state.cells[capIdx].owner === me && food >= 1 && (cfg.capGuard || 0) > 0) {
+      var capNow = state.cells[capIdx];
+      if (enemyDist[capIdx] <= (cfg.capDanger || 1) && capNow.troops < cfg.capGuard) {
+        var guardNeed = cfg.capGuard - capNow.troops;
+        var guardMoves = [];
+        var nbG = neighbors(state, capIdx);
+        for (var g1 = 0; g1 < nbG.length; g1++) {
+          var gFrom = nbG[g1];
+          var gSrc = state.cells[gFrom];
+          if (gFrom === capIdx || gSrc.owner !== me || gSrc.troops < 2) continue;
+          var guardPct = Math.min(100, Math.max(1, Math.ceil(guardNeed * 100 / gSrc.troops)));
+          var guardMoved = Math.floor(gSrc.troops * guardPct / 100);
+          if (guardMoved < 1) continue;
+          if (enemyDist[gFrom] <= 1 && guardMoved >= gSrc.troops) continue;
+          var guardScore = (enemyDist[gFrom] > 1 ? 12 : 0) + Math.min(gSrc.troops, 30) * 0.2 - Math.abs(guardMoved - guardNeed) * 0.1;
+          guardMoves.push({ type: 'dispatch', seat: me, from: gFrom, to: capIdx, pct: guardPct, score: guardScore });
+        }
+        var guardMove = choose(guardMoves);
+        if (guardMove) return guardMove;
+      }
+    }
+
+    /* 2. 斩首：相邻敌首都 0 兵 → 1 粮占领 */
+    if (food >= 1) {
+      var kills = [];
+      for (var k1 = 0; k1 < own.length; k1++) {
+        var fromK = own[k1];
+        var nbK = neighbors(state, fromK);
+        for (var k2 = 0; k2 < nbK.length; k2++) {
+          var toK = nbK[k2];
+          var dK = state.cells[toK];
+          if (dK.owner === null || dK.owner === me || dK.troops !== 0) continue;
+          if (state.cells[fromK].troops < 1) continue;
+          var pK = state.players[dK.owner];
+          if (pK && pK.capital === toK) kills.push({ type: 'annex', seat: me, from: fromK, to: toK, pct: 100, score: 1000 });
+        }
+      }
+      var kill = choose(kills);
+      if (kill) return kill;
+    }
+
+    /* 2b. 困难：先接手敌方无兵建筑，避免长期产能被对手继续利用 */
+    if (cfg.annexFirst && food >= 1) {
+      var earlyAnnexes = [];
+      for (var ea1 = 0; ea1 < own.length; ea1++) {
+        var fromEA = own[ea1];
+        var srcEA = state.cells[fromEA];
+        if (srcEA.troops < 1) continue;
+        var nbEA = neighbors(state, fromEA);
+        for (var ea2 = 0; ea2 < nbEA.length; ea2++) {
+          var toEA = nbEA[ea2];
+          var dEA = state.cells[toEA];
+          if (dEA.owner === null || dEA.owner === me || dEA.troops !== 0) continue;
+          if (!dEA.building) continue;
+          var pctEA = cfg.annexPct;
+          if (Math.floor(srcEA.troops * pctEA / 100) < 1) pctEA = 100;
+          if (Math.floor(srcEA.troops * pctEA / 100) < 1) continue;
+          var scoreEA = 8 + (state.players[dEA.owner] && state.players[dEA.owner].capital === toEA ? 500 : 0);
+          earlyAnnexes.push({ type: 'annex', seat: me, from: fromEA, to: toEA, pct: pctEA, score: scoreEA });
+        }
+      }
+      var ea = choose(earlyAnnexes);
+      if (ea) return ea;
+    }
+
+    /* 3. 攻击 */
+    var skipAttacks = cfg.skip && random() < cfg.skip;
+    if (!skipAttacks && food >= 1) {
+      var attacks = [];
+      for (var a1 = 0; a1 < own.length; a1++) {
+        var fromA = own[a1];
+        var src = state.cells[fromA];
+        if (src.troops < 1) continue;
+        var nbA = neighbors(state, fromA);
+        for (var a2 = 0; a2 < nbA.length; a2++) {
+          var toA = nbA[a2];
+          var dst = state.cells[toA];
+          if (dst.owner === null || dst.owner === me || dst.troops < 1) continue;
+          if (src.troops <= dst.troops + cfg.attackMargin) continue;
+          var isCap = state.players[dst.owner] && state.players[dst.owner].capital === toA;
+          var need = isCap && level !== 'easy' ? 2 : 1;
+          if (food < need) continue;
+          var score = (src.troops - dst.troops) * 0.5 + 4;
+          if (dst.building) score += 6;
+          if (isCap) score += cfg.targetCapital ? 40 : 8;
+          if (cfg.combo && food >= 2) score += 3;
+          attacks.push({ type: 'attack', seat: me, from: fromA, to: toA, score: score });
+        }
+      }
+      var atk = choose(attacks);
+      if (atk) return atk;
+    }
+
+    /* 4. 占领清空后的敌格 */
+    if (food >= 1) {
+      var annexes = [];
+      for (var n1 = 0; n1 < own.length; n1++) {
+        var fromN = own[n1];
+        var nbN = neighbors(state, fromN);
+        for (var n2 = 0; n2 < nbN.length; n2++) {
+          var toN = nbN[n2];
+          var dN = state.cells[toN];
+          if (dN.owner === null || dN.owner === me || dN.troops !== 0) continue;
+          var srcN = state.cells[fromN];
+          if (srcN.troops < 1) continue;
+          var pctN = cfg.annexPct;
+          if (Math.floor(srcN.troops * pctN / 100) < 1) pctN = 100;
+          if (Math.floor(srcN.troops * pctN / 100) < 1) continue;
+          var isCapN = state.players[dN.owner] && state.players[dN.owner].capital === toN;
+          var scoreN = 4;
+          if (dN.building) scoreN += 6;
+          if (isCapN) scoreN += 500;
+          annexes.push({ type: 'annex', seat: me, from: fromN, to: toN, pct: pctN, score: scoreN });
+        }
+      }
+      var an = choose(annexes);
+      if (an) return an;
+    }
+
+    /* 5. 建造 */
+    if (gold > 0) {
+      var builds = [];
+      var counts = { farm: 0, barracks: 0, mine: 0 };
+      for (var c3 = 0; c3 < own.length; c3++) {
+        var bcell = state.cells[own[c3]];
+        if (bcell.building && counts[bcell.building] != null) counts[bcell.building]++;
+      }
+      var income = incomeInfo(state, me);
+      for (var b1 = 0; b1 < own.length; b1++) {
+        var ci = own[b1];
+        if (ci === capIdx) continue;
+        var cellB = state.cells[ci];
+        if (cellB.building) continue;
+        var safety = enemyDist[ci];
+        var nearEnemy = safety <= 2;
+        var safeBonus = safety >= 3 ? 5 : 0;
+        if (gold >= CONFIG.buildings.mine.cost && counts.mine < 2 && safety >= 2) {
+          builds.push({ type: 'build', seat: me, cell: ci, building: 'mine', score: 8 + safeBonus + (gold < 100 ? 3 : 0) - counts.mine * 2 });
+        }
+        if (gold >= CONFIG.buildings.farm.cost && safety >= 2) {
+          builds.push({ type: 'build', seat: me, cell: ci, building: 'farm', score: 7 + safeBonus + (income.food < 3 ? 5 : 0) - counts.farm * 1.5 });
+        }
+        if (gold >= CONFIG.buildings.barracks.cost && (nearEnemy || safety <= 3)) {
+          builds.push({ type: 'build', seat: me, cell: ci, building: 'barracks', score: 7 + (nearEnemy ? 4 : 0) - counts.barracks * 2 });
+        }
+      }
+      if (builds.length) {
+        var built = null;
+        if (cfg.buildRandom && random() < cfg.buildRandom) {
+          var options = [];
+          for (var br = 0; br < builds.length; br++) if (!seenAction(builds[br])) options.push(builds[br]);
+          if (options.length) built = options[randInt(random, options.length)];
+        }
+        if (!built) built = choose(builds);
+        if (built) return built;
+      }
+    }
+
+    /* 6. 向无主格扩张 */
+    if (food >= 1) {
+      var expands = [];
+      for (var e1 = 0; e1 < own.length; e1++) {
+        var fromE = own[e1];
+        var srcE = state.cells[fromE];
+        if (srcE.troops < 1) continue;
+        var nbE = neighbors(state, fromE);
+        for (var e2 = 0; e2 < nbE.length; e2++) {
+          var toE = nbE[e2];
+          var dstE = state.cells[toE];
+          if (dstE.owner !== null) continue;
+          var ed = enemyDist[toE];
+          var scoreE = 3 + (dstE.building ? 8 : 0) + Math.max(0, 8 - Math.min(ed, 8)) * 0.4;
+          var chosenPct = -1, chosenMoved = 0;
+          for (var e3 = 0; e3 < cfg.expandPcts.length; e3++) {
+            var pct = cfg.expandPcts[e3];
+            var moved = Math.floor(srcE.troops * pct / 100);
+            if (moved < 1) continue;
+            if (fromE === capIdx && moved >= srcE.troops && enemyDist[capIdx] <= 2) continue;
+            chosenPct = pct; chosenMoved = moved; break;
+          }
+          if (chosenPct < 0) continue;
+          var risk = 0;
+          if (srcE.troops - chosenMoved === 0) {
+            var nbRisk = neighbors(state, fromE);
+            for (var r3 = 0; r3 < nbRisk.length; r3++) {
+              var rc3 = state.cells[nbRisk[r3]];
+              if (rc3.owner !== null && rc3.owner !== me) { risk = 10; break; }
+            }
+          }
+          expands.push({ type: 'dispatch', seat: me, from: fromE, to: toE, pct: chosenPct, score: scoreE - risk });
+        }
+      }
+      var ex = choose(expands);
+      if (ex) return ex;
+    }
+
+    /* 7. 向前线行军：把后方兵力逐格送向敌人方向 */
+    if (food >= 1) {
+      var marches = [];
+      for (var m1 = 0; m1 < own.length; m1++) {
+        var fromM = own[m1];
+        var srcM = state.cells[fromM];
+        if (srcM.troops < cfg.marchMin) continue;
+        var d0 = enemyDist[fromM];
+        if (d0 <= 1) continue;
+        if (fromM === capIdx && d0 <= 2) continue;
+        var nbM = neighbors(state, fromM);
+        for (var m2 = 0; m2 < nbM.length; m2++) {
+          var toM = nbM[m2];
+          if (toM === capIdx) continue;
+          var dstM = state.cells[toM];
+          if (dstM.owner !== null && dstM.owner !== me) continue;
+          var d1 = enemyDist[toM];
+          if (d1 >= d0) continue;
+          var movedM = Math.floor(srcM.troops * cfg.marchPct / 100);
+          if (movedM < 1) continue;
+          if (movedM >= srcM.troops && d0 <= 2) continue;
+          var scoreM = (d0 - d1) * 6 + Math.min(movedM, 25) * 0.3;
+          if (dstM.owner === me) scoreM += 1; else scoreM -= 2;
+          if (dstM.building) scoreM += 2;
+          marches.push({ type: 'dispatch', seat: me, from: fromM, to: toM, pct: cfg.marchPct, score: scoreM });
+        }
+      }
+      var march = choose(marches);
+      if (march) return march;
+    }
+
+    /* 8. 增援前线：相邻后方把兵力并入已接敌的己方格 */
+    if (food >= 1) {
+      var reinforces = [];
+      for (var f1 = 0; f1 < own.length; f1++) {
+        var toF = own[f1];
+        if (toF === capIdx) continue;
+        var dstF = state.cells[toF];
+        if (dstF.troops > 60) continue;
+        if (enemyDist[toF] > 1) continue;
+        var capThreat = false;
+        var nbCap = neighbors(state, toF);
+        for (var q1 = 0; q1 < nbCap.length; q1++) {
+          var qc = state.cells[nbCap[q1]];
+          if (qc.owner !== null && qc.owner !== me && state.players[qc.owner] && state.players[qc.owner].capital === nbCap[q1]) { capThreat = true; break; }
+        }
+        var nbF = neighbors(state, toF);
+        for (var f2 = 0; f2 < nbF.length; f2++) {
+          var fromF = nbF[f2];
+          if (fromF === capIdx) continue;
+          var srcF = state.cells[fromF];
+          if (srcF.owner !== me || srcF.troops < 5) continue;
+          if (enemyDist[fromF] <= 1 && srcF.troops < 15) continue;
+          var pctF = cfg.reinforcePct;
+          var movedF = Math.floor(srcF.troops * pctF / 100);
+          if (movedF < 1) continue;
+          if (movedF >= srcF.troops && enemyDist[fromF] <= 1) continue;
+          var scoreF = 6 + (60 - dstF.troops) * 0.05 + (capThreat ? 15 : 0);
+          reinforces.push({ type: 'dispatch', seat: me, from: fromF, to: toF, pct: pctF, score: scoreF });
+        }
+      }
+      var rf = choose(reinforces);
+      if (rf) return rf;
+    }
+
+    return null;
+  }
+
+  /* ---------- 导出 ---------- */
+  return {
+    CONFIG: CONFIG,
+    makeRng: makeRng,
+    randInt: randInt,
+    pick: pick,
+    shuffle: shuffle,
+    idx: idx,
+    rc: rc,
+    inBounds: inBounds,
+    cellCount: cellCount,
+    neutralCountFor: neutralCountFor,
+    distCheb: distCheb,
+    isAdjacentCell: isAdjacentCell,
+    neighbors: neighbors,
+    makeBaseState: makeBaseState,
+    createGame: createGame,
+    createTutorialGame: createTutorialGame,
+    generateMap: generateMap,
+    produce: produce,
+    incomeInfo: incomeInfo,
+    canDispatch: canDispatch,
+    dispatch: dispatch,
+    canAttack: canAttack,
+    previewAttack: previewAttack,
+    attack: attack,
+    canAnnex: canAnnex,
+    annex: annex,
+    canBuild: canBuild,
+    build: build,
+    eliminatePlayer: eliminatePlayer,
+    checkVictory: checkVictory,
+    aliveSeats: aliveSeats,
+    nextAliveSeat: nextAliveSeat,
+    endTurn: endTurn,
+    applyAction: applyAction,
+    actionSignature: actionSignature,
+    countOwned: countOwned,
+    troopTotal: troopTotal,
+    debugInvariants: debugInvariants,
+    aiChooseAction: aiChooseAction,
+    AI_CFG: AI_CFG
+  };
+})();
+
+if (typeof globalThis !== 'undefined') globalThis.GameCore = GameCore;
+if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
+
+</script>
+<script>
+/* ============================================================
+   四方领土战 — ui.js
+   DOM 界面、Canvas 像素棋盘、教程、AI 回合驱动。
+   ============================================================ */
+(function () {
+  'use strict';
+  var Core = window.GameCore;
+  if (!Core) {
+    document.body.innerHTML = '<div style="color:#fff;padding:30px;font-family:monospace">规则引擎加载失败：请确认文件完整。</div>';
+    return;
+  }
+  var CONFIG = Core.CONFIG;
+  var COLORS = CONFIG.colors;
+  var AI_LEVELS = CONFIG.aiLevels;
+  var SIZES = CONFIG.sizes;
+  var S = CONFIG.sizeInfo;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function pname(seat) { return CONFIG.colorNames[seat] + '方'; }
+  function pcolor(seat) { return COLORS[seat]; }
+  function psub(seat) {
+    var p = app.state ? app.state.players[seat] : null;
+    if (!p) return '';
+    return p.kind === 'human' ? ('玩家' + (seat + 1)) : ('电脑·' + AI_LEVELS[p.level]);
+  }
+  function pfull(seat) { return pname(seat) + ' · ' + psub(seat); }
+  function seatSpan(seat) {
+    return '<span style="color:' + pcolor(seat) + ';font-weight:700">' + pname(seat) + '</span>';
+  }
+  function ownerSpan(cell) {
+    if (!cell || cell.owner === null) return '<span class="muted">无主</span>';
+    return '<span style="color:' + pcolor(cell.owner) + ';font-weight:700">' + pname(cell.owner) + '</span>';
+  }
+  function coord(i) {
+    var w = app.state.width, r = Math.floor(i / w), c = i % w;
+    return '(' + (r + 1) + ',' + (c + 1) + ')';
+  }
+  function mapName(w, h) { return w + '×' + h; }
+  function mapTime(w, h) {
+    var preset = (w === h && S[w]) ? S[w] : null;
+    if (preset) return preset.time;
+    var m = Math.max(8, Math.round(w * h / 3.6));
+    return '约 ' + Math.max(6, m - 2) + '–' + (m + 5) + ' 分钟';
+  }
+  function neutralFor(w, h) { return Core.neutralCountFor(w, h); }
+  function buildingName(type) {
+    var b = CONFIG.buildings[type];
+    return b ? b.name : type;
+  }
+  function buildingDesc(type) {
+    var b = CONFIG.buildings[type];
+    if (!b) return '';
+    var parts = [];
+    if (b.food) parts.push('+' + b.food + ' 粮');
+    if (b.gold) parts.push('+' + b.gold + ' 金');
+    if (b.troops) parts.push('本格 +' + b.troops + ' 兵');
+    return parts.join(' · ');
+  }
+  function countHumanAlive() {
+    if (!app.state) return 0;
+    var n = 0;
+    for (var i = 0; i < 4; i++) if (app.state.players[i].alive && app.state.players[i].kind === 'human') n++;
+    return n;
+  }
+  function countBuildings(seat) {
+    if (!app.state) return 0;
+    var n = 0;
+    for (var i = 0; i < app.state.cells.length; i++) if (app.state.cells[i].owner === seat && app.state.cells[i].building) n++;
+    return n;
+  }
+  function makeSeed() { return ((Date.now() ^ Math.floor(Math.random() * 4294967295)) >>> 0); }
+  function isGameScreen() { return el.screenGame && el.screenGame.classList.contains('active'); }
+
+  var app = {
+    screen: 'menu',
+    settings: {
+      width: CONFIG.defaultWidth,
+      height: CONFIG.defaultHeight,
+      seats: [
+        { kind: 'human', level: 'normal' },
+        { kind: 'ai', level: 'normal' },
+        { kind: 'ai', level: 'normal' },
+        { kind: 'ai', level: 'normal' }
+      ]
+    },
+    state: null,
+    rngs: null,
+    selected: null,
+    hover: null,
+    busy: false,
+    aiTimer: null,
+    aiSeat: -1,
+    aiMemo: new Set(),
+    aiActions: 0,
+    lastAction: null,
+    tutorial: null,
+    tut: [],
+    paused: false,
+    gameOverShown: false,
+    modalClosable: true,
+    cellPx: 48,
+    lastHover: -1
+  };
+  var el = {};
+  var TUT = [];
+  var spriteCache = {};
+  var SPRITE_PALETTE = {
+    K: '#080a12', W: '#e8e4d8', S: '#8d94a8', s: '#5d6478', D: '#363c4e',
+    B: '#8a5a30', b: '#5c3a1e', G: '#4f8f4a', g: '#2f5a2f', Y: '#e8c14a',
+    y: '#9a7a20', C: '#6ec6c6', T: '#c9a15a', R: '#767d92', r: '#4d5468'
+  };
+
+  function cacheEls() {
+    el.screenMenu = $('screen-menu');
+    el.screenSetup = $('screen-setup');
+    el.screenGame = $('screen-game');
+    el.setupSizes = $('setup-sizes');
+    el.setupWidth = $('setup-width');
+    el.setupHeight = $('setup-height');
+    el.setupSeats = $('setup-seats');
+    el.sizeHint = $('size-hint');
+    el.setupNote = $('setup-note');
+    el.btnStartGame = $('btn-start-game');
+    el.playersBar = $('players-bar');
+    el.gameRound = $('game-round');
+    el.gameCurrent = $('game-current');
+    el.boardWrap = $('board-wrap');
+    el.board = $('board');
+    el.boardHint = $('board-hint');
+    el.cellBody = $('cell-body');
+    el.cellActions = $('cell-actions');
+    el.logList = $('log-list');
+    el.btnEndTurn = $('btn-end-turn');
+    el.spectatorBanner = $('spectator-banner');
+    el.tutorialStrip = $('tutorial-strip');
+    el.tutStep = $('tut-step');
+    el.tutTitle = $('tut-title');
+    el.tutText = $('tut-text');
+    el.tutHint = $('tut-hint');
+    el.modalRoot = $('modal-root');
+    el.modalBox = $('modal-box');
+    el.manualOverlay = $('manual-overlay');
+    el.toastRoot = $('toast-root');
+  }
+
+  /* ---------- 屏幕切换 ---------- */
+  function showScreen(name) {
+    app.screen = name;
+    el.screenMenu.classList.toggle('active', name === 'menu');
+    el.screenSetup.classList.toggle('active', name === 'setup');
+    el.screenGame.classList.toggle('active', name === 'game');
+    document.body.style.overflow = name === 'game' ? 'hidden' : 'auto';
+    if (name === 'game') {
+      setTimeout(drawBoard, 30);
+    }
+  }
+
+  /* ---------- 提示 ---------- */
+  function toast(msg, isErr) {
+    if (!el.toastRoot) return;
+    var existing = el.toastRoot.children;
+    for (var ti = 0; ti < existing.length; ti++) {
+      if (existing[ti].textContent === msg) return;
+    }
+    var d = document.createElement('div');
+    d.className = 'toast' + (isErr ? ' err' : '');
+    d.textContent = msg;
+    el.toastRoot.appendChild(d);
+    while (el.toastRoot.children.length > 2) el.toastRoot.removeChild(el.toastRoot.firstChild);
+    setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, isErr ? 3200 : 2400);
+  }
+
+  /* ---------- 设置界面 ---------- */
+  function renderSetup() {
+    var selW = app.settings.width, selH = app.settings.height;
+    if (el.setupWidth) el.setupWidth.value = selW;
+    if (el.setupHeight) el.setupHeight.value = selH;
+    el.setupSizes.innerHTML = SIZES.map(function (n) {
+      var i = S[n];
+      var desc = n === 7 ? '贴身快攻' : (n === 9 ? '标准战场' : '大纵深');
+      return '<div class="size-card' + (selW === n && selH === n ? ' sel' : '') + '" data-size="' + n + '">' +
+        '<div class="size-num">' + i.name + '</div>' +
+        '<div class="size-time">' + i.time + '</div>' +
+        '<div class="size-desc">' + desc + '</div></div>';
+    }).join('');
+    el.sizeHint.innerHTML = '当前：<b>' + mapName(selW, selH) + '</b> · ' + mapTime(selW, selH) + ' · 无主设施 ' + neutralFor(selW, selH) + ' 个。<br>四个首都各据一个象限，随机落位；先手随机。';
+
+    el.setupSeats.innerHTML = app.settings.seats.map(function (s, i) {
+      var isHuman = s.kind === 'human';
+      var levelOpts = Object.keys(AI_LEVELS).map(function (k) {
+        return '<option value="' + k + '"' + (s.level === k ? ' selected' : '') + '>' + AI_LEVELS[k] + '</option>';
+      }).join('');
+      return '<div class="seat-row" data-seat="' + i + '">' +
+        '<span class="seat-swatch" style="background:' + pcolor(i) + '"></span>' +
+        '<div><span class="seat-name" style="color:' + pcolor(i) + '">' + pname(i) + '</span>' +
+        '<span class="seat-sub">' + (isHuman ? '玩家' + (i + 1) : '电脑座位') + '</span></div>' +
+        '<div class="seg">' +
+        '<button type="button" data-kind="human" class="' + (isHuman ? 'on' : '') + '">人类</button>' +
+        '<button type="button" data-kind="ai" class="' + (!isHuman ? 'on' : '') + '">电脑</button>' +
+        '</div>' +
+        '<select data-level="' + i + '"' + (isHuman ? ' disabled' : '') + '>' + levelOpts + '</select>' +
+        '</div>';
+    }).join('');
+
+    var humans = app.settings.seats.filter(function (s) { return s.kind === 'human'; }).length;
+    var ais = 4 - humans;
+    el.setupNote.innerHTML = humans > 0
+      ? ('当前：<b style="color:#ffe9a8">' + humans + ' 人类 + ' + ais + ' 电脑</b> · 点击“进入战场”随机先手开局。')
+      : '<span class="danger">至少需要 1 名人类玩家。</span>';
+    el.btnStartGame.disabled = humans === 0;
+    el.btnStartGame.title = humans === 0 ? '至少需要 1 名人类玩家' : '';
+  }
+
+  function setPreset(humans) {
+    for (var i = 0; i < 4; i++) {
+      app.settings.seats[i] = { kind: i < humans ? 'human' : 'ai', level: 'normal' };
+    }
+    renderSetup();
+  }
+
+  /* ---------- 游戏初始化 ---------- */
+  function beginGame(opts) {
+    stopAi();
+    closeModal(true);
+    closeManual();
+    app.tutorial = null;
+    TUT = [];
+    var width = clampDim(opts.width != null ? opts.width : (opts.size != null ? opts.size : CONFIG.defaultWidth), CONFIG.defaultWidth);
+    var height = clampDim(opts.height != null ? opts.height : (opts.size != null ? opts.size : CONFIG.defaultHeight), CONFIG.defaultHeight);
+    app.settings = {
+      width: width,
+      height: height,
+      seats: opts.seats.map(function (s) { return { kind: s.kind, level: s.level || 'normal' }; })
+    };
+    var seed = makeSeed();
+    var seats = app.settings.seats.map(function (s) { return { kind: s.kind, level: s.level }; });
+    app.state = Core.createGame({ width: width, height: height, seats: seats, seed: seed });
+    app.rngs = seats.map(function (s, i) {
+      return Core.makeRng((seed * 2654435761 + i * 7919 + 17) >>> 0);
+    });
+    app.selected = null;
+    app.hover = null;
+    app.lastAction = null;
+    app.busy = false;
+    app.paused = false;
+    app.gameOverShown = false;
+    app.aiSeat = -1;
+    app.aiMemo = new Set();
+    app.aiActions = 0;
+    el.spectatorBanner.classList.add('hidden');
+    el.boardHint.classList.add('hidden');
+    showScreen('game');
+    renderAll();
+    setTimeout(function () { drawBoard(); }, 40);
+    toast('随机先手：' + pname(app.state.currentSeat) + '（' + (app.state.players[app.state.currentSeat].kind === 'human' ? '玩家' : '电脑') + '）');
+    startTurnFlow(true);
+  }
+
+  function startTurnFlow(initial) {
+    if (!app.state || app.state.phase !== 'playing') return;
+    var s = app.state;
+    var seat = s.currentSeat;
+    var p = s.players[seat];
+    if (!p || !p.alive) {
+      var r = Core.endTurn(s);
+      if (r.ok) { renderAll(); startTurnFlow(false); }
+      return;
+    }
+    app.lastHover = -1;
+    el.boardHint.classList.add('hidden');
+    if (p.kind === 'ai') {
+      app.busy = true;
+      app.selected = null;
+      renderAll();
+      runAiSeat(seat);
+      return;
+    }
+    app.busy = false;
+    app.selected = p.capital >= 0 ? p.capital : null;
+    renderAll();
+    if (!app.tutorial && countHumanAlive() > 1) {
+      openPass(seat);
+    } else if (!app.tutorial) {
+      toast('你的回合：' + pname(seat) + ' · 第 ' + s.round + ' 回合');
+    }
+  }
+
+  function openPass(seat) {
+    app.busy = true;
+    var p = app.state.players[seat];
+    var cells = Core.countOwned(app.state, seat);
+    var troops = Core.troopTotal(app.state, seat);
+    openModal(
+      '<div class="pass-box">' +
+      '<div class="pass-swatch" style="background:' + pcolor(seat) + '"></div>' +
+      '<div class="pass-name" style="color:' + pcolor(seat) + '">' + pname(seat) + '</div>' +
+      '<div class="pass-sub">' + psub(seat) + ' · 第 ' + app.state.round + ' 回合</div>' +
+      '<div class="pass-stats"><span>粮草 <b>' + app.state.food[seat] + '</b></span><span>金银 <b>' + app.state.gold[seat] + '</b></span><span>领地 <b>' + cells + '</b></span><span>兵力 <b>' + troops + '</b></span></div>' +
+      '<div class="hint">请把设备交给 ' + pname(seat) + '。所有信息都是公开的，准备好后开始行动。</div>' +
+      '<div class="modal-actions" style="justify-content:center"><button class="pbtn big primary" id="pass-go">开始行动 →</button></div>' +
+      '</div>',
+      { narrow: true, closable: false, after: function () {
+        $('pass-go').onclick = function () {
+          closeModal(true);
+          app.busy = false;
+          app.selected = p.capital >= 0 ? p.capital : null;
+          renderAll();
+          toast('轮到 ' + pname(seat));
+        };
+      } }
+    );
+  }
+
+  function stopAi() {
+    if (app.aiTimer) { clearTimeout(app.aiTimer); app.aiTimer = null; }
+  }
+
+  /* ---------- 顶栏 / 玩家卡 ---------- */
+  function renderTopBar() {
+    if (!app.state) return;
+    var s = app.state;
+    el.gameRound.textContent = '第 ' + s.round + ' 回合';
+    var cur = s.currentSeat;
+    var curText = s.phase === 'over' ? '对局结束' : (pname(cur) + ' · ' + psub(cur) + ' 行动中');
+    el.gameCurrent.textContent = curText;
+    el.gameCurrent.style.color = s.phase === 'over' ? '#ffe9a8' : pcolor(cur);
+    el.playersBar.innerHTML = s.players.map(function (p, i) {
+      var alive = p.alive;
+      var isCur = i === cur && s.phase === 'playing';
+      var tag = p.kind === 'human' ? ('玩家' + (i + 1)) : ('电脑·' + AI_LEVELS[p.level]);
+      var stats = alive
+        ? '<span>粮 <b>' + s.food[i] + '</b></span><span>金 <b>' + s.gold[i] + '</b></span><span>地 <b>' + Core.countOwned(s, i) + '</b></span><span>兵 <b>' + Core.troopTotal(s, i) + '</b></span>'
+        : '<span class="danger">已淘汰</span>';
+      return '<div class="pcard' + (isCur ? ' active' : '') + (alive ? '' : ' dead') + '" data-ps="' + i + '" title="点击定位首都">' +
+        '<div class="pc-top"><span class="swatch" style="background:' + pcolor(i) + '"></span>' +
+        '<span class="pname" style="color:' + pcolor(i) + '">' + pname(i) + '</span>' +
+        '<span class="ptag">' + tag + '</span></div>' +
+        '<div class="pstats">' + stats + '</div></div>';
+    }).join('');
+    if (s.phase !== 'playing') el.spectatorBanner.classList.add('hidden');
+    else el.spectatorBanner.classList.toggle('hidden', countHumanAlive() > 0);
+  }
+
+  /* ---------- 战报 ---------- */
+  function resultText(r) {
+    if (r === 'win') return '敌格清空';
+    if (r === 'equal') return '双方归零';
+    return '攻方归零';
+  }
+  function renderLog() {
+    if (!app.state) { el.logList.innerHTML = ''; return; }
+    var s = app.state;
+    var entries = s.log.slice(-60);
+    var round = s.round;
+    var out = [];
+    for (var i = 0; i < entries.length; i++) {
+      var e = entries[i];
+      if (e.t === 'turn') round = e.round;
+      if (e.t === 'start') round = 1;
+      if (e.t === 'start') {
+        out.push('<div class="log-line"><span class="tag">开局</span>' + mapName(e.width || s.width, e.height || s.height) + ' · ' + seatSpan(e.first) + ' 先手 · 种子 ' + e.seed + '</div>');
+      } else if (e.t === 'turn') {
+        var g = e.gains || { food: 0, gold: 0, troops: [] };
+        var extra = '回合开始：+ ' + g.food + ' 粮，+ ' + g.gold + ' 金';
+        var tm = 0;
+        for (var t = 0; t < (g.troops || []).length; t++) tm += g.troops[t].amount;
+        if (tm) extra += '，兵营 +' + tm + ' 兵';
+        if (!g.food && !g.gold && !tm) extra += '（无建筑产出）';
+        out.push('<div class="log-line"><span class="tag">第' + e.round + '回合</span>' + seatSpan(e.seat) + ' ' + extra + '</div>');
+      } else if (e.t === 'dispatch') {
+        out.push('<div class="log-line"><span class="tag">调遣</span>' + seatSpan(e.seat) + ' ' + coord(e.from) + '→' + coord(e.to) + ' · ' + e.moved + ' 兵' + (e.claimed ? '（占领无主）' : '（合并）') + '</div>');
+      } else if (e.t === 'attack') {
+        out.push('<div class="log-line"><span class="tag">攻击</span>' + seatSpan(e.seat) + ' ' + coord(e.from) + '→' + coord(e.to) + ' · ' + e.A + ' vs ' + e.D + ' · ' + resultText(e.result) + '</div>');
+      } else if (e.t === 'annex') {
+        var extra2 = e.wasCapital ? ' <span style="color:#ffd2d2;font-weight:700">占领首都！</span>' : '';
+        var b = e.building ? '（接管 ' + buildingName(e.building) + '）' : '';
+        out.push('<div class="log-line' + (e.wasCapital ? ' hl' : '') + '"><span class="tag">占领</span>' + seatSpan(e.seat) + ' ' + coord(e.from) + '→' + coord(e.to) + ' · 调兵 ' + (e.moved == null ? '?' : e.moved) + ' · 驻军 ' + (e.moved == null ? '?' : e.moved) + b + extra2 + '</div>');
+      } else if (e.t === 'build') {
+        out.push('<div class="log-line"><span class="tag">修建</span>' + seatSpan(e.seat) + ' ' + coord(e.cell) + ' · ' + buildingName(e.building) + ' · -' + e.cost + ' 金</div>');
+      } else if (e.t === 'eliminate') {
+        out.push('<div class="log-line hl"><span class="tag">淘汰</span>' + seatSpan(e.seat) + ' 首都失守，被 ' + seatSpan(e.by) + ' 淘汰</div>');
+      } else if (e.t === 'victory') {
+        out.push('<div class="log-line hl"><span class="tag">胜利</span>' + (e.winner == null ? '无人存活' : seatSpan(e.winner) + ' 统一天下') + '</div>');
+      }
+    }
+    out.reverse();
+    out = out.slice(0, 30);
+    el.logList.innerHTML = out.length ? out.join('') : '<div class="muted" style="font-size:11px">暂无记录。</div>';
+    el.logList.scrollTop = 0;
+  }
+
+  /* ---------- 棋盘绘制 ---------- */
+  function shade(hex, f) {
+    var n = parseInt(hex.slice(1), 16);
+    var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    if (f >= 0) {
+      r = Math.round(r + (255 - r) * f); g = Math.round(g + (255 - g) * f); b = Math.round(b + (255 - b) * f);
+    } else {
+      r = Math.round(r * (1 + f)); g = Math.round(g * (1 + f)); b = Math.round(b * (1 + f));
+    }
+    return 'rgb(' + clamp(r, 0, 255) + ',' + clamp(g, 0, 255) + ',' + clamp(b, 0, 255) + ')';
+  }
+  function mix(hexA, hexB, t) {
+    var a = parseInt(hexA.slice(1), 16), b = parseInt(hexB.slice(1), 16);
+    var ar = (a >> 16) & 255, ag = (a >> 8) & 255, ab = a & 255;
+    var br = (b >> 16) & 255, bg = (b >> 8) & 255, bb = b & 255;
+    return 'rgb(' + Math.round(ar + (br - ar) * t) + ',' + Math.round(ag + (bg - ag) * t) + ',' + Math.round(ab + (bb - ab) * t) + ')';
+  }
+
+  var SPRITES = {
+    capital: [
+      '................',
+      '.......KK.......',
+      '......KRRK......',
+      '.....KRRRRK.....',
+      '..KKKKRRRRKKKK..',
+      '..KRRRRRRRRRRK..',
+      '..KRWWRRRRWWRK..',
+      '..KRRRRRRRRRRK..',
+      '..KRRRRRRRRRRK..',
+      '..KRRKKKKKKRRK..',
+      '..KRRKWWWWKRRK..',
+      '..KRRKWWWWKRRK..',
+      '..KRRKKKKKKRRK..',
+      '..KKKKKKKKKKKK..',
+      '..KBBBBBBBBBBK..',
+      '..KKKKKKKKKKKK..'
+    ],
+    farm: [
+      '................',
+      '................',
+      '....KKKKKKKK....',
+      '...KGGGGGGGGK...',
+      '...KGgGgGgGgK...',
+      '...KGGGGGGGGK...',
+      '...KGgYGgYGgK...',
+      '...KGGGGGGGGK...',
+      '...KGgGgGgGgK...',
+      '..KKKKKKKKKKKK..',
+      '..KBBBBBBBBBBK..',
+      '..KBWBBWBBWBBK..',
+      '..KBBBBBBBBBBK..',
+      '..KKKKKKKKKKKK..',
+      '................',
+      '................'
+    ],
+    barracks: [
+      '................',
+      '.......KK.......',
+      '......KRRK......',
+      '.....KRRRRK.....',
+      '....KKKKKKKK....',
+      '...KSSSSSSSSK...',
+      '...KSWSSSSWSK...',
+      '...KSSSSSSSSK...',
+      '...KSSKKKKSSK...',
+      '...KSKDDDDKSK...',
+      '...KSKDWWKDSK...',
+      '...KSKDDDDKSK...',
+      '...KSKKKKKKSK...',
+      '...KSSSSSSSSK...',
+      '...KKKKKKKKKK...',
+      '................'
+    ],
+    mine: [
+      '................',
+      '.......KK.......',
+      '......KSSK......',
+      '.....KSSSSK.....',
+      '....KSSSSSSK....',
+      '...KSSSSSSSSK...',
+      '..KSSSSSSSSSSK..',
+      '..KSSSSSSSSSSK..',
+      '..KSSSKKKKSSSK..',
+      '..KSSKDDDDKSSK..',
+      '..KSKDDDDDDKSK..',
+      '..KSKDDWYDDKSK..',
+      '..KSKDDDDDDKSK..',
+      '..KSSKKKKKKSSK..',
+      '..KKKKKKKKKKKK..',
+      '................'
+    ]
+  };
+
+  function getSprite(type, color, neutral) {
+    var key = type + '|' + (neutral ? 'n' : color);
+    if (spriteCache[key]) return spriteCache[key];
+    var rows = SPRITES[type];
+    if (!rows) return null;
+    var cv = document.createElement('canvas');
+    cv.width = 16; cv.height = 16;
+    var g = cv.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    var pal = {};
+    for (var k in SPRITE_PALETTE) pal[k] = SPRITE_PALETTE[k];
+    if (!neutral) {
+      pal.R = color;
+      pal.r = shade(color, -0.45);
+    } else {
+      pal.R = '#767d92'; pal.r = '#4d5468';
+    }
+    for (var r = 0; r < 16; r++) {
+      for (var c = 0; c < 16; c++) {
+        var ch = rows[r].charAt(c);
+        if (ch === '.' || ch === '') continue;
+        g.fillStyle = pal[ch] || '#ff00ff';
+        g.fillRect(c, r, 1, 1);
+      }
+    }
+    spriteCache[key] = cv;
+    return cv;
+  }
+
+  function ensureCanvas() {
+    if (!app.state || !el.boardWrap) return;
+    var w = app.state.width, h = app.state.height;
+    var maxW = el.boardWrap.clientWidth - 10;
+    var maxH = el.boardWrap.clientHeight - 10;
+    if (maxW <= 0) maxW = 480;
+    if (maxH <= 0) maxH = 480;
+    var px = Math.floor(Math.min(maxW / w, maxH / h));
+    px = clamp(px, 16, 120);
+    var sizeW = px * w, sizeH = px * h;
+    if (el.board.width !== sizeW || el.board.height !== sizeH) {
+      el.board.width = sizeW;
+      el.board.height = sizeH;
+    }
+    el.board.style.width = sizeW + 'px';
+    el.board.style.height = sizeH + 'px';
+    app.cellPx = px;
+  }
+
+  function actionOf(from, to) {
+    if (!app.state) return null;
+    var src = app.state.cells[from], dst = app.state.cells[to];
+    if (!src || !dst || src.owner === null) return null;
+    if (src.troops < 1) return null;
+    if (dst.owner === null) return 'take';
+    if (dst.owner === src.owner) return 'move';
+    if (dst.troops === 0) return 'annex';
+    return 'atk';
+  }
+  var ACTION_COLOR = { move: '#58b06a', take: '#4cc7c7', annex: '#e8c14a', atk: '#ff6b6b' };
+
+  function drawBoard() {
+    if (!app.state || !isGameScreen()) return;
+    ensureCanvas();
+    var ctx = el.board.getContext('2d');
+    var s = app.state, w = s.width, h = s.height, px = app.cellPx;
+    var now = Date.now();
+    var pulse = (Math.sin(now / 220) + 1) / 2;
+    ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0, 0, el.board.width, el.board.height);
+    var actable = app.selected != null && !app.busy &&
+      s.currentSeat === s.cells[app.selected].owner &&
+      s.players[s.currentSeat].kind === 'human' &&
+      s.phase === 'playing';
+    for (var r = 0; r < h; r++) {
+      for (var c = 0; c < w; c++) {
+        var i = r * w + c;
+        var cell = s.cells[i];
+        var x = c * px, y = r * px;
+        var base = cell.owner === null ? '#1a2033' : mix('#151a2b', COLORS[cell.owner], 0.30);
+        ctx.fillStyle = ((r + c) % 2 === 0) ? base : shade(base, 0.035);
+        ctx.fillRect(x, y, px, px);
+        if (cell.owner !== null) {
+          ctx.strokeStyle = COLORS[cell.owner];
+          ctx.lineWidth = 2;
+          ctx.strokeRect(x + 1, y + 1, px - 2, px - 2);
+        } else {
+          ctx.strokeStyle = '#2d3652';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(x + 0.5, y + 0.5, px - 1, px - 1);
+        }
+        if (cell.building) {
+          var spr = getSprite(cell.building, cell.owner === null ? '#767d92' : COLORS[cell.owner], cell.owner === null);
+          if (spr) {
+            var sprSize = Math.max(16, Math.round(px * 0.68));
+            var dx = x + Math.floor((px - sprSize) / 2);
+            var dy = y + Math.floor((px - sprSize) / 2) - Math.max(1, Math.floor(px * 0.03));
+            ctx.drawImage(spr, dx, dy, sprSize, sprSize);
+          }
+          if (cell.building === 'capital') {
+            ctx.strokeStyle = '#e8c14a';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(x + 3, y + 3, px - 6, px - 6);
+          }
+        }
+        if (cell.owner !== null || cell.troops > 0) {
+          var txt = String(cell.troops);
+          var fs = Math.max(9, Math.round(px * 0.28));
+          if (txt.length >= 4) fs = Math.max(8, Math.round(px * 0.22));
+          ctx.font = '700 ' + fs + 'px Consolas, "Courier New", monospace';
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'bottom';
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = 'rgba(0,0,0,.85)';
+          ctx.strokeText(txt, x + px - 3, y + px - 2);
+          ctx.fillStyle = cell.troops === 0 ? '#8a93aa' : '#ffffff';
+          ctx.fillText(txt, x + px - 3, y + px - 2);
+        }
+        if (cell.owner !== null) {
+          ctx.font = '700 ' + Math.max(7, Math.round(px * 0.17)) + 'px Consolas, monospace';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'top';
+          ctx.globalAlpha = 0.9;
+          ctx.fillStyle = COLORS[cell.owner];
+          ctx.fillText(CONFIG.colorLetters[cell.owner], x + 3, y + 2);
+          ctx.globalAlpha = 1;
+        }
+        if (actable) {
+          var act = actionOf(app.selected, i);
+          if (act) {
+            ctx.strokeStyle = ACTION_COLOR[act];
+            ctx.lineWidth = 2;
+            ctx.globalAlpha = 0.55 + pulse * 0.45;
+            ctx.strokeRect(x + 3, y + 3, px - 6, px - 6);
+            ctx.globalAlpha = 1;
+          }
+        }
+        if (app.selected === i) {
+          ctx.strokeStyle = '#ffe9a8';
+          ctx.lineWidth = 3;
+          ctx.setLineDash([Math.max(3, Math.round(px * 0.12)), Math.max(2, Math.round(px * 0.08))]);
+          ctx.lineDashOffset = -now / 90;
+          ctx.strokeRect(x + 2, y + 2, px - 4, px - 4);
+          ctx.setLineDash([]);
+        }
+        if (app.tutorial && !app.tutorial.done) {
+          var step = TUT[app.tutorial.step];
+          if (step && (step.from === i || step.to === i)) {
+            ctx.strokeStyle = '#ffe9a8';
+            ctx.lineWidth = 2;
+            ctx.globalAlpha = 0.45 + pulse * 0.55;
+            ctx.strokeRect(x + 1, y + 1, px - 2, px - 2);
+            ctx.globalAlpha = 1;
+          }
+        }
+        if (app.lastAction && app.lastAction.at && now - app.lastAction.at < 900) {
+          if (app.lastAction.from === i || app.lastAction.to === i || app.lastAction.cell === i) {
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2;
+            ctx.globalAlpha = 0.8 - (now - app.lastAction.at) / 1200;
+            ctx.strokeRect(x + 2, y + 2, px - 4, px - 4);
+            ctx.globalAlpha = 1;
+          }
+        }
+        if (app.hover === i && !app.busy) {
+          ctx.strokeStyle = 'rgba(255,255,255,.65)';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(x + 0.5, y + 0.5, px - 1, px - 1);
+        }
+      }
+    }
+    ctx.strokeStyle = 'rgba(5,7,14,.7)';
+    ctx.lineWidth = 1;
+    for (var g = 1; g < w; g++) {
+      ctx.beginPath(); ctx.moveTo(g * px + 0.5, 0); ctx.lineTo(g * px + 0.5, h * px); ctx.stroke();
+    }
+    for (var g2 = 1; g2 < h; g2++) {
+      ctx.beginPath(); ctx.moveTo(0, g2 * px + 0.5); ctx.lineTo(w * px, g2 * px + 0.5); ctx.stroke();
+    }
+    ctx.strokeStyle = '#05070e';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(1, 1, w * px - 2, h * px - 2);
+  }
+
+  /* ---------- 格子情报与操作 ---------- */
+  function canAct() {
+    if (!app.state || app.state.phase !== 'playing' || app.busy) return false;
+    var s = app.state, p = s.players[s.currentSeat];
+    return p && p.alive && p.kind === 'human' && !(app.tutorial && app.tutorial.done);
+  }
+  function canSelectAction(seat) {
+    return app.state && app.state.currentSeat === seat && canAct();
+  }
+
+  function targetButtons(from, to, act) {
+    var s = app.state;
+    var src = s.cells[from], dst = s.cells[to];
+    var label = coord(to) + ' · ';
+    if (act === 'move') label += '友军 ' + dst.troops + '兵';
+    else if (act === 'take') label += '无主' + (dst.building ? '·' + buildingName(dst.building) : '');
+    else if (act === 'annex') label += pname(dst.owner) + ' 0兵';
+    else label += pname(dst.owner) + ' ' + dst.troops + '兵' + (dst.building ? '·' + buildingName(dst.building) : '');
+    var btnText = act === 'move' ? '调遣' : (act === 'take' ? '调遣占领' : (act === 'annex' ? '调兵占领' : '攻击 1粮'));
+    var btnTitle = act === 'annex' ? ('从出发格 ' + (src ? src.troops : 0) + ' 兵中按比例调兵，调出多少就驻军多少，消耗 1 粮草') : (act === 'atk' ? '攻击消耗 1 粮草，只清空兵力，不改变归属' : '');
+    var cls = act === 'atk' ? 'atk' : (act === 'annex' ? 'annex' : '');
+    var dis = (s.food[s.currentSeat] < 1 || (act === 'annex' && (!src || src.troops < 1))) ? ' disabled' : '';
+    var dataAct = act === 'atk' ? 'attack' : (act === 'annex' ? 'annex' : 'dispatch');
+    return '<div class="target-row"><span class="tr-main">' + label + '</span>' +
+      '<span class="tr-troops">' + (act === 'take' ? '→' : '') + '</span>' +
+      '<button class="mini-btn ' + cls + '" data-act="' + dataAct + '" data-from="' + from + '" data-to="' + to + '" title="' + btnTitle + '"' + dis + '>' + btnText + '</button></div>';
+  }
+
+  function renderPanel() {
+    if (!app.state) return;
+    var s = app.state;
+    var sel = app.selected;
+    if (sel == null) {
+      el.cellBody.innerHTML = '<div class="muted" style="font-size:12px;line-height:1.8">点击自己的格子查看可选行动。<br>点击相邻高亮格下达命令。<br>点击其他格只查看公开情报。</div>';
+      el.cellActions.innerHTML = '';
+    } else {
+      var cell = s.cells[sel];
+      var html = '<div class="cell-coord">坐标 ' + coord(sel) + '</div>';
+      html += '<div class="cell-owner">' + ownerSpan(cell) + (cell.owner !== null ? ' · ' + psub(cell.owner) : ' · 无主格') + '</div>';
+      html += '<div class="cell-troops">' + cell.troops + ' <span style="font-size:11px;color:#98a2bd">兵</span></div>';
+      if (cell.building) {
+        html += '<div class="cell-building">' + buildingName(cell.building) + ' <span class="muted">· ' + buildingDesc(cell.building) + '</span></div>';
+        if (cell.building === 'capital') html += '<div class="cell-note danger">首都：该格被占领即淘汰。</div>';
+      } else {
+        html += '<div class="cell-building muted">无建筑</div>';
+      }
+      if (cell.owner === null) {
+        html += '<div class="cell-note">无主格不能直接“占领”；派兵进入才能取得，建筑会一并归你。</div>';
+      } else if (cell.owner !== s.currentSeat && cell.troops === 0) {
+        html += '<div class="cell-note">敌方 0 兵格：从相邻己方格按比例调兵占领（1 粮），调多少兵就驻军多少。' + (cell.building === 'capital' ? ' 这是敌方首都，占领即淘汰对方。' : '') + '</div>';
+      } else if (cell.owner !== s.currentSeat && cell.troops > 0) {
+        html += '<div class="cell-note">敌方有兵格：先攻击清空，再花 1 粮占领。' + (cell.building === 'capital' ? ' 清空首都兵力不会淘汰，必须占领。' : '') + '</div>';
+      } else if (cell.owner === s.currentSeat) {
+        html += '<div class="cell-note">你的粮草：<b class="gold">' + s.food[s.currentSeat] + '</b> · 金银：<b class="gold">' + s.gold[s.currentSeat] + '</b>。每次调遣/攻击/占领各花 1 粮。</div>';
+      }
+      el.cellBody.innerHTML = html;
+
+      var acts = '';
+      if (cell.owner === s.currentSeat && canAct()) {
+        if (!cell.building) {
+          acts += '<div class="build-title">修建建筑（花金银，不花粮草）</div><div class="build-row">';
+          CONFIG.buildTypes.forEach(function (type) {
+            var b = CONFIG.buildings[type];
+            var dis = s.gold[s.currentSeat] < b.cost ? ' disabled' : '';
+            acts += '<button type="button" class="build-btn' + dis + '" data-build="' + type + '"' + (dis ? ' disabled' : '') + '><b>' + b.name + '</b><span>' + b.cost + ' 金 · ' + buildingDesc(type) + '</span></button>';
+          });
+          acts += '</div>';
+        } else {
+          if (cell.building !== 'capital') acts += '<div class="cell-note">已有建筑，不能拆除或替换。</div>';
+        }
+        var nbrs = Core.neighbors(s, sel);
+        var rows = [];
+        for (var i = 0; i < nbrs.length; i++) {
+          var to = nbrs[i], dst = s.cells[to];
+          if (dst.owner === null) {
+            if (cell.troops > 0) rows.push(targetButtons(sel, to, 'take'));
+          } else if (dst.owner === s.currentSeat) {
+            if (cell.troops > 0) rows.push(targetButtons(sel, to, 'move'));
+          } else if (dst.troops === 0) {
+            if (cell.troops > 0) rows.push(targetButtons(sel, to, 'annex'));
+          } else {
+            if (cell.troops > 0) rows.push(targetButtons(sel, to, 'atk'));
+          }
+        }
+        if (rows.length) {
+          acts += '<div class="build-title">相邻目标（也可直接点棋盘）</div><div class="action-list">' + rows.join('') + '</div>';
+        } else {
+          acts += '<div class="cell-note">相邻没有可执行的命令。先向无主方向调兵扩张，或结束回合。</div>';
+        }
+        if (cell.troops < 1) acts += '<div class="cell-note">本格 0 兵：不能调遣、攻击或占领；仍可修建建筑。</div>';
+      } else if (cell.owner !== s.currentSeat && canAct()) {
+        var ownSources = [];
+        var nn = Core.neighbors(s, sel);
+        for (var j = 0; j < nn.length; j++) {
+          if (s.cells[nn[j]].owner === s.currentSeat) ownSources.push(nn[j]);
+        }
+        if (cell.owner === null) {
+          if (ownSources.length) {
+            acts += '<div class="build-title">从相邻己方格调兵进入</div><div class="action-list">';
+            for (var k = 0; k < ownSources.length; k++) {
+              var src = s.cells[ownSources[k]];
+              if (src.troops < 1) continue;
+              acts += '<div class="target-row"><span class="tr-main">' + coord(ownSources[k]) + ' · ' + src.troops + '兵</span>' +
+                '<button class="mini-btn" data-act="dispatch" data-from="' + ownSources[k] + '" data-to="' + sel + '"' + (s.food[s.currentSeat] < 1 ? ' disabled' : '') + '>调兵占领</button></div>';
+            }
+            acts += '</div>';
+          } else {
+            acts += '<div class="cell-note">相邻没有你的格子；无法直接进入。</div>';
+          }
+        } else if (cell.troops === 0) {
+          var annexSources = [];
+          for (var q = 0; q < ownSources.length; q++) if (s.cells[ownSources[q]].troops > 0) annexSources.push(ownSources[q]);
+          if (annexSources.length) {
+            acts += '<div class="build-title">从相邻己方格调兵占领（1粮）</div><div class="action-list">';
+            for (var q2 = 0; q2 < annexSources.length; q2++) {
+              var asrc = s.cells[annexSources[q2]];
+              acts += '<div class="target-row"><span class="tr-main">' + coord(annexSources[q2]) + ' · ' + asrc.troops + '兵</span>' +
+                '<button class="mini-btn annex" data-act="annex" data-from="' + annexSources[q2] + '" data-to="' + sel + '"' + (s.food[s.currentSeat] < 1 ? ' disabled' : '') + '>调兵占领 1粮</button></div>';
+            }
+            acts += '</div>';
+          } else {
+            acts += '<div class="cell-note">相邻没有带兵的己方格；先调兵过来，再占领。</div>';
+          }
+        } else {
+          var atkSources = [];
+          for (var w = 0; w < ownSources.length; w++) if (s.cells[ownSources[w]].troops > 0) atkSources.push(ownSources[w]);
+          if (atkSources.length) {
+            acts += '<div class="build-title">用相邻己方格攻击（1粮）</div><div class="action-list">';
+            for (var e = 0; e < atkSources.length; e++) {
+              acts += '<div class="target-row"><span class="tr-main">' + coord(atkSources[e]) + ' · ' + s.cells[atkSources[e]].troops + '兵</span>' +
+                '<button class="mini-btn atk" data-act="attack" data-from="' + atkSources[e] + '" data-to="' + sel + '"' + (s.food[s.currentSeat] < 1 ? ' disabled' : '') + '>攻击 1粮</button></div>';
+            }
+            acts += '</div>';
+          } else {
+            acts += '<div class="cell-note">相邻没有带兵己方格；无法攻击。</div>';
+          }
+        }
+      } else if (cell.owner === s.currentSeat && !canAct()) {
+        acts += '<div class="cell-note">现在不能行动（等待当前玩家或电脑行动结束）。</div>';
+      }
+      el.cellActions.innerHTML = acts;
+    }
+    el.btnEndTurn.disabled = !canAct();
+    el.btnEndTurn.textContent = app.state.phase === 'over' ? '对局结束' :
+      (countHumanAlive() === 0 ? '观战中' : (canAct() ? '结束回合' : '等待中…'));
+    el.btnEndTurn.classList.toggle('pulse', canAct() && !app.tutorial);
+  }
+
+  function renderAll() {
+    renderTopBar();
+    renderLog();
+    renderPanel();
+    drawBoard();
+  }
+
+  /* ---------- 选中 / 点击 ---------- */
+  function onCellClick(idx) {
+    if (!app.state || app.state.phase !== 'playing' || app.busy) return;
+    var s = app.state;
+    if (app.tutorial && app.tutorial.done) return;
+    if (app.selected != null && app.selected !== idx && canAct()) {
+      var src = s.cells[app.selected];
+      if (src.owner === s.currentSeat && Core.isAdjacentCell(s, app.selected, idx)) {
+        var act = actionOf(app.selected, idx);
+        if (act === 'move' || act === 'take') { openDispatchModal(app.selected, idx); return; }
+        if (act === 'annex') { openAnnexModal(app.selected, idx); return; }
+        if (act === 'atk') { openAttackModal(app.selected, idx); return; }
+      }
+    }
+    app.selected = idx;
+    app.lastAction = null;
+    renderAll();
+  }
+
+  function cellFromEvent(e) {
+    if (!app.state) return null;
+    var rect = el.board.getBoundingClientRect();
+    var x = (e.clientX - rect.left) * (el.board.width / rect.width);
+    var y = (e.clientY - rect.top) * (el.board.height / rect.height);
+    var px = app.cellPx;
+    if (x < 0 || y < 0 || x >= app.state.width * px || y >= app.state.height * px) return null;
+    var c = Math.floor(x / px), r = Math.floor(y / px);
+    return r * app.state.width + c;
+  }
+
+  function updateHint(idx, e) {
+    if (idx == null) {
+      el.boardHint.classList.add('hidden');
+      return;
+    }
+    var cell = app.state.cells[idx];
+    var txt = '第' + (Math.floor(idx / app.state.width) + 1) + '行第' + (idx % app.state.width + 1) + '列 · ';
+    txt += (cell.owner === null ? '无主' : pname(cell.owner) + (cell.owner === app.state.currentSeat ? '（你）' : ''));
+    txt += ' · ' + cell.troops + '兵';
+    if (cell.building) txt += ' · ' + buildingName(cell.building);
+    el.boardHint.textContent = txt;
+    el.boardHint.classList.remove('hidden');
+    var wrapRect = el.boardWrap.getBoundingClientRect();
+    var x = e.clientX - wrapRect.left + 14;
+    var y = e.clientY - wrapRect.top + 14;
+    var maxX = el.boardWrap.clientWidth - el.boardHint.offsetWidth - 6;
+    var maxY = el.boardWrap.clientHeight - el.boardHint.offsetHeight - 6;
+    el.boardHint.style.left = clamp(x, 4, Math.max(4, maxX)) + 'px';
+    el.boardHint.style.top = clamp(y, 4, Math.max(4, maxY)) + 'px';
+  }
+
+  /* ---------- 弹窗基础 ---------- */
+  function openModal(html, opts) {
+    opts = opts || {};
+    app.modalClosable = opts.closable !== false;
+    el.modalBox.className = 'overlay-box' + (opts.wide ? ' wide' : '') + (opts.narrow ? ' narrow' : '');
+    el.modalBox.innerHTML = html;
+    el.modalRoot.classList.add('open');
+    if (opts.after) opts.after();
+  }
+  function closeModal(force) {
+    if (!app.modalClosable && !force) return;
+    el.modalRoot.classList.remove('open');
+    el.modalBox.innerHTML = '';
+    app.modalClosable = true;
+  }
+
+  function remainingFood() { return app.state.food[app.state.currentSeat]; }
+
+  function openDispatchModal(from, to, presetPct) {
+    var s = app.state;
+    var src = s.cells[from], dst = s.cells[to];
+    var neutral = dst.owner === null;
+    var title = neutral ? '调遣并占领无主格' : '调遣并合并友军';
+    var pct = typeof presetPct === 'number' ? presetPct : 50;
+    if (Math.floor(src.troops * pct / 100) < 1) pct = 100;
+    var html = '<h3 class="modal-title">' + title + '</h3>' +
+      '<div class="modal-sub">' + coord(from) + ' → ' + coord(to) + ' · ' + pname(s.currentSeat) + '</div>' +
+      '<div class="rowline"><span>出发格兵力</span><b>' + src.troops + '</b></div>' +
+      '<div class="rowline"><span>目标格</span><b>' + (neutral ? '无主' : '友军 ' + dst.troops + ' 兵') + (dst.building ? ' · ' + buildingName(dst.building) : '') + '</b></div>' +
+      '<div class="range-wrap"><input type="range" id="disp-range" min="1" max="100" value="' + pct + '"><div class="range-val" id="disp-pct">' + pct + '%</div></div>' +
+      '<div class="quick-pcts">' +
+      [25, 50, 75, 100].map(function (q) { return '<button class="pbtn small" data-pct="' + q + '">' + q + '%</button>'; }).join('') +
+      '</div>' +
+      '<div class="preview-box" id="disp-preview"></div>' +
+      '<div class="modal-actions"><button class="pbtn" id="disp-cancel">取消</button><button class="pbtn primary" id="disp-ok">确认调遣（1粮）</button></div>';
+    openModal(html, { after: function () {
+      var range = $('disp-range'), pctEl = $('disp-pct'), preview = $('disp-preview'), ok = $('disp-ok');
+      function update() {
+        var p = parseInt(range.value, 10);
+        pctEl.textContent = p + '%';
+        var moved = Math.floor(src.troops * p / 100);
+        var left = src.troops - moved;
+        var bad = moved < 1;
+        var targetAfter = dst.troops + moved;
+        var food = s.food[s.currentSeat];
+        var foodAfter = food - 1;
+        var lines = '';
+        if (bad) {
+          lines += '<div class="warn">当前比例向下取整后为 0 兵，无法调遣。请提高比例。</div>';
+        } else {
+          lines += '<div>调出 <span class="big">' + moved + '</span> 兵 · 出发格留下 <b>' + left + '</b> 兵</div>';
+          if (neutral) {
+            lines += '<div>目标格：<b>' + pname(s.currentSeat) + '</b> 占领，兵力 <b>' + targetAfter + '</b>' + (dst.building ? '，接管 ' + buildingName(dst.building) : '') + '</div>';
+          } else {
+            lines += '<div>目标格：友军合并，兵力 ' + dst.troops + ' → <b>' + targetAfter + '</b></div>';
+          }
+          lines += '<div>消耗 1 粮草，剩余 <b class="' + (foodAfter < 0 ? 'danger' : 'gold') + '">' + foodAfter + '</b> 粮草</div>';
+        }
+        preview.innerHTML = lines;
+        ok.disabled = bad || food < 1;
+      }
+      range.addEventListener('input', update);
+      var quick = el.modalBox.querySelectorAll('[data-pct]');
+      for (var i = 0; i < quick.length; i++) {
+        quick[i].addEventListener('click', function () { range.value = this.getAttribute('data-pct'); update(); });
+      }
+      update();
+      $('disp-cancel').onclick = function () { closeModal(); };
+      ok.onclick = function () {
+        var p = parseInt(range.value, 10);
+        var moved = Math.floor(src.troops * p / 100);
+        if (moved < 1) { toast('调遣兵力为 0，请提高比例。', true); return; }
+        closeModal();
+        doAction({ type: 'dispatch', seat: s.currentSeat, from: from, to: to, pct: p });
+      };
+    } });
+  }
+
+  function openAttackModal(from, to) {
+    var s = app.state;
+    var src = s.cells[from], dst = s.cells[to];
+    var pv = Core.previewAttack(s, from, to);
+    var isCap = s.players[dst.owner] && s.players[dst.owner].capital === to;
+    var outcome = pv.result === 'win' ? '我方胜利：敌格清空，攻方剩 ' + pv.attackerLeft + ' 兵。' :
+      (pv.result === 'equal' ? '同归于尽：双方兵力归零，归属不变。' :
+        '我方失败：攻方归零，守方剩 ' + pv.defenderLeft + ' 兵。');
+    var html = '<h3 class="modal-title">攻击</h3>' +
+      '<div class="modal-sub">' + coord(from) + ' → ' + coord(to) + ' · 目标：' + pname(dst.owner) + '</div>' +
+      '<div class="preview-box"><div>攻方 <b>' + pv.A + '</b> 兵 &nbsp; vs &nbsp; 守方 <b>' + pv.D + '</b> 兵</div><div class="big">' + pv.A + ' vs ' + pv.D + '</div><div>' + outcome + '</div>' +
+      (isCap ? '<div class="warn">这是敌方首都。攻击只清空兵力，不会淘汰对方；若目标变为 0 兵，还需再花 1 粮占领，才会淘汰。</div>' : '') +
+      '<div>消耗 1 粮草，剩余 <b class="gold">' + (s.food[s.currentSeat] - 1) + '</b> 粮草。</div></div>' +
+      '<div class="modal-actions"><button class="pbtn" id="atk-cancel">取消</button><button class="pbtn danger-btn" id="atk-ok">确认攻击（1粮）</button></div>';
+    openModal(html, { after: function () {
+      $('atk-cancel').onclick = function () { closeModal(); };
+      $('atk-ok').disabled = s.food[s.currentSeat] < 1;
+      $('atk-ok').onclick = function () {
+        closeModal();
+        doAction({ type: 'attack', seat: s.currentSeat, from: from, to: to });
+      };
+    } });
+  }
+
+  function openAnnexModal(from, to) {
+    var s = app.state;
+    var src = s.cells[from], dst = s.cells[to];
+    var isCap = s.players[dst.owner] && s.players[dst.owner].capital === to;
+    var pct = CONFIG.annexDefaultPct;
+    if (Math.floor(src.troops * pct / 100) < 1) pct = 100;
+    var html = '<h3 class="modal-title">占领' + (isCap ? '敌方首都' : '') + '</h3>' +
+      '<div class="modal-sub">' + coord(from) + ' → ' + coord(to) + ' · 目标：' + pname(dst.owner) + '</div>' +
+      '<div class="rowline"><span>出发格兵力</span><b>' + src.troops + '</b></div>' +
+      '<div class="rowline"><span>目标格</span><b>' + pname(dst.owner) + ' · 0 兵</b>' + (dst.building ? ' · ' + buildingName(dst.building) : '') + '</div>' +
+      '<div class="range-wrap"><input type="range" id="annex-range" min="1" max="100" value="' + pct + '"><div class="range-val" id="annex-pct">' + pct + '%</div></div>' +
+      '<div class="quick-pcts">' +
+      [25, 50, 75, 100].map(function (q) { return '<button class="pbtn small" data-pct="' + q + '">' + q + '%</button>'; }).join('') +
+      '</div>' +
+      '<div class="preview-box" id="annex-preview"></div>' +
+      (isCap ? '<div class="warn">这是敌方首都！占领后对方立即被淘汰，其所有领地与兵力消失，其余建筑变为无主。首都建筑会被摧毁。</div>' : '') +
+      '<div class="modal-actions"><button class="pbtn" id="annex-cancel">取消</button><button class="pbtn gold-btn" id="annex-ok">确认调兵占领（1粮）</button></div>';
+    openModal(html, { after: function () {
+      var range = $('annex-range'), pctEl = $('annex-pct'), preview = $('annex-preview'), ok = $('annex-ok');
+      function update() {
+        var p = parseInt(range.value, 10);
+        pctEl.textContent = p + '%';
+        var moved = Math.floor(src.troops * p / 100);
+        var left = src.troops - moved;
+        var food = s.food[s.currentSeat];
+        var lines = '';
+        if (moved < 1) {
+          lines += '<div class="warn">当前比例向下取整后为 0 兵，无法调兵占领。请提高比例。</div>';
+        } else {
+          lines += '<div>调出 <span class="big">' + moved + '</span> 兵 · 出发格留下 <b>' + left + '</b> 兵</div>';
+          lines += '<div>目标格归 <b>' + pname(s.currentSeat) + '</b>，驻军 <b>' + moved + '</b>' + (dst.building ? (isCap ? '；首都建筑被摧毁' : '；接管 ' + buildingName(dst.building)) : '') + '。</div>';
+          lines += '<div>消耗 1 粮草，剩余 <b class="' + (food - 1 < 0 ? 'danger' : 'gold') + '">' + (food - 1) + '</b> 粮草。</div>';
+        }
+        preview.innerHTML = lines;
+        ok.disabled = moved < 1 || food < 1;
+      }
+      range.addEventListener('input', update);
+      var quick = el.modalBox.querySelectorAll('[data-pct]');
+      for (var i = 0; i < quick.length; i++) {
+        quick[i].addEventListener('click', function () { range.value = this.getAttribute('data-pct'); update(); });
+      }
+      update();
+      $('annex-cancel').onclick = function () { closeModal(); };
+      $('annex-ok').onclick = function () {
+        var p = parseInt(range.value, 10);
+        if (Math.floor(src.troops * p / 100) < 1) { toast('调兵为 0，请提高比例。', true); return; }
+        closeModal();
+        doAction({ type: 'annex', seat: s.currentSeat, from: from, to: to, pct: p });
+      };
+    } });
+  }
+
+  function openBuildModal(type) {
+    var s = app.state;
+    var idx = app.selected;
+    if (idx == null) return;
+    var b = CONFIG.buildings[type];
+    var html = '<h3 class="modal-title">修建 ' + b.name + '</h3>' +
+      '<div class="modal-sub">' + coord(idx) + ' · 消耗 ' + b.cost + ' 金银</div>' +
+      '<div class="preview-box"><div>' + b.desc + '</div><div>每回合：' + buildingDesc(type) + '</div>' +
+      '<div>新建筑从你的下一个回合开始生产。建筑不能拆除或替换。</div>' +
+      '<div>修建后金银：' + s.gold[s.currentSeat] + ' → <b class="gold">' + (s.gold[s.currentSeat] - b.cost) + '</b></div></div>' +
+      '<div class="modal-actions"><button class="pbtn" id="build-cancel">取消</button><button class="pbtn primary" id="build-ok">确认修建</button></div>';
+    openModal(html, { after: function () {
+      $('build-cancel').onclick = function () { closeModal(); };
+      $('build-ok').onclick = function () {
+        closeModal();
+        doAction({ type: 'build', seat: s.currentSeat, cell: idx, building: type });
+      };
+    } });
+  }
+
+  function openEndTurnModal() {
+    if (app.tutorial && app.tutorial.step < 9) {
+      toast('教程尚未完成，请跟随教程提示。', true);
+      return;
+    }
+    if (!canAct()) return;
+    var s = app.state;
+    var food = s.food[s.currentSeat];
+    var html = '<h3 class="modal-title">结束回合</h3>' +
+      '<div class="preview-box"><div>当前：' + pname(s.currentSeat) + ' · 第 ' + s.round + ' 回合</div>' +
+      '<div>剩余粮草 <b class="gold">' + food + '</b>，金银 <b class="gold">' + s.gold[s.currentSeat] + '</b>。</div>' +
+      (food > 0 ? '<div class="info">还有粮草未使用；结束回合后它们会保留到你的下个回合。</div>' : '') +
+      '<div>确定结束本回合，交给下一位玩家？</div></div>' +
+      '<div class="modal-actions"><button class="pbtn" id="end-cancel">继续行动</button><button class="pbtn primary" id="end-ok">结束回合</button></div>';
+    openModal(html, { narrow: true, after: function () {
+      $('end-cancel').onclick = function () { closeModal(); };
+      $('end-ok').onclick = function () { closeModal(); performEndTurn(); };
+    } });
+  }
+  /* ================= 动作执行 / 回合 ================= */
+  function reasonText(reason) {
+    var map = {
+      notYourTurn: '现在不是你的回合。',
+      gameOver: '对局已经结束。',
+      badCell: '格子不存在。',
+      notAdjacent: '目标不与出发格相邻。',
+      noFood: '粮草不足，需要 1 粮草。',
+      noGold: '金银不足。',
+      notOwned: '出发格必须属于你。',
+      noTroops: '出发格没有兵力，无法调遣或攻击。',
+      movedZero: '调遣比例向下取整后为 0 兵。',
+      notEnemy: '目标不是敌方 0 兵格，不能直接占领。',
+      hasBuilding: '该格已经有建筑。',
+      badBuilding: '不能修建这种建筑。',
+      capital: '首都不可以再修建。',
+      alive: '玩家已经淘汰。',
+      badAction: '无效操作。'
+    };
+    return map[reason] || ('无法执行：' + (reason || '未知原因'));
+  }
+
+  function doAction(action) {
+    if (!app.state || app.state.phase !== 'playing') return false;
+    var s = app.state;
+    if (!canAct()) { toast('现在不能行动。', true); return false; }
+    var res = Core.applyAction(s, action);
+    if (!res || !res.ok) {
+      toast(reasonText(res && res.reason), true);
+      return false;
+    }
+    app.lastAction = { type: action.type, from: action.from, to: action.to, cell: action.cell, at: Date.now() };
+    if (action.type === 'dispatch') app.selected = res.claimed ? action.to : action.from;
+    else if (action.type === 'attack') app.selected = action.from;
+    else if (action.type === 'annex') app.selected = action.to;
+    if (action.type === 'annex') {
+      if (res.wasCapital) {
+        toast('驻军 ' + res.moved + ' 兵，占领 ' + pname(res.victim) + ' 的首都，' + pname(res.victim) + ' 被淘汰！', false);
+      } else if (res.building) {
+        toast('驻军 ' + res.moved + ' 兵，占领 ' + coord(action.to) + '，接管 ' + buildingName(res.building) + '。');
+      } else {
+        toast('驻军 ' + res.moved + ' 兵，占领 ' + coord(action.to) + '。');
+      }
+    } else if (action.type === 'build') {
+      toast('已修建 ' + buildingName(action.building) + '，下个回合开始生产。');
+    } else if (action.type === 'attack') {
+      if (res.targetTroops === 0 && res.targetOwner != null && res.targetOwner !== action.seat) {
+        if (s.food[action.seat] >= 1) {
+          var capTip = (s.players[res.targetOwner] && s.players[res.targetOwner].capital === action.to) ? '这是敌方首都，占领后立即淘汰对方。' : '';
+          toast('目标已清空，可花 1 粮占领。' + capTip);
+        } else {
+          toast('目标已清空，但粮草不足，无法占领。', true);
+        }
+      }
+    }
+    if (s.phase === 'over') {
+      app.busy = true;
+      renderAll();
+      setTimeout(finishGame, 750);
+      return true;
+    }
+    renderAll();
+    if (app.tutorial && !app.tutorial.done) tutorialAfterAction(action, res);
+    return true;
+  }
+
+  function performEndTurn() {
+    if (!app.state || app.state.phase !== 'playing' || app.busy) return;
+    var s = app.state;
+    if (s.players[s.currentSeat].kind !== 'human') return;
+    if (app.tutorial && app.tutorial.step < 9) {
+      toast('教程尚未完成，请跟随教程提示。', true);
+      return;
+    }
+    var isTutorialEnd = !!(app.tutorial && app.tutorial.step === 9);
+    var res = Core.endTurn(s);
+    if (!res || !res.ok) { toast(reasonText(res && res.reason), true); return; }
+    app.lastAction = { type: 'end', at: Date.now() };
+    app.selected = null;
+    renderAll();
+    if (isTutorialEnd) {
+      tutorialAfterEndTurn();
+      return;
+    }
+    startTurnFlow(false);
+  }
+
+  /* ================= 胜负结算 ================= */
+  function finishGame() {
+    if (!app.state || app.state.phase !== 'over' || app.gameOverShown) return;
+    app.gameOverShown = true;
+    app.busy = true;
+    stopAi();
+    closeModal(true);
+    renderAll();
+    setTimeout(showResult, 650);
+  }
+
+  function showResult() {
+    if (!app.state || app.state.phase !== 'over') return;
+    var s = app.state;
+    var w = s.winner;
+    var name = w == null ? '无人获胜' : pfull(w);
+    var color = w == null ? '#ffe9a8' : pcolor(w);
+    var rows = s.players.map(function (p, i) {
+      var status = i === w ? '胜利' : (p.alive ? '存活' : '淘汰');
+      var cls = p.alive ? '' : ' class="dead"';
+      return '<tr' + cls + '><td><span style="color:' + pcolor(i) + ';font-weight:700">' + pname(i) + '</span></td>' +
+        '<td>' + (p.kind === 'human' ? '玩家' + (i + 1) : '电脑·' + AI_LEVELS[p.level]) + '</td>' +
+        '<td>' + status + '</td>' +
+        '<td>' + Core.countOwned(s, i) + '</td>' +
+        '<td>' + Core.troopTotal(s, i) + '</td>' +
+        '<td>' + countBuildings(i) + '</td>' +
+        '<td>' + s.food[i] + ' / ' + s.gold[i] + '</td></tr>';
+    }).join('');
+    var html = '<div class="result-win">' +
+      '<div class="crown" style="color:' + color + '">★</div>' +
+      '<div class="win-name" style="color:' + color + '">' + name + '</div>' +
+      '<div class="win-sub">第 ' + s.round + ' 回合 · ' + mapName(s.width, s.height) + ' · ' + (w == null ? '无人存活' : '统一天下') + '</div></div>' +
+      '<div class="result-table-wrap"><table class="result-table"><thead><tr><th>玩家</th><th>身份</th><th>结果</th><th>领地</th><th>兵力</th><th>建筑</th><th>粮/金</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<div class="result-actions">' +
+      '<button class="pbtn primary" id="result-again">再来一局（同设置）</button>' +
+      '<button class="pbtn" id="result-setup">调整设置</button>' +
+      '<button class="pbtn" id="result-menu">返回主菜单</button></div>' +
+      '<div class="tiny" style="text-align:center;margin-top:10px">种子 ' + s.seed + ' · 所有行动全程公开</div>';
+    openModal(html, { wide: true, closable: false, after: function () {
+      $('result-again').onclick = function () {
+        closeModal(true);
+        beginGame({ width: app.settings.width, height: app.settings.height, seats: app.settings.seats });
+      };
+      $('result-setup').onclick = function () {
+        closeModal(true);
+        app.state = null;
+        app.gameOverShown = false;
+        showScreen('setup');
+        renderSetup();
+      };
+      $('result-menu').onclick = function () {
+        closeModal(true);
+        app.state = null;
+        app.gameOverShown = false;
+        showScreen('menu');
+      };
+    } });
+  }
+
+  /* ================= AI 回合驱动 ================= */
+  function runAiSeat(seat) {
+    stopAi();
+    app.busy = true;
+    app.aiSeat = seat;
+    app.aiMemo = new Set();
+    app.aiActions = 0;
+    app.selected = null;
+    renderAll();
+    aiTick(seat, 480);
+  }
+
+  function aiTick(seat, delay) {
+    stopAi();
+    app.aiTimer = setTimeout(function () {
+      app.aiTimer = null;
+      if (!app.state || app.state.phase !== 'playing') return;
+      if (app.paused) { aiTick(seat, 300); return; }
+      if (app.aiSeat !== seat || app.state.currentSeat !== seat) {
+        startTurnFlow(false);
+        return;
+      }
+      var s = app.state;
+      var p = s.players[seat];
+      if (!p || !p.alive) { aiEndTurn(seat); return; }
+      if (app.aiActions >= CONFIG.maxActionsPerTurn) { aiEndTurn(seat); return; }
+      var a = null;
+      try {
+        a = Core.aiChooseAction(s, seat, p.level, app.rngs[seat], app.aiMemo);
+      } catch (err) {
+        a = null;
+      }
+      if (!a) { aiEndTurn(seat); return; }
+      app.aiMemo.add(Core.actionSignature(a));
+      var res = Core.applyAction(s, a);
+      if (!res || !res.ok) { aiEndTurn(seat); return; }
+      app.aiActions++;
+      app.lastAction = { type: a.type, from: a.from, to: a.to, cell: a.cell, at: Date.now() };
+      if (s.phase === 'over') {
+        app.busy = true;
+        renderAll();
+        setTimeout(finishGame, 700);
+        return;
+      }
+      if (app.aiActions <= 10 || app.aiActions % 5 === 0) {
+        renderAll();
+      } else {
+        renderTopBar();
+        renderLog();
+      }
+      var nextDelay = app.aiActions <= 10 ? 230 : 22;
+      aiTick(seat, nextDelay);
+    }, delay);
+  }
+
+  function aiEndTurn(seat) {
+    if (!app.state || app.state.phase !== 'playing') return;
+    var s = app.state;
+    if (s.currentSeat !== seat) { startTurnFlow(false); return; }
+    var res = Core.endTurn(s);
+    if (!res || !res.ok) {
+      app.busy = false;
+      toast('电脑结束回合失败，请重试。', true);
+      renderAll();
+      return;
+    }
+    app.lastAction = { type: 'end', at: Date.now() };
+    renderAll();
+    startTurnFlow(false);
+  }
+
+  /* ================= 新手教程 ================= */
+  function makeTutorialSteps() {
+    var n = 7;
+    var C = 2 * n + 3;   // (3,4) 1-based
+    var A = 2 * n + 4;   // (3,5)
+    var R1 = 1 * n + 4;  // (2,5)
+    var R2 = 3 * n + 4;  // (4,5)
+    var R3 = 3 * n + 2;  // (4,3)
+    function cell(st, i) { return st.cells[i]; }
+    return [
+      {
+        from: null, to: null,
+        title: '目标',
+        text: '你控制蓝方。夺下红方首都 ' + '(7,7)' + ' 即可获胜。教程使用固定 7×7 局面，按提示一步步操作。',
+        hint: '打开教程后跟着高亮走；随时可以“重置本步”。'
+      },
+      {
+        from: C, to: A,
+        title: '调遣 50%',
+        text: '选中首都 ' + '(3,4)' + '，点击右下的空格 ' + '(3,5)' + '，把 50% 兵力调过去。30 的 50% 是 15。',
+        hint: '点击你的首都 → 点击高亮空格 → 弹窗选 50% → 确认调遣。',
+        check: function (st) {
+          return cell(st, C).owner === 0 && cell(st, C).troops === 15 &&
+            cell(st, A).owner === 0 && cell(st, A).troops === 15;
+        }
+      },
+      {
+        from: A, to: C,
+        title: '调回 50%',
+        text: '现在 ' + '(3,5)' + ' 有 15 兵。选中它，向首都 ' + '(3,4)' + ' 调回 50%：15 的一半向下取整为 7，出发格剩 8，首都变 22。',
+        hint: '点击 (3,5) → 点击首都 → 50% → 确认。',
+        check: function (st) {
+          return cell(st, A).owner === 0 && cell(st, A).troops === 8 &&
+            cell(st, C).owner === 0 && cell(st, C).troops === 22;
+        }
+      },
+      {
+        from: A, to: R1,
+        title: '攻击红格',
+        text: '选中 ' + '(3,5)' + '，攻击相邻红格 ' + '(2,5)' + ' 的 5 兵。8 > 5：红格兵力归零但仍归红方，你剩 3 兵。',
+        hint: '点击 (3,5) → 点击红格 (2,5) → 确认攻击。',
+        check: function (st) {
+          return cell(st, R1).owner === 1 && cell(st, R1).troops === 0 &&
+            cell(st, A).owner === 0 && cell(st, A).troops === 3;
+        }
+      },
+      {
+        from: C, to: R1,
+        title: '调兵占领 0 兵敌格',
+        text: '红格 ' + '(2,5)' + ' 现在 0 兵。改从首都 ' + '(3,4)' + ' 的 22 兵中调 50%（11 兵）占领它：首都剩 11，新领地驻军 11。',
+        hint: '点击 (3,4) → 点击 (2,5) → 滑条选 50% → 确认调兵占领（1粮）。',
+        check: function (st) {
+          return cell(st, R1).owner === 0 && cell(st, R1).troops === 11 &&
+            cell(st, C).owner === 0 && cell(st, C).troops === 11;
+        }
+      },
+      {
+        from: A, to: R2,
+        title: '同归于尽',
+        text: '选中 ' + '(3,5)' + ' 的 3 兵，攻击红格 ' + '(4,5)' + ' 的 3 兵。3 对 3：双方归零，目标归属不变。',
+        hint: '点击 (3,5) → 点击红格 (4,5) → 确认攻击。',
+        check: function (st) {
+          return cell(st, R2).owner === 1 && cell(st, R2).troops === 0 &&
+            cell(st, A).owner === 0 && cell(st, A).troops === 0;
+        }
+      },
+      {
+        from: C, to: R2,
+        title: '调兵占领',
+        text: '红格 ' + '(4,5)' + ' 已 0 兵。从首都 ' + '(3,4)' + ' 的 11 兵中调 50%（5 兵）占领它：首都剩 6，新领地驻军 5。',
+        hint: '点击 (3,4) → 点击 (4,5) → 滑条选 50% → 确认调兵占领（1粮）。',
+        check: function (st) {
+          return cell(st, R2).owner === 0 && cell(st, R2).troops === 5 &&
+            cell(st, C).owner === 0 && cell(st, C).troops === 6;
+        }
+      },
+      {
+        from: C, to: R3,
+        title: '以少打多',
+        text: '选中首都 ' + '(3,4)' + ' 的 6 兵，攻击红格 ' + '(4,3)' + ' 的 30 兵。6 < 30：你的首都归零但仍归你（0 兵不会失败），红方剩 24。',
+        hint: '点击 (3,4) → 点击红格 (4,3) → 确认攻击。',
+        check: function (st) {
+          return cell(st, C).owner === 0 && cell(st, C).troops === 0 &&
+            cell(st, R3).owner === 1 && cell(st, R3).troops === 24;
+        }
+      },
+      {
+        from: R2, to: null,
+        title: '修建田地',
+        text: '选中 ' + '(4,5)' + '，在无建筑格上修建田地，花 30 金。建筑不花粮草；刚建好的建筑从你的下个回合开始生产。',
+        hint: '点击 (4,5) → 在下方“修建建筑”中点田地 → 确认。',
+        check: function (st) {
+          return cell(st, R2).owner === 0 && cell(st, R2).building === 'farm' && st.gold[0] === 50;
+        }
+      },
+      {
+        from: null, to: null,
+        title: '结束回合',
+        text: '点击“结束回合”。红方是脚本对手，会直接结束回合；再轮到你时，首都 +1 粮 +20 金，田地 +1 粮。本步目标：5 粮、70 金。',
+        hint: '点击右下角“结束回合”→ 确认；红方会自动让过。',
+        check: null
+      }
+    ];
+  }
+
+  function startTutorial() {
+    stopAi();
+    closeModal(true);
+    closeManual();
+    app.paused = false;
+    app.state = Core.createTutorialGame();
+    app.selected = null;
+    app.hover = null;
+    app.busy = false;
+    app.lastAction = null;
+    app.gameOverShown = false;
+    app.aiSeat = -1;
+    app.tutorial = { step: 0, snapshots: {}, done: false };
+    TUT = makeTutorialSteps();
+    app.tutorial.snapshots[1] = JSON.stringify(app.state);
+    el.spectatorBanner.classList.add('hidden');
+    el.boardHint.classList.add('hidden');
+    showScreen('game');
+    renderAll();
+    updateTutorialStrip();
+    openTutorialIntro();
+  }
+
+  function openTutorialIntro() {
+    var html = '<div class="result-win"><div class="crown" style="color:#ffe9a8">★</div>' +
+      '<div class="win-name" style="color:#ffe9a8">新手教程</div>' +
+      '<div class="win-sub">固定 7×7 局面 · 约 2 分钟</div></div>' +
+      '<div class="preview-box">' +
+      '<div>你控制<b style="color:#4c86e0">蓝方</b>，目标是占领红方首都 (7,7)。</div>' +
+      '<div>· 点击自己的格子，再点击相邻目标；调遣、攻击、调兵占领各消耗 1 粮草。</div>' +
+      '<div>· 攻击只清空兵力，不改变归属；目标 0 兵后从相邻己方格按比例调兵占领，调多少驻多少。</div>' +
+      '<div>· 建筑用金银修建，不花粮草；首都被占领就淘汰。</div>' +
+      '<div>· 教程中所有信息公开，跟着提示走即可。</div></div>' +
+      '<div class="modal-actions" style="justify-content:center">' +
+      '<button class="pbtn big primary" id="tut-begin">开始教程 →</button>' +
+      '<button class="pbtn" id="tut-intro-skip">返回主菜单</button></div>';
+    openModal(html, { closable: false, after: function () {
+      $('tut-begin').onclick = function () {
+        closeModal(true);
+        app.tutorial.step = 1;
+        app.tutorial.snapshots[1] = JSON.stringify(app.state);
+        app.selected = TUT[1].from;
+        updateTutorialStrip();
+        renderAll();
+        toast('跟着高亮操作；随时可以重置本步。');
+      };
+      $('tut-intro-skip').onclick = function () {
+        closeModal(true);
+        exitToMenu();
+      };
+    } });
+  }
+
+  function updateTutorialStrip() {
+    if (!app.tutorial) { el.tutorialStrip.classList.add('hidden'); return; }
+    el.tutorialStrip.classList.remove('hidden');
+    var st = app.tutorial.step;
+    var d = TUT[st] || TUT[0];
+    el.tutStep.textContent = '教程 ' + Math.min(st + 1, 10) + ' / 10';
+    el.tutTitle.textContent = d.title;
+    el.tutText.textContent = d.text;
+    el.tutHint.textContent = d.hint ? ('提示：' + d.hint) : '';
+    el.btnTutReset = el.btnTutReset || $('btn-tut-reset');
+  }
+
+  function resetTutorialStep() {
+    if (!app.tutorial || app.tutorial.done || app.tutorial.step < 1) return;
+    var snap = app.tutorial.snapshots[app.tutorial.step];
+    if (!snap) return;
+    app.state = JSON.parse(snap);
+    app.busy = false;
+    app.selected = TUT[app.tutorial.step].from;
+    app.lastAction = null;
+    closeModal(true);
+    renderAll();
+    updateTutorialStrip();
+    toast('已恢复本步开始时的局面。');
+  }
+
+  function tutorialAfterAction(action, res) {
+    if (!app.tutorial || app.tutorial.done) return;
+    var st = app.tutorial.step;
+    var d = TUT[st];
+    if (!d || !d.check) return;
+    if (d.check(app.state)) {
+      tutorialAdvance();
+    } else {
+      el.tutHint.textContent = '提示：' + d.hint + '（可用“重置本步”恢复）';
+    }
+  }
+
+  function tutorialAdvance() {
+    var t = app.tutorial;
+    if (!t || t.done) return;
+    if (t.step >= 9) { finishTutorial(); return; }
+    t.step++;
+    t.snapshots[t.step] = JSON.stringify(app.state);
+    var d = TUT[t.step];
+    app.selected = d.from != null ? d.from : null;
+    app.lastAction = null;
+    updateTutorialStrip();
+    renderAll();
+  }
+
+  function tutorialAfterEndTurn() {
+    if (!app.tutorial) return;
+    var st = app.state;
+    if (st.food[0] === 5 && st.gold[0] === 70) {
+      finishTutorial();
+      return;
+    }
+    // 教程里的红方是脚本对手：轮到它时直接结束回合，
+    // 让蓝方在下一回合开始时真正获得建筑生产。
+    if (st.players[1] && st.players[1].alive && st.currentSeat === 1) {
+      var r = Core.endTurn(st);
+      if (r.ok) {
+        app.lastAction = null;
+        app.selected = null;
+        renderAll();
+        updateTutorialStrip();
+        if (st.food[0] === 5 && st.gold[0] === 70) {
+          finishTutorial();
+          return;
+        }
+      }
+    }
+    var snap = app.tutorial.snapshots[9];
+    if (snap) {
+      app.state = JSON.parse(snap);
+      app.selected = null;
+      app.lastAction = null;
+      app.busy = false;
+      closeModal(true);
+      renderAll();
+      updateTutorialStrip();
+    }
+    toast('教程本步目标未达成（回到你的下个回合时应为 5 粮 / 70 金），已恢复本步。', true);
+  }
+
+  function finishTutorial() {
+    if (!app.tutorial) return;
+    app.tutorial.done = true;
+    app.busy = true;
+    app.lastAction = null;
+    closeModal(true);
+    updateTutorialStrip();
+    renderAll();
+    var html = '<div class="result-win"><div class="crown" style="color:#ffe9a8">★</div>' +
+      '<div class="win-name" style="color:#ffe9a8">教程完成</div>' +
+      '<div class="win-sub">你已经掌握调遣、合并、攻击、占领、建造与生产</div></div>' +
+      '<div class="preview-box">' +
+      '<div>接下来可以：</div>' +
+      '<div>· 在设置里自定义地图长宽，把 4 个座位设为人类或电脑。</div>' +
+      '<div>· 单回合没有行动次数上限，只有粮草限制；建筑花金银。</div>' +
+      '<div>· 占领所有其他玩家首都即可获胜。</div></div>' +
+      '<div class="modal-actions" style="justify-content:center">' +
+      '<button class="pbtn primary" id="tut-again">再学一次</button>' +
+      '<button class="pbtn" id="tut-setup">开始正式对局</button>' +
+      '<button class="pbtn" id="tut-menu">返回主菜单</button></div>';
+    openModal(html, { wide: false, closable: false, after: function () {
+      $('tut-again').onclick = function () { closeModal(true); startTutorial(); };
+      $('tut-setup').onclick = function () {
+        closeModal(true);
+        app.tutorial = null;
+        app.state = null;
+        app.busy = false;
+        showScreen('setup');
+        renderSetup();
+      };
+      $('tut-menu').onclick = function () {
+        closeModal(true);
+        exitToMenu();
+      };
+    } });
+  }
+
+  function skipTutorial() {
+    if (!app.tutorial) return;
+    openModal('<h3 class="modal-title">跳过教程？</h3>' +
+      '<div class="preview-box">教程进度不会保存；随时可以从主菜单重新进入。</div>' +
+      '<div class="modal-actions"><button class="pbtn" id="skip-cancel">继续教程</button>' +
+      '<button class="pbtn primary" id="skip-ok">跳过并返回主菜单</button></div>',
+      { narrow: true, after: function () {
+        $('skip-cancel').onclick = function () { closeModal(); };
+        $('skip-ok').onclick = function () { closeModal(true); exitToMenu(); };
+      } });
+  }
+
+  /* ================= 说明书 / 退出 ================= */
+  function openManual() {
+    app.paused = true;
+    el.manualOverlay.classList.add('open');
+  }
+  function closeManual() {
+    el.manualOverlay.classList.remove('open');
+    app.paused = false;
+  }
+  function requestExit() {
+    if (!app.state) { showScreen('menu'); return; }
+    var isTut = !!app.tutorial;
+    openModal('<h3 class="modal-title">' + (isTut ? '退出教程？' : '退出对局？') + '</h3>' +
+      '<div class="preview-box">' + (isTut ? '教程进度不会保存。' : '当前对局进度不会保存。') + '</div>' +
+      '<div class="modal-actions"><button class="pbtn" id="exit-cancel">继续游戏</button>' +
+      '<button class="pbtn primary" id="exit-ok">退出到主菜单</button></div>',
+      { narrow: true, after: function () {
+        $('exit-cancel').onclick = function () { closeModal(); };
+        $('exit-ok').onclick = function () { closeModal(true); exitToMenu(); };
+      } });
+  }
+  function exitToMenu() {
+    stopAi();
+    closeModal(true);
+    closeManual();
+    app.paused = false;
+    app.state = null;
+    app.tutorial = null;
+    app.busy = false;
+    app.selected = null;
+    app.gameOverShown = false;
+    app.aiSeat = -1;
+    el.spectatorBanner.classList.add('hidden');
+    el.tutorialStrip.classList.add('hidden');
+    el.boardHint.classList.add('hidden');
+    showScreen('menu');
+  }
+
+  /* ================= 事件绑定 ================= */
+  function onStartGame() {
+    var humans = app.settings.seats.filter(function (s) { return s.kind === 'human'; }).length;
+    if (!humans) { toast('至少需要 1 名人类玩家。', true); return; }
+    syncDimsFromInputs();
+    var seats = app.settings.seats.map(function (s) { return { kind: s.kind, level: s.level }; });
+    beginGame({ width: app.settings.width, height: app.settings.height, seats: seats });
+  }
+
+  function clampDim(v, fallback) {
+    var n = parseInt(v, 10);
+    if (!isFinite(n)) n = fallback;
+    return clamp(n, CONFIG.minDim, CONFIG.maxDim);
+  }
+  function syncDimsFromInputs() {
+    if (!el.setupWidth || !el.setupHeight) return;
+    app.settings.width = clampDim(el.setupWidth.value, app.settings.width);
+    app.settings.height = clampDim(el.setupHeight.value, app.settings.height);
+    el.setupWidth.value = app.settings.width;
+    el.setupHeight.value = app.settings.height;
+  }
+
+  function bindEvents() {
+    $('btn-start').onclick = function () { closeModal(true); closeManual(); showScreen('setup'); renderSetup(); };
+    $('btn-tutorial').onclick = startTutorial;
+    $('btn-manual-menu').onclick = openManual;
+    $('btn-setup-back').onclick = function () { showScreen('menu'); };
+    $('btn-preset-1').onclick = function () { setPreset(1); };
+    $('btn-preset-2').onclick = function () { setPreset(2); };
+    $('btn-preset-4').onclick = function () { setPreset(4); };
+    $('btn-start-game').onclick = onStartGame;
+    $('btn-manual-close').onclick = closeManual;
+    $('btn-manual-close2').onclick = closeManual;
+    $('btn-manual-game').onclick = openManual;
+    $('btn-menu-game').onclick = requestExit;
+    $('btn-tut-reset').onclick = resetTutorialStep;
+    $('btn-tut-skip').onclick = skipTutorial;
+    el.btnEndTurn.onclick = function () {
+      if (app.tutorial && app.tutorial.step < 9) {
+        toast('教程尚未完成，请跟随教程提示。', true);
+        return;
+      }
+      if (!canAct()) return;
+      openEndTurnModal();
+    };
+
+    el.setupSizes.addEventListener('click', function (e) {
+      var card = e.target.closest('[data-size]');
+      if (!card) return;
+      var n = parseInt(card.getAttribute('data-size'), 10);
+      app.settings.width = n;
+      app.settings.height = n;
+      renderSetup();
+    });
+    if (el.setupWidth && el.setupHeight) {
+      var onDimChange = function () { syncDimsFromInputs(); renderSetup(); };
+      el.setupWidth.addEventListener('change', onDimChange);
+      el.setupHeight.addEventListener('change', onDimChange);
+    }
+    el.setupSeats.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-kind]');
+      if (!b) return;
+      var row = b.closest('[data-seat]');
+      if (!row) return;
+      var i = parseInt(row.getAttribute('data-seat'), 10);
+      app.settings.seats[i].kind = b.getAttribute('data-kind');
+      renderSetup();
+    });
+    el.setupSeats.addEventListener('change', function (e) {
+      var sel = e.target.closest('select[data-level]');
+      if (!sel) return;
+      var i = parseInt(sel.getAttribute('data-level'), 10);
+      app.settings.seats[i].level = sel.value;
+      renderSetup();
+    });
+
+    el.board.addEventListener('click', function (e) {
+      if (!app.state || app.state.phase !== 'playing' || app.busy) return;
+      var idx = cellFromEvent(e);
+      if (idx == null) return;
+      onCellClick(idx);
+    });
+    el.board.addEventListener('mousemove', function (e) {
+      if (!app.state) return;
+      var idx = cellFromEvent(e);
+      updateHint(idx, e);
+      if (idx !== app.hover) {
+        app.hover = idx;
+        drawBoard();
+      }
+    });
+    el.board.addEventListener('mouseleave', function () {
+      app.hover = null;
+      el.boardHint.classList.add('hidden');
+      drawBoard();
+    });
+
+    el.cellActions.addEventListener('click', function (e) {
+      if (app.busy) return;
+      var b = e.target.closest('button[data-act]');
+      if (b) {
+        var act = b.getAttribute('data-act');
+        var from = parseInt(b.getAttribute('data-from'), 10);
+        var to = parseInt(b.getAttribute('data-to'), 10);
+        if (act === 'dispatch') openDispatchModal(from, to);
+        else if (act === 'attack') openAttackModal(from, to);
+        else if (act === 'annex') openAnnexModal(from, to);
+        return;
+      }
+      var bb = e.target.closest('button[data-build]');
+      if (bb) openBuildModal(bb.getAttribute('data-build'));
+    });
+
+    el.playersBar.addEventListener('click', function (e) {
+      var card = e.target.closest('[data-ps]');
+      if (!card || !app.state) return;
+      var i = parseInt(card.getAttribute('data-ps'), 10);
+      var p = app.state.players[i];
+      if (!p.alive) { toast(pname(i) + ' 已被淘汰。', true); return; }
+      if (p.capital >= 0) {
+        app.selected = p.capital;
+        renderAll();
+        toast(pname(i) + ' 首都在 ' + coord(p.capital) + '。');
+      }
+    });
+
+    el.modalRoot.addEventListener('click', function (e) {
+      if (e.target === el.modalRoot) closeModal();
+    });
+    el.manualOverlay.addEventListener('click', function (e) {
+      if (e.target === el.manualOverlay) closeManual();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (el.manualOverlay.classList.contains('open')) { closeManual(); return; }
+      if (el.modalRoot.classList.contains('open')) { closeModal(); return; }
+      if (app.selected != null) { app.selected = null; renderAll(); }
+    });
+
+    var resizeTimer = null;
+    window.addEventListener('resize', function () {
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () { if (app.state) drawBoard(); }, 120);
+    });
+
+    setInterval(function () {
+      if (app.state && app.screen === 'game' && !app.paused && !app.busy) drawBoard();
+    }, 140);
+  }
+
+  function init() {
+    cacheEls();
+    bindEvents();
+    el.tutorialStrip.classList.add('hidden');
+    renderSetup();
+    showScreen('menu');
+    window.__FOUR__ = {
+      app: app,
+      Core: Core,
+      beginGame: beginGame,
+      startTutorial: startTutorial,
+      showScreen: showScreen,
+      openManual: openManual,
+      closeManual: closeManual,
+      renderAll: renderAll,
+      drawBoard: drawBoard,
+      finishGame: finishGame,
+      showResult: showResult,
+      doAction: doAction,
+      performEndTurn: performEndTurn
+    };
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>
