@@ -189,6 +189,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
 .cell-owner{font-size:12px;margin-top:2px}
 .cell-troops{font-size:26px;font-weight:700;color:var(--gold);line-height:1.1;margin:6px 0 0}
 .cell-building{font-size:12px;color:#d7dbea;margin-top:4px}
+.lvl-badge{display:inline-block;background:#2c2510;border:1px solid #6b561d;color:#ffe9a8;padding:0 4px;font-size:10px;line-height:1.55;vertical-align:1px;white-space:nowrap}
 .cell-note{font-size:11px;color:var(--muted);margin-top:4px}
 .action-list{display:flex;flex-direction:column;gap:5px;margin-top:8px;max-height:180px;overflow:auto}
 .target-row{display:flex;align-items:center;gap:6px;background:#0f1424;border:2px solid #2d3657;padding:4px 6px;font-size:11.5px}
@@ -200,6 +201,17 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
 .mini-btn.atk{background:#5a2528}.mini-btn.atk:hover{background:#743034}
 .mini-btn.annex{background:#4b3c17;color:#ffe9a8}.mini-btn.annex:hover{background:#604d1c}
 .mini-btn.build{background:#244530}.mini-btn.build:hover{background:#2f5c40}
+.mini-btn.upgrade{background:#2b451f;color:#e9ffd9;white-space:normal;text-align:left;line-height:1.45}
+.mini-btn.upgrade:hover{background:#3a5c29}
+.mini-btn.upgrade:disabled{background:#1e2a1a;color:#9aa88f}
+.diplo-list{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.diplo-msg{background:#0d1424;border:2px solid #2c3654;padding:8px}
+.diplo-head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.diplo-kind{font-size:10px;padding:1px 6px;border:1px solid #4a587e;color:#cfe2ff;white-space:nowrap}
+.diplo-kind.coop{border-color:#58b06a;color:#b7f0c2}
+.diplo-kind.nap{border-color:#4c86e0;color:#cfe2ff}
+.diplo-kind.hostile{border-color:#e05d55;color:#ffd2d2}
+.diplo-body{font-size:11.5px;color:#c9cede;line-height:1.6}
 .build-title{font-size:11px;color:var(--muted);margin-top:8px}
 .build-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
 .build-btn{text-align:left;background:#142034;border:2px solid #31406a;padding:5px 7px;cursor:pointer;font-size:11px}
@@ -383,7 +395,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
         <button class="pbtn big" id="btn-manual-menu">游戏说明书</button>
       </div>
       <div class="menu-tiles" aria-hidden="true"><i style="background:#4c86e0"></i><i style="background:#e05d55"></i><i style="background:#58b06a"></i><i style="background:#d9ab3f"></i><i style="background:#555f78"></i></div>
-      <div class="menu-foot">全程公开 · 单文件离线 · 约 20–30 分钟一局 · v1.3</div>
+      <div class="menu-foot">全程公开 · 单文件离线 · 约 20–30 分钟一局 · v1.4</div>
     </div>
   </section>
 
@@ -415,7 +427,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
           <button class="pbtn small" id="btn-preset-spectate">4 电脑观战</button>
         </div>
         <div class="seat-list" id="setup-seats"></div>
-        <div class="hint" style="margin-top:10px">电脑与人类使用完全相同的规则和公开信息，没有隐藏加成。简单电脑偶尔犹豫、偏好保守进攻；困难电脑几乎不犹豫，会优先夺取高价值建筑并斩首首都。</div>
+        <div class="hint" style="margin-top:10px">电脑与人类使用相同规则和公开信息，没有隐藏加成。每名 AI 开局随机生成九项风格权重，同难度也会打法不同；困难更擅长斩首、集火、防守与升级。外交是 AI 专属的私密消息，人类只读不发。</div>
       </div>
       <div class="setup-card setup-start">
         <div class="hint">同屏玩家共享这一块屏幕，所有资源、兵力与建筑公开。开始后随机决定先手。</div>
@@ -473,11 +485,11 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
 <div class="overlay" id="modal-root"><div class="overlay-box" id="modal-box"></div></div>
 <div class="overlay" id="manual-overlay">
   <div class="overlay-box manual-box">
-    <div class="manual-head"><h2>四方领土战 · 说明书</h2><span class="tiny">v1.3 · 单文件离线版</span><button class="pbtn small" id="btn-manual-close">关闭</button></div>
+    <div class="manual-head"><h2>四方领土战 · 说明书</h2><span class="tiny">v1.4 · 单文件离线版</span><button class="pbtn small" id="btn-manual-close">关闭</button></div>
     <div class="manual-toc">
-      <a href="#m-goal">目标</a><a href="#m-start">开局</a><a href="#m-turn">回合</a><a href="#m-troops">调兵</a><a href="#m-combat">攻击</a><a href="#m-annex">占领</a><a href="#m-res">资源</a><a href="#m-build">建筑</a><a href="#m-death">淘汰</a><a href="#m-control">操作</a><a href="#m-ai">难度</a><a href="#m-design">自定规则</a><a href="#m-faq">问答</a>
+      <a href="#m-goal">目标</a><a href="#m-start">开局</a><a href="#m-turn">回合</a><a href="#m-troops">调兵</a><a href="#m-combat">攻击</a><a href="#m-annex">占领</a><a href="#m-res">资源</a><a href="#m-build">建筑</a><a href="#m-upgrade">升级</a><a href="#m-death">淘汰</a><a href="#m-control">操作</a><a href="#m-ai">难度</a><a href="#m-diplo">外交</a><a href="#m-design">自定规则</a><a href="#m-faq">问答</a>
     </div>
-    <div class="manual-note">这是一款 4 人同机、全程公开的回合制领土战。所有玩家共享同一块屏幕与同一份情报；没有隐藏手牌、迷雾或随机战斗。每局约 20–30 分钟。</div>
+    <div class="manual-note">这是一款 4 人同机、全程公开的回合制领土战。所有玩家共享同一块屏幕与同一份公开情报；没有隐藏手牌、迷雾或随机战斗。每局约 20–30 分钟。AI 拥有专属的私密外交，规则见第 13 节。</div>
     <h3 id="m-goal">1. 目标与胜负</h3>
     <p>每位玩家开局只有一座<b>首都</b>和 30 点兵力。目标是<b>占领其他所有玩家的首都</b>。</p>
     <ul>
@@ -495,8 +507,8 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
     </ul>
     <h3 id="m-turn">3. 回合流程</h3>
     <ol>
-      <li><b>回合开始</b>：当前玩家所有建筑生产（首都 +1 粮 +20 金、本格 +5 兵；田地 +1 粮；矿场 +20 金；兵营在该格 +10 兵）。</li>
-      <li><b>行动</b>：数量不限，只要粮草足够。可以调兵、攻击、占领、建造，顺序随意。</li>
+      <li><b>回合开始</b>：当前玩家所有建筑生产（首都 +1 粮 +20 金、本格 +5 兵；田地 +1 粮；矿场 +20 金；兵营在该格 +10 兵）。升级后的建筑按 Lv.2 / Lv.3 的数值生产。</li>
+      <li><b>行动</b>：数量不限，只要粮草足够。可以调兵、攻击、占领、建造、升级、拆除，顺序随意。</li>
       <li><b>结束回合</b>：点击“结束回合”，下一位存活玩家开始。被淘汰的座位会被跳过。</li>
       <li>先手玩家在开局时立即获得一次生产；之后按座位顺序循环。</li>
     </ol>
@@ -534,26 +546,41 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
     <h3 id="m-res">7. 两种资源</h3>
     <table>
       <tr><th>资源</th><th>用途</th><th>获取</th></tr>
-      <tr><td><b>粮草</b></td><td>调遣 1、攻击 1、占领 1；每次命令花 1</td><td>首都每回合 +1；每座田地每回合 +1</td></tr>
-      <tr><td><b>金银</b></td><td>在自己的空格上修建建筑</td><td>首都每回合 +20；每座矿场每回合 +20</td></tr>
+      <tr><td><b>粮草</b></td><td>调遣 1、攻击 1、占领 1；每次命令花 1</td><td>首都每回合 +1；Lv.1/2/3 田地每回合 +1/+2/+3</td></tr>
+      <tr><td><b>金银</b></td><td>修建建筑、升级建筑</td><td>首都每回合 +20；Lv.1/2/3 矿场每回合 +20/+40/+60</td></tr>
     </table>
     <p>粮草和金银都不会自动消耗，可以跨回合累积。没有维护费，也没有上限。</p>
     <h3 id="m-build">8. 建筑</h3>
     <table>
-      <tr><th>建筑</th><th>造价</th><th>每回合产出</th><th>说明</th></tr>
-      <tr><td><b>首都</b></td><td>开局自带，不可修建</td><td>+1 粮草，+20 金银，本格 +5 兵力</td><td>该格被占领即失败；不能建造、不能拆除</td></tr>
-      <tr><td><b>田地</b></td><td>35 金银</td><td>+1 粮草</td><td>稳定增加行动次数</td></tr>
-      <tr><td><b>兵营</b></td><td>25 金银</td><td>该格 +10 兵力</td><td>便宜的前线兵源，需要自己调去战场</td></tr>
-      <tr><td><b>矿场</b></td><td>40 金银</td><td>+20 金银</td><td>滚雪球式经济建筑</td></tr>
+      <tr><th>建筑</th><th>造价</th><th>每回合产出（Lv.1 / 2 / 3）</th><th>说明</th></tr>
+      <tr><td><b>首都</b></td><td>开局自带，不可修建</td><td>+1 粮草，+20 金银，本格 +5 兵力（固定 Lv.1）</td><td>该格被占领即失败；不能建造、升级或拆除</td></tr>
+      <tr><td><b>田地</b></td><td>35 金银</td><td>+1 / +2 / +3 粮草</td><td>稳定增加行动次数</td></tr>
+      <tr><td><b>兵营</b></td><td>25 金银</td><td>该格 +10 / +20 / +30 兵力</td><td>便宜的前线兵源，需要自己调去战场</td></tr>
+      <tr><td><b>矿场</b></td><td>40 金银</td><td>+20 / +40 / +60 金银</td><td>滚雪球式经济建筑</td></tr>
     </table>
     <ul>
       <li>只能在自己<b>没有建筑</b>的格子上修建；建造只花金银，不花粮草，也不消耗行动次数。</li>
       <li>新建建筑从<b>你的下一个回合开始</b>生产；本回合刚建好不会立即产出。</li>
-      <li><b>拆除</b>：选中自己的非首都建筑，在右侧点“拆除”，返还造价一半（田地 17、兵营 12、矿场 20 金银）；拆除不花粮草，格子仍归你，可以重新修建。</li>
-      <li>建筑格被占领后，建筑归占领方所有（首都除外，首都会被摧毁）。新主人从自己的下一个回合开始获得产出。</li>
+      <li><b>拆除</b>：选中自己的非首都建筑，在右侧点“拆除”，返还该建筑<b>总投入的一半</b>（含升级花费，向下取整）；拆除不花粮草，格子仍归你，可以重新修建。</li>
+      <li>建筑格被占领后，建筑连同等级归占领方所有（首都除外，首都会被摧毁，等级清零）。新主人从自己的下一个回合开始获得产出。</li>
       <li>玩家死亡后，其非首都建筑会变成无主建筑，不生产；任何玩家都可以通过调兵进入该格来接管。</li>
     </ul>
-    <h3 id="m-death">9. 淘汰与死亡</h3>
+    <h3 id="m-upgrade">9. 建筑升级</h3>
+    <p>非首都建筑可以升级，最高 <b>Lv.3</b>。升级只提升数值，不改变建筑机制。</p>
+    <table>
+      <tr><th>建筑</th><th>Lv.1→2 花费</th><th>Lv.2→3 花费</th><th>Lv.1 / 2 / 3 产出</th></tr>
+      <tr><td><b>田地</b></td><td>35 金</td><td>70 金</td><td>+1 / +2 / +3 粮草</td></tr>
+      <tr><td><b>兵营</b></td><td>25 金</td><td>50 金</td><td>本格 +10 / +20 / +30 兵</td></tr>
+      <tr><td><b>矿场</b></td><td>40 金</td><td>80 金</td><td>+20 / +40 / +60 金</td></tr>
+    </table>
+    <ul>
+      <li>1→2 级花费等同于该建筑原造价；2→3 级花费为原造价的 2 倍。</li>
+      <li><b>每个己方回合最多升级 1 座建筑</b>（一次只升级一个）；升级不花粮草，也不消耗行动次数。</li>
+      <li>选中自己的非首都建筑后，在右侧点升级按钮并确认；弹窗会预览花费、升级后产出与剩余金银。</li>
+      <li>升级后的建筑被占领时，等级保留；首都被占领时直接摧毁。拆除返还总投入的一半：田地 17 / 35 / 70，兵营 12 / 25 / 50，矿场 20 / 40 / 80 金银。</li>
+      <li>首都固定 Lv.1，不能升级，也不能拆除。</li>
+    </ul>
+    <h3 id="m-death">10. 淘汰与死亡</h3>
     <p>只有一种淘汰方式：你的首都格被其他玩家“占领”。触发时立即发生：</p>
     <ul>
       <li>该玩家所有领地变为无主，所有兵力清零；</li>
@@ -561,40 +588,56 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
       <li>该玩家的回合被跳过；被淘汰的人类玩家可以继续观战，不能操作。</li>
     </ul>
     <p>最后存活的玩家获胜。若你在一局中已被淘汰，界面会进入观战模式，直到分出胜负。</p>
-    <h3 id="m-control">10. 操作与界面</h3>
+    <h3 id="m-control">11. 操作与界面</h3>
     <ul>
       <li><b>选择</b>：点击自己的格子，周围 8 格会按行动类型亮起边框；再点击目标格下达命令。也可以使用右侧“相邻目标”按钮。</li>
       <li><b>调遣弹窗</b>：拖动 1%–100% 滑条，或点 25%/50%/75%/100% 快捷按钮；弹窗会预览调出多少、留下多少、目标合并/占领后的兵力。</li>
       <li><b>攻击/占领弹窗</b>：显示双方兵力与结算预览；确认后才执行。攻击清空目标后，可以立刻再花 1 粮占领。</li>
-      <li><b>建造</b>：选中自己的空格，在右侧选择田地/兵营/矿场；确认后扣金银。选中已有非首都建筑时，可以拆除并返还一半金银。</li>
+      <li><b>建造</b>：选中自己的空格，在右侧选择田地/兵营/矿场；确认后扣金银。选中已有非首都建筑时，可以升级或拆除；升级与拆除都只花金银。</li>
+      <li><b>等级</b>：建筑等级显示在格子右下角的金色标记与右侧情报中；Lv.2 / Lv.3 的产出更高，被占领后等级保留。</li>
+      <li><b>全格着色</b>：每个被占领的格子整格渲染为所属阵营的颜色，建筑、兵力与等级仍然清晰可见；无主格保持中性色。</li>
       <li><b>结束回合</b>：右下角按钮，确认后进入下一位玩家。多人类同屏时会显示“交给下一位玩家”的提示。</li>
       <li><b>Esc</b>：关闭弹窗或取消选中。电脑行动期间输入会被锁定，等它结束。</li>
       <li>顶栏四人面板公开显示粮草、金银、领地数、总兵力；点击玩家卡可以定位其首都。</li>
     </ul>
-    <h3 id="m-ai">11. 难度、随机性与节奏</h3>
+    <h3 id="m-ai">12. 难度、AI 与随机性</h3>
+    <p>每名 AI 在开局时会随机生成一组<b>风格权重</b>：进攻、扩张、经济、防守、冒险、外交、科技、协同、守信。权重范围 0.40–1.90，因此同一难度的两局 AI 也会表现得不一样；难度设置决定它使用多少信息、多少动作与多少高级战术。</p>
     <ul>
-      <li><b>简单</b>：偶尔犹豫，只在明显优势时进攻，建造较随意；适合第一次接触。</li>
-      <li><b>普通</b>：正常集结与扩张，会攻击弱点、争夺建筑、攻击首都。</li>
-      <li><b>困难</b>：几乎不犹豫，不跳过行动；会优先夺取敌方无兵的高价值建筑、优先斩首首都，并更重视经济。</li>
-      <li>电脑与人类使用相同规则、相同公开信息，没有额外资源或隐藏兵力。</li>
-      <li><b>随机性只存在于开局</b>：首都在四角中分给哪个座位、无主设施类型与位置、先手。战斗、生产、建造都没有随机数，可完全预测。</li>
-      <li>9×9 标准局通常 10–16 个完整回合、20–30 分钟；自定义长条或超大地图会明显改变时长。</li>
+      <li><b>简单</b>：会犹豫和跳过行动，主要在明显优势时进攻；扩张与建造较随意，很少升级或外交。</li>
+      <li><b>普通</b>：会集结、扩张、攻击弱点、争夺建筑和威胁首都；会使用升级与外交，但判断较保守。</li>
+      <li><b>困难</b>：几乎不犹豫，使用更完整的评分与协同；会优先夺取敌方 0 兵的高价值建筑、斩首首都、集火、防守要害、升级关键建筑，并更积极地外交。</li>
+      <li>电脑与人类使用相同规则、相同公开信息，没有额外资源、隐藏兵力或作弊视野；AI 也会受到粮草、金银与每回合 1 次升级的限制。</li>
+      <li><b>随机性</b>：开局的首都分配、无主设施、先手，AI 的风格权重，以及外交是否被接受。战斗结算、生产、建造、升级本身没有随机数，结果完全可预测。</li>
+      <li>9×9 标准局通常约 25–35 个完整回合、20–30 分钟；难度、打法与自定义长条/超大地图都会明显改变时长。</li>
     </ul>
-    <h3 id="m-design">12. 自定规则与设计说明</h3>
+    <h3 id="m-diplo">13. AI 外交（AI 专属）</h3>
+    <p>外交是 AI 专属功能：<b>只有 AI 能发起</b>，人类只能阅读发给自己的消息，不能发送或回复。每名 AI 在自己的每个回合最多发出 <b>1 条</b>外交消息，可以发给任意存活的人类或 AI。</p>
+    <ul>
+      <li><b>合作</b>：提议共同对付当前最强的第三方；接受后双方获得 2 个回合的合作关系，并可能出现共同目标。</li>
+      <li><b>互不侵犯</b>：提议双方暂不进攻；接受后关系持续 2 个回合。</li>
+      <li><b>敌对</b>：公开宣示敌意；接受方会把发送方列为优先打击目标，关系持续 2 个回合。</li>
+      <li>收到消息的 AI 会根据自己的风格、实力对比、共同敌人与当前局势决定<b>接受、拒绝或无视</b>，因此同一条消息不一定生效。</li>
+      <li>关系生效后，高“守信”的 AI 会尽量避免攻击合作/互不侵犯对象，但当前最强目标、最弱目标或首都机会仍可能让它破例；敌对关系则会提高攻击优先级。</li>
+      <li>消息是<b>私密的</b>：只有发件人与收件人知道内容，不写入公开战报。人类收件人在自己的下一个回合开始时看到“外交信使”弹窗；发给其他人类的消息不会出现在你的界面。</li>
+      <li>AI 发给人类的“合作/互不侵犯/敌对”不改变人类规则，只作为情报；人类仍然可以自由行动。</li>
+    </ul>
+    <h3 id="m-design">14. 自定规则与设计说明</h3>
     <p>在原要求之外，为了让规则闭合、可玩并避免僵局，以下细节由本作自行设计：</p>
     <ul>
       <li><b>占领按比例调兵驻军</b>：占领不是凭空产生兵力，而是从相邻出发格调兵进入；调出多少就驻军多少，向下取整，出发格至少要有 1 兵。这样既保留 1 粮占领的节奏，也避免“凭空 1 兵”的规则。</li>
       <li><b>攻击只清空兵力，不转移归属</b>：与“被占领的格子上不一定有兵力，但有兵力的格子一定会被占领”一致；夺取归属必须单独执行“占领”。</li>
       <li><b>首都 0 兵不淘汰</b>：只有首都格被占领才失败，避免“打空首都即胜”的额外规则。</li>
       <li><b>无主设施</b>：数量按面积约每 40 格 1 个，面积不足 40 格时为 0；必须先派兵占领，无主建筑不生产。</li>
-      <li><b>建造与拆除</b>：每格最多一座建筑，不能替换或叠加；非首都建筑可拆除，返还造价一半金银（向下取整），拆除不花粮草；新建建筑下一回合才开始生产。</li>
+      <li><b>建造、升级与拆除</b>：每格最多一座建筑，不能替换或叠加；非首都建筑可升级到 Lv.3（1→2 原价，2→3 双倍价，每个己方回合最多升级一次），也可拆除并返还总投入的一半金银（向下取整）；拆除不花粮草；新建或升级后的建筑下一回合才按新等级生产。</li>
       <li><b>开局资源与先手生产</b>：3 粮/40 金，先手获得即时生产；四人首回合实际都是 4 粮/60 金起手。</li>
       <li><b>地图生成约束</b>：宽高各 5–15 格；四个首都固定在四角，随机分配给四个座位；无主设施按面积随机生成。</li>
       <li><b>回合与资源</b>：无行动上限、无维护费、无资源上限、无撤销；死亡玩家的非首都建筑变为无主。</li>
-      <li><b>无随机战斗/事件</b>：保证策略可计算；随机性仅用于开局布置。</li>
+      <li><b>无随机战斗/事件</b>：保证战斗与生产可计算；随机性只用于开局布置、AI 风格权重和外交接受判定，不会出现随机伤害或随机产量。</li>
+      <li><b>AI 风格与外交</b>：每名 AI 开局随机获得九项风格权重，并在每个自己的回合最多发一条私密外交；收件 AI 可能接受、拒绝或无视。外交只改变 AI 的攻击倾向，不改变人类规则，也不写入公开战报。</li>
+      <li><b>全格阵营色</b>：占领格整格使用所属阵营色，方便同屏玩家一眼判断领土；建筑、兵力、等级仍以图案与文字显示，不依赖颜色单独传达信息。</li>
       <li><b>人机与观战</b>：电脑与人类同规则；人类被淘汰后可观战到结束；设置中可选择“4 电脑观战”，以全 AI 对局纯观战。</li>
     </ul>
-    <h3 id="m-faq">13. 常见问题</h3>
+    <h3 id="m-faq">15. 常见问题</h3>
     <h4>为什么我不能 1 粮占领旁边的无主格？</h4>
     <p>无主格不属于任何玩家，只能派兵进入。1 粮“占领”只针对其他玩家的 0 兵格。</p>
     <h4>为什么敌方 0 兵格不能攻击？</h4>
@@ -602,9 +645,13 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
     <h4>为什么我打空了敌方首都却没赢？</h4>
     <p>攻击只清空兵力，不改变归属。必须再用 1 粮占领该格，才会淘汰对方。</p>
     <h4>为什么我的兵营不产兵？</h4>
-    <p>兵营只在你的回合开始时，给<b>兵营所在格</b> +10 兵。若该格被占领，兵营会归新主人。刚建好的兵营要等你下个回合才开始生产。</p>
+    <p>兵营只在你的回合开始时，给<b>兵营所在格</b> +10 / +20 / +30 兵（对应 Lv.1 / 2 / 3）。若该格被占领，兵营连同等级归新主人。刚建好或刚升级的建筑要等你下个回合才开始按新等级生产。</p>
     <h4>为什么我的首都只有 0 兵，却还没输？</h4>
     <p>首都是否失守只看归属。0 兵首都仍然属于你；只要没人执行“占领”，你就还活着。</p>
+    <h4>升级后的建筑被占领会掉级吗？</h4>
+    <p>不会。非首都建筑连同等级一起归占领方；首都被占领时直接摧毁，等级清零。拆除返还的是该建筑总投入的一半（含升级花费）。</p>
+    <h4>为什么我看不到其他玩家收到的外交消息？</h4>
+    <p>外交消息是私密的，只有发件人与收件人能看到，也不写入公开战报。人类只会收到发给自己的消息，并可在下一个己方回合开始时阅读；人类不能发送或回复外交。</p>
     <h4>可以撤销上一步吗？</h4>
     <p>不能。游戏没有撤销；攻击、占领、调遣都有确认预览，请先看清数字。</p>
     <h4>可以存档或联网吗？</h4>
@@ -621,7 +668,7 @@ var GameCore = (function () {
   'use strict';
 
   var CONFIG = {
-    version: '1.3.0',
+    version: '1.4.0',
     sizes: [7, 9, 11],
     defaultSize: 9,
     defaultWidth: 9,
@@ -638,6 +685,8 @@ var GameCore = (function () {
     capitalTroops: 30,
     neutralCount: { 7: 1, 9: 2, 11: 3 },
     demolishRefundPct: 50,
+    upgradeMaxLevel: 3,
+    upgradesPerTurn: 1,
     maxActionsPerTurn: 80,
     annexDefaultPct: 50,
     colors: ['#4c86e0', '#e05d55', '#58b06a', '#d9ab3f'],
@@ -646,10 +695,10 @@ var GameCore = (function () {
     colorLetters: ['1', '2', '3', '4'],
     aiLevels: { easy: '简单', normal: '普通', hard: '困难' },
     buildings: {
-      capital: { key: 'capital', name: '首都', cost: 0, food: 1, gold: 20, troops: 5, buildable: false, desc: '每回合 +1 粮草、+20 金银、本格 +5 兵力；被占领则淘汰。' },
-      farm:    { key: 'farm',    name: '田地', cost: 35, food: 1, gold: 0,  troops: 0,  buildable: true,  desc: '每回合 +1 粮草。' },
-      barracks:{ key: 'barracks',name: '兵营', cost: 25, food: 0, gold: 0,  troops: 10, buildable: true,  desc: '每回合在本格 +10 兵力。' },
-      mine:    { key: 'mine',    name: '矿场', cost: 40, food: 0, gold: 20, troops: 0,  buildable: true,  desc: '每回合 +20 金银。' }
+      capital: { key: 'capital', name: '首都', cost: 0, food: 1, gold: 20, troops: 5, buildable: false, upgradable: false, desc: '每回合 +1 粮草、+20 金银、本格 +5 兵力；被占领则淘汰。', levels: [{ food: 1, gold: 20, troops: 5 }] },
+      farm:    { key: 'farm',    name: '田地', cost: 35, food: 1, gold: 0,  troops: 0,  buildable: true,  upgradable: true, desc: '每回合 +1 粮草；升级提高产量。', levels: [{ food: 1 }, { food: 2 }, { food: 3 }] },
+      barracks:{ key: 'barracks',name: '兵营', cost: 25, food: 0, gold: 0,  troops: 10, buildable: true,  upgradable: true, desc: '每回合在本格 +10 兵力；升级提高产量。', levels: [{ troops: 10 }, { troops: 20 }, { troops: 30 }] },
+      mine:    { key: 'mine',    name: '矿场', cost: 40, food: 0, gold: 20, troops: 0,  buildable: true,  upgradable: true, desc: '每回合 +20 金银；升级提高产量。', levels: [{ gold: 20 }, { gold: 40 }, { gold: 60 }] }
     },
     buildTypes: ['farm', 'barracks', 'mine'],
     dirs: [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]]
@@ -674,6 +723,90 @@ var GameCore = (function () {
       var t = a[i]; a[i] = a[j]; a[j] = t;
     }
     return a;
+  }
+
+  function hash01() {
+    var h = 2166136261;
+    for (var i = 0; i < arguments.length; i++) {
+      var n = Number(arguments[i]) >>> 0;
+      h ^= n; h = Math.imul(h, 16777619);
+    }
+    return ((h >>> 0) % 1000000) / 1000000;
+  }
+
+  function clampLevel(type, level) {
+    var b = CONFIG.buildings[type];
+    if (!b) return 1;
+    var max = b.levels ? b.levels.length : 1;
+    var n = Math.floor(Number(level) || 1);
+    return Math.max(1, Math.min(max, n));
+  }
+
+  function buildingOutput(type, level) {
+    var b = CONFIG.buildings[type];
+    if (!b) return { food: 0, gold: 0, troops: 0 };
+    var lv = clampLevel(type, level);
+    var row = b.levels && b.levels[lv - 1];
+    return {
+      food: row && row.food ? row.food : (lv === 1 ? (b.food || 0) : 0),
+      gold: row && row.gold ? row.gold : (lv === 1 ? (b.gold || 0) : 0),
+      troops: row && row.troops ? row.troops : (lv === 1 ? (b.troops || 0) : 0)
+    };
+  }
+
+  function upgradeCost(type, level) {
+    var b = CONFIG.buildings[type];
+    if (!b || !b.upgradable) return 0;
+    var lv = clampLevel(type, level);
+    if (lv >= CONFIG.upgradeMaxLevel) return 0;
+    return b.cost * (lv === 1 ? 1 : 2);
+  }
+
+  function totalInvested(type, level) {
+    var b = CONFIG.buildings[type];
+    if (!b) return 0;
+    var lv = clampLevel(type, level);
+    var total = b.cost;
+    if (lv >= 2) total += b.cost;
+    if (lv >= 3) total += b.cost * 2;
+    return total;
+  }
+
+  function makeAiStyle(rng) {
+    var lo = 0.40, hi = 1.90;
+    function w() { return lo + rng() * (hi - lo); }
+    return {
+      aggression: w(), expansion: w(), economy: w(), defense: w(),
+      risk: w(), diplomacy: w(), tech: w(), focus: w(), honor: w()
+    };
+  }
+
+  function initAiStyles(state, rng) {
+    for (var s = 0; s < 4; s++) {
+      state.players[s].aiStyle = state.players[s].kind === 'ai' ? makeAiStyle(rng) : null;
+    }
+  }
+
+  function stanceKey(from, to) { return from + '|' + to; }
+  function getStance(state, from, to) {
+    if (!state || !state.diplo || !state.diplo.stance) return null;
+    var st = state.diplo.stance[stanceKey(from, to)];
+    if (!st) return null;
+    if (st.until < state.round) return null;
+    return st;
+  }
+  function setStance(state, from, to, type, until, focus) {
+    if (!state.diplo) state.diplo = { messages: [], stance: {}, sentTurn: [-1, -1, -1, -1], nextId: 1 };
+    state.diplo.stance[stanceKey(from, to)] = { type: type, until: until, focus: focus == null ? null : focus };
+  }
+  function commonEnemy(state, a, b) {
+    var best = null, bestScore = -1;
+    for (var s = 0; s < 4; s++) {
+      if (s === a || s === b || !state.players[s].alive) continue;
+      var score = troopTotal(state, s) + countOwned(state, s) * 3;
+      if (score > bestScore) { bestScore = score; best = s; }
+    }
+    return best;
   }
 
   /* ---------- 坐标与邻接 ---------- */
@@ -719,7 +852,7 @@ var GameCore = (function () {
       log: [],
       actionSeq: 0
     };
-    for (var i = 0; i < width * height; i++) state.cells.push({ owner: null, troops: 0, building: null });
+    for (var i = 0; i < width * height; i++) state.cells.push({ owner: null, troops: 0, building: null, level: 0 });
     var list = Array.isArray(seats) ? seats : [];
     for (var s = 0; s < 4; s++) {
       var src = list[s] || { kind: s === 0 ? 'human' : 'ai', level: 'normal' };
@@ -730,11 +863,14 @@ var GameCore = (function () {
         seat: s, kind: kind, level: level, name: name,
         color: CONFIG.colors[s], colorName: CONFIG.colorNames[s],
         colorTag: CONFIG.colorTags[s], colorLetter: CONFIG.colorLetters[s],
-        alive: true, capital: -1, eliminatedBy: null
+        alive: true, capital: -1, eliminatedBy: null, aiStyle: null
       });
       state.food.push(CONFIG.startFood);
       state.gold.push(CONFIG.startGold);
     }
+    state.turnSeq = 0;
+    state.upgradedTurn = -1;
+    state.diplo = { messages: [], stance: {}, sentTurn: [-1, -1, -1, -1], nextId: 1 };
     return state;
   }
 
@@ -754,6 +890,7 @@ var GameCore = (function () {
       state.cells[ci].owner = s;
       state.cells[ci].troops = CONFIG.capitalTroops;
       state.cells[ci].building = 'capital';
+      state.cells[ci].level = 1;
       state.players[s].capital = ci;
     }
     var count = neutralCountFor(w, h);
@@ -773,6 +910,7 @@ var GameCore = (function () {
     var types = ['farm', 'barracks', 'mine'];
     for (var m = 0; m < Math.min(count, shuffled.length); m++) {
       state.cells[shuffled[m]].building = pick(rng, types);
+      state.cells[shuffled[m]].level = 1;
     }
   }
 
@@ -791,6 +929,7 @@ var GameCore = (function () {
     var rng = makeRng(seed);
     var state = makeBaseState(width, height, opts.seats, seed);
     generateMap(state, rng);
+    initAiStyles(state, rng);
     var first = randInt(rng, 4);
     state.currentSeat = first;
     state.startSeat = first;
@@ -808,8 +947,9 @@ var GameCore = (function () {
       if (cell.owner !== seat || !cell.building) continue;
       var b = CONFIG.buildings[cell.building];
       if (!b) continue;
-      food += b.food;
-      gold += b.gold;
+      var out = buildingOutput(cell.building, cell.level || 1);
+      food += out.food;
+      gold += out.gold;
     }
     return { food: food, gold: gold };
   }
@@ -822,10 +962,11 @@ var GameCore = (function () {
       if (cell.owner !== seat || !cell.building) continue;
       var b = CONFIG.buildings[cell.building];
       if (!b) continue;
-      if (b.food) { state.food[seat] += b.food; result.food += b.food; }
-      if (b.gold) { state.gold[seat] += b.gold; result.gold += b.gold; }
-      if (b.troops) { cell.troops += b.troops; result.troops.push({ cell: i, amount: b.troops }); }
-      if (b.food || b.gold || b.troops) result.list.push({ cell: i, building: cell.building });
+      var out = buildingOutput(cell.building, cell.level || 1);
+      if (out.food) { state.food[seat] += out.food; result.food += out.food; }
+      if (out.gold) { state.gold[seat] += out.gold; result.gold += out.gold; }
+      if (out.troops) { cell.troops += out.troops; result.troops.push({ cell: i, amount: out.troops }); }
+      if (out.food || out.gold || out.troops) result.list.push({ cell: i, building: cell.building, level: cell.level || 1 });
     }
     return result;
   }
@@ -934,18 +1075,20 @@ var GameCore = (function () {
     var victim = dst.owner;
     var wasCapital = state.players[victim] && state.players[victim].capital === to;
     var building = dst.building;
+    var capturedLevel = dst.level || 1;
     state.food[seat] -= 1;
     src.troops -= moved;
     dst.owner = seat;
     dst.troops = moved;
     if (wasCapital) {
       dst.building = null;
+      dst.level = 0;
       eliminatePlayer(state, victim, seat);
     }
     state.actionSeq++;
-    state.log.push({ t: 'annex', seat: seat, from: from, to: to, moved: moved, left: src.troops, victim: victim, wasCapital: wasCapital, building: building });
+    state.log.push({ t: 'annex', seat: seat, from: from, to: to, moved: moved, left: src.troops, victim: victim, wasCapital: wasCapital, building: building, level: wasCapital ? 0 : capturedLevel });
     checkVictory(state);
-    return { ok: true, wasCapital: wasCapital, victim: victim, building: building, moved: moved, left: src.troops, garrison: moved, gameOver: state.phase === 'over', food: state.food[seat], winner: state.winner };
+    return { ok: true, wasCapital: wasCapital, victim: victim, building: building, level: wasCapital ? 0 : capturedLevel, moved: moved, left: src.troops, garrison: moved, gameOver: state.phase === 'over', food: state.food[seat], winner: state.winner };
   }
 
   /* ---------- 建造 ---------- */
@@ -968,16 +1111,47 @@ var GameCore = (function () {
     var b = CONFIG.buildings[type];
     state.gold[seat] -= b.cost;
     state.cells[cellIdx].building = type;
+    state.cells[cellIdx].level = 1;
     state.actionSeq++;
     state.log.push({ t: 'build', seat: seat, cell: cellIdx, building: type, cost: b.cost });
-    return { ok: true, type: type, cost: b.cost, gold: state.gold[seat] };
+    return { ok: true, type: type, level: 1, cost: b.cost, gold: state.gold[seat] };
   }
 
   /* ---------- 拆除建筑 ---------- */
-  function demolishRefund(type) {
+  function canUpgrade(state, seat, cellIdx) {
+    if (!state || state.phase !== 'playing') return fail('对局已结束');
+    if (state.currentSeat !== seat) return fail('不是你的回合');
+    var cell = state.cells[cellIdx];
+    if (!cell) return fail('格子不存在');
+    if (cell.owner !== seat) return fail('只能升级自己的建筑');
+    if (!cell.building) return fail('该格没有建筑');
+    var b = CONFIG.buildings[cell.building];
+    if (!b || !b.upgradable) return fail('该建筑不可升级');
+    var lv = clampLevel(cell.building, cell.level || 1);
+    if (lv >= CONFIG.upgradeMaxLevel) return fail('建筑已满级');
+    if ((state.upgradedTurn || -1) === state.turnSeq) return fail('本回合已经升级过一个建筑');
+    var cost = upgradeCost(cell.building, lv);
+    if (state.gold[seat] < cost) return fail('金银不足（需要 ' + cost + ' 金银）');
+    return { ok: true, cost: cost, from: lv, to: lv + 1 };
+  }
+
+  function upgrade(state, seat, cellIdx) {
+    var chk = canUpgrade(state, seat, cellIdx);
+    if (!chk.ok) return chk;
+    var cell = state.cells[cellIdx];
+    state.gold[seat] -= chk.cost;
+    cell.level = chk.to;
+    state.upgradedTurn = state.turnSeq;
+    state.actionSeq++;
+    state.log.push({ t: 'upgrade', seat: seat, cell: cellIdx, building: cell.building, from: chk.from, to: chk.to, cost: chk.cost });
+    return { ok: true, building: cell.building, from: chk.from, to: chk.to, level: chk.to, cost: chk.cost, gold: state.gold[seat] };
+  }
+
+  /* ---------- 拆除建筑 ---------- */
+  function demolishRefund(type, level) {
     var b = CONFIG.buildings[type];
     if (!b || !b.buildable) return 0;
-    return Math.floor(b.cost * CONFIG.demolishRefundPct / 100);
+    return Math.floor(totalInvested(type, level || 1) * CONFIG.demolishRefundPct / 100);
   }
 
   function canDemolish(state, seat, cellIdx) {
@@ -988,21 +1162,78 @@ var GameCore = (function () {
     if (cell.owner !== seat) return fail('只能拆除自己的建筑');
     if (!cell.building) return fail('该格没有建筑');
     if (cell.building === 'capital') return fail('首都不可拆除');
-    return { ok: true, refund: demolishRefund(cell.building) };
+    return { ok: true, refund: demolishRefund(cell.building, cell.level || 1) };
   }
 
   function demolish(state, seat, cellIdx) {
     var chk = canDemolish(state, seat, cellIdx);
     if (!chk.ok) return chk;
     var type = state.cells[cellIdx].building;
+    var level = state.cells[cellIdx].level || 1;
     state.cells[cellIdx].building = null;
+    state.cells[cellIdx].level = 0;
     state.gold[seat] += chk.refund;
     state.actionSeq++;
-    state.log.push({ t: 'demolish', seat: seat, cell: cellIdx, building: type, refund: chk.refund });
-    return { ok: true, building: type, refund: chk.refund, gold: state.gold[seat] };
+    state.log.push({ t: 'demolish', seat: seat, cell: cellIdx, building: type, level: level, refund: chk.refund });
+    return { ok: true, building: type, level: level, refund: chk.refund, gold: state.gold[seat] };
   }
 
   /* ---------- 淘汰与胜负 ---------- */
+  var DIPLO_KINDS = { coop: '合作', nap: '互不侵犯', hostile: '敌对' };
+
+  function canSendDiplomacy(state, seat, to, kind) {
+    if (!state || state.phase !== 'playing') return fail('对局已结束');
+    if (state.currentSeat !== seat) return fail('不是你的回合');
+    if (!state.players[seat] || state.players[seat].kind !== 'ai') return fail('只有 AI 可以发起外交');
+    if (to == null || to === seat || !state.players[to]) return fail('外交对象无效');
+    if (!state.players[to].alive) return fail('外交对象已被淘汰');
+    if (!DIPLO_KINDS[kind]) return fail('未知的外交类型');
+    if (!state.diplo) state.diplo = { messages: [], stance: {}, sentTurn: [-1, -1, -1, -1], nextId: 1 };
+    if (state.diplo.sentTurn[seat] === state.turnSeq) return fail('本回合已经发出过外交消息');
+    return { ok: true };
+  }
+
+  function sendDiplomacy(state, seat, to, kind) {
+    var chk = canSendDiplomacy(state, seat, to, kind);
+    if (!chk.ok) return chk;
+    var rec = state.players[to];
+    var style = rec.aiStyle || { diplomacy: 1, honor: 1 };
+    var power = troopTotal(state, seat) + countOwned(state, seat) * 4;
+    var targetPower = troopTotal(state, to) + countOwned(state, to) * 4;
+    var accepted = null;
+    var focus = null;
+    if (rec.kind === 'ai') {
+      var roll = hash01(state.seed, state.round, state.turnSeq, seat, to, kind, state.actionSeq);
+      var chance;
+      if (kind === 'hostile') chance = 0.72;
+      else if (kind === 'nap') chance = 0.30 + style.diplomacy * 0.14 + (targetPower < power ? 0.10 : -0.10);
+      else chance = 0.22 + style.diplomacy * 0.12 + (commonEnemy(state, seat, to) != null ? 0.06 : 0);
+      accepted = roll < Math.max(0.08, Math.min(0.92, chance));
+      if (accepted) {
+        var until = state.round + 2;
+        if (kind === 'coop') {
+          focus = commonEnemy(state, seat, to);
+          setStance(state, seat, to, 'coop', until, focus);
+          setStance(state, to, seat, 'coop', until, focus);
+        } else if (kind === 'nap') {
+          setStance(state, seat, to, 'nap', until, null);
+          setStance(state, to, seat, 'nap', until, null);
+        } else {
+          setStance(state, seat, to, 'hostile', until, null);
+          setStance(state, to, seat, 'hostile', until, null);
+        }
+      }
+    }
+    state.diplo.sentTurn[seat] = state.turnSeq;
+    var msg = {
+      id: state.diplo.nextId++, from: seat, to: to, kind: kind, round: state.round,
+      focus: focus, accepted: accepted, read: rec.kind !== 'human'
+    };
+    state.diplo.messages.push(msg);
+    state.actionSeq++;
+    return { ok: true, message: msg, accepted: accepted, kind: kind, focus: focus, from: seat, to: to };
+  }
+
   function eliminatePlayer(state, victim, bySeat) {
     var p = state.players[victim];
     if (!p || !p.alive) return;
@@ -1012,7 +1243,7 @@ var GameCore = (function () {
     for (var i = 0; i < state.cells.length; i++) {
       var cell = state.cells[i];
       if (cell.owner !== victim) continue;
-      if (cell.building === 'capital') cell.building = null;
+      if (cell.building === 'capital') { cell.building = null; cell.level = 0; }
       cell.owner = null;
       cell.troops = 0;
     }
@@ -1055,6 +1286,7 @@ var GameCore = (function () {
       state.round += 1;
     }
     state.currentSeat = next;
+    state.turnSeq = (state.turnSeq || 0) + 1;
     var gains = produce(state, next);
     state.log.push({ t: 'turn', seat: next, round: state.round, gains: gains });
     return { ok: true, next: next, gains: gains, round: state.round };
@@ -1068,7 +1300,9 @@ var GameCore = (function () {
       case 'attack': return attack(state, action.seat, action.from, action.to);
       case 'annex': return annex(state, action.seat, action.from, action.to, action.pct);
       case 'build': return build(state, action.seat, action.cell, action.building);
+      case 'upgrade': return upgrade(state, action.seat, action.cell);
       case 'demolish': return demolish(state, action.seat, action.cell);
+      case 'diplomacy': return sendDiplomacy(state, action.seat, action.to, action.kind);
       case 'end': return endTurn(state);
       default: return fail('未知动作');
     }
@@ -1081,7 +1315,9 @@ var GameCore = (function () {
       case 'attack': return 'a|' + a.from + '|' + a.to;
       case 'annex': return 'n|' + a.from + '|' + a.to + '|' + a.pct;
       case 'build': return 'b|' + a.cell + '|' + a.building;
+      case 'upgrade': return 'u|' + a.cell;
       case 'demolish': return 'x|' + a.cell;
+      case 'diplomacy': return 'p|' + a.to + '|' + a.kind;
       case 'end': return 'end';
       default: return String(a.type);
     }
@@ -1109,6 +1345,9 @@ var GameCore = (function () {
       if (cell.troops < 0) bad.push('cell ' + r + ',' + c + ' negative troops');
       if (cell.owner !== null && !state.players[cell.owner].alive) bad.push('cell ' + r + ',' + c + ' owned by dead player');
       if (cell.owner === null && cell.troops !== 0) bad.push('cell ' + r + ',' + c + ' neutral with troops');
+      var maxLv = cell.building ? (CONFIG.buildings[cell.building].levels || [1]).length : 1;
+      if (cell.level && (cell.level < 1 || cell.level > maxLv)) bad.push('cell ' + r + ',' + c + ' invalid level ' + cell.level);
+      if (!cell.building && cell.level) bad.push('cell ' + r + ',' + c + ' has level without building');
     }
     for (var s = 0; s < 4; s++) {
       var p = state.players[s];
@@ -1137,16 +1376,16 @@ var GameCore = (function () {
       { kind: 'human', name: '黄方' }
     ], 123456);
     state.mode = 'tutorial';
-    for (var i = 0; i < state.cells.length; i++) { state.cells[i].owner = null; state.cells[i].troops = 0; state.cells[i].building = null; }
+    for (var i = 0; i < state.cells.length; i++) { state.cells[i].owner = null; state.cells[i].troops = 0; state.cells[i].building = null; state.cells[i].level = 0; }
     var C = idx(n, 2, 3);
-    state.cells[C].owner = 0; state.cells[C].troops = 30; state.cells[C].building = 'capital';
+    state.cells[C].owner = 0; state.cells[C].troops = 30; state.cells[C].building = 'capital'; state.cells[C].level = 1;
     state.players[0].capital = C;
     var R = idx(n, 6, 6);
-    state.cells[R].owner = 1; state.cells[R].troops = 30; state.cells[R].building = 'capital';
+    state.cells[R].owner = 1; state.cells[R].troops = 30; state.cells[R].building = 'capital'; state.cells[R].level = 1;
     state.players[1].capital = R;
-    state.cells[idx(n, 1, 4)] = { owner: 1, troops: 5, building: null };
-    state.cells[idx(n, 3, 4)] = { owner: 1, troops: 3, building: null };
-    state.cells[idx(n, 3, 2)] = { owner: 1, troops: 30, building: null };
+    state.cells[idx(n, 1, 4)] = { owner: 1, troops: 5, building: null, level: 0 };
+    state.cells[idx(n, 3, 4)] = { owner: 1, troops: 3, building: null, level: 0 };
+    state.cells[idx(n, 3, 2)] = { owner: 1, troops: 30, building: null, level: 0 };
     state.players[2].alive = false; state.players[2].capital = -1;
     state.players[3].alive = false; state.players[3].capital = -1;
     state.food[0] = 10; state.gold[0] = 80;
@@ -1155,15 +1394,29 @@ var GameCore = (function () {
     state.round = 1;
     state.currentSeat = 0; state.startSeat = 0; state.cycleSeat = 0;
     state.phase = 'playing'; state.winner = null; state.log = []; state.actionSeq = 0;
+    state.turnSeq = 0; state.upgradedTurn = -1;
+    state.diplo = { messages: [], stance: {}, sentTurn: [-1, -1, -1, -1], nextId: 1 };
     return state;
   }
 
   /* ---------- AI ---------- */
   var AI_CFG = {
-    easy:   { skip: 0.18, attackMargin: 1, buildRandom: 0.5, expandPcts: [33, 50],    annexPct: 50, targetCapital: false, defend: true,  combo: false, marchPct: 50, marchMin: 6, reinforcePct: 50, capGuard: 0,  capDanger: 1, noise: 0.8 },
-    normal: { skip: 0.04, attackMargin: 0, buildRandom: 0.15, expandPcts: [50, 67],   annexPct: 67, targetCapital: true,  defend: true,  combo: true,  marchPct: 50, marchMin: 5, reinforcePct: 50, capGuard: 6,  capDanger: 2, noise: 0.3 },
-    hard:   { skip: 0,    attackMargin: 0, buildRandom: 0,    expandPcts: [50, 67],    annexPct: 67, targetCapital: true,  defend: true,  combo: true,  marchPct: 50, marchMin: 5, reinforcePct: 50, capGuard: 0,  capDanger: 2, noise: 0.05, annexFirst: true, demolishEconomy: true }
+    easy:   { skip: 0.12, attackMargin: 0, buildRandom: 0.30, expandPcts: [50, 67], annexPct: 50, targetCapital: true, defend: true, combo: false, marchPct: 50, marchMin: 5, reinforcePct: 50, capGuard: 0, capDanger: 1, noise: 0.80, upgradeChance: 0.03, diploChance: 0.04, diploRespect: 10, support: false, focusFire: false, betrayal: 0.22 },
+    normal: { skip: 0.035, attackMargin: 0, buildRandom: 0.12, expandPcts: [50, 67], annexPct: 67, targetCapital: true, defend: true, combo: true, marchPct: 50, marchMin: 5, reinforcePct: 50, capGuard: 0, capDanger: 2, noise: 0.55, upgradeChance: 0.22, diploChance: 0.12, diploRespect: 8, support: false, focusFire: false, betrayal: 0.10 },
+    hard:   { skip: 0, attackMargin: 0, buildRandom: 0, expandPcts: [50, 75], annexPct: 67, targetCapital: true, defend: true, combo: true, marchPct: 60, marchMin: 4, reinforcePct: 50, capGuard: 3, capDanger: 2, noise: 0.12, upgradeChance: 0.55, diploChance: 0.22, diploRespect: 6, support: true, focusFire: true, capRush: true, betrayal: 0.0, annexFirst: true, demolishEconomy: true }
   };
+
+  function computeDistTo(state, target) {
+    var w = state.width, N = w * state.height;
+    var out = new Array(N);
+    if (target == null || target < 0) { for (var q = 0; q < N; q++) out[q] = 99; return out; }
+    var tr = Math.floor(target / w), tc = target % w;
+    for (var j = 0; j < N; j++) {
+      var r = Math.floor(j / w), c = j % w;
+      out[j] = Math.max(Math.abs(r - tr), Math.abs(c - tc));
+    }
+    return out;
+  }
 
   function computeEnemyDist(state, seat) {
     var w = state.width, N = w * state.height;
@@ -1188,6 +1441,7 @@ var GameCore = (function () {
     return out;
   }
 
+
   function aiChooseAction(state, seat, level, rng, memo) {
     if (!state || state.phase !== 'playing' || state.currentSeat !== seat) return null;
     var cfg = AI_CFG[level] || AI_CFG.normal;
@@ -1196,6 +1450,7 @@ var GameCore = (function () {
     var me = seat;
     var p = state.players[me];
     if (!p || !p.alive) return null;
+    var style = p.aiStyle || { aggression: 1, expansion: 1, economy: 1, defense: 1, risk: 1, diplomacy: 1, tech: 1, focus: 1, honor: 1 };
     var capIdx = p.capital;
     var food = state.food[me], gold = state.gold[me];
     var own = [], enemy = [], neutral = [];
@@ -1206,6 +1461,17 @@ var GameCore = (function () {
       else enemy.push(i);
     }
     var enemyDist = computeEnemyDist(state, me);
+    var targetCap = -1, targetOwner = -1, bestCapD = 1e9;
+    if (capIdx >= 0) {
+      for (var tc0 = 0; tc0 < 4; tc0++) {
+        if (tc0 === me || !state.players[tc0].alive || state.players[tc0].capital < 0) continue;
+        var cd = distCheb(state, capIdx, state.players[tc0].capital);
+        var capTroops = state.cells[state.players[tc0].capital].troops;
+        var capScore = cd + capTroops * 0.05;
+        if (capScore < bestCapD) { bestCapD = capScore; targetCap = state.players[tc0].capital; targetOwner = tc0; }
+      }
+    }
+    var capDist = computeDistTo(state, targetCap);
     function seenAction(a) { return seen.has(actionSignature(a)); }
     function choose(list) {
       var bestA = null, bestS = -Infinity;
@@ -1218,115 +1484,198 @@ var GameCore = (function () {
       }
       return bestA;
     }
+    var stats = [];
+    for (var s0 = 0; s0 < 4; s0++) {
+      if (!state.players[s0].alive) continue;
+      stats.push({ seat: s0, power: troopTotal(state, s0) + countOwned(state, s0) * 4, owned: countOwned(state, s0) });
+    }
+    stats.sort(function (a, b) { return b.power - a.power; });
+    var leader = stats.length ? stats[0].seat : null;
+    var weakest = stats.length ? stats[stats.length - 1].seat : null;
+    var myStat = null;
+    for (var st0 = 0; st0 < stats.length; st0++) if (stats[st0].seat === me) myStat = stats[st0];
+    function stanceTo(t) { return getStance(state, me, t); }
+    function avoidTarget(t) {
+      var st = stanceTo(t);
+      if (!st) return false;
+      if (st.type === 'hostile') return false;
+      if (st.type === 'coop') return style.honor > 1.20 && t !== leader;
+      if (st.type === 'nap') return state.round <= st.until && style.honor > 1.30 && t !== weakest && t !== leader;
+      return false;
+    }
+    function buildingValue(idx) {
+      var c = state.cells[idx];
+      if (!c.building) return 0;
+      var b = CONFIG.buildings[c.building];
+      var v = c.building === 'capital' ? 18 : (b.cost / 10 + 2);
+      return v * (0.75 + (c.level || 1) * 0.35);
+    }
+    function adjacentOwnSupport(idx, except) {
+      var n = neighbors(state, idx), count = 0;
+      for (var q = 0; q < n.length; q++) {
+        var c = state.cells[n[q]];
+        if (n[q] !== except && c.owner === me && c.troops > 0) count++;
+      }
+      return count;
+    }
+    function adjacentEnemyTroops(idx) {
+      var n = neighbors(state, idx), total = 0, count = 0;
+      for (var q = 0; q < n.length; q++) {
+        var c = state.cells[n[q]];
+        if (c.owner !== null && c.owner !== me) { total += c.troops; count++; }
+      }
+      return { troops: total, count: count };
+    }
+    function ownerAdjacent(t) {
+      for (var q = 0; q < own.length; q++) {
+        var n = neighbors(state, own[q]);
+        for (var r = 0; r < n.length; r++) if (state.cells[n[r]].owner === t) return true;
+      }
+      return false;
+    }
+    function coopFocus() {
+      for (var t = 0; t < 4; t++) {
+        if (t === me || !state.players[t].alive) continue;
+        var st = getStance(state, me, t);
+        if (st && st.type === 'coop' && st.focus != null) return st.focus;
+      }
+      return null;
+    }
+    function capitalThreat() {
+      if (capIdx < 0 || !state.cells[capIdx] || state.cells[capIdx].owner !== me) return 0;
+      return adjacentEnemyTroops(capIdx).troops;
+    }
+    var threat = adjacentEnemyTroops(capIdx);
+    var focusTarget = coopFocus();
 
-    /* 1. 首都补防 */
-    if (cfg.defend && capIdx >= 0 && state.cells[capIdx].owner === me && state.cells[capIdx].troops === 0) {
-      var threat = false;
-      var nb = neighbors(state, capIdx);
-      for (var t1 = 0; t1 < nb.length; t1++) {
-        var ncell = state.cells[nb[t1]];
-        if (ncell.owner !== null && ncell.owner !== me) { threat = true; break; }
-      }
-      if (threat) {
-        var donor = null, donorTroops = 0;
-        for (var t2 = 0; t2 < nb.length; t2++) {
-          var c2 = state.cells[nb[t2]];
-          if (c2.owner === me && c2.troops > donorTroops) { donorTroops = c2.troops; donor = nb[t2]; }
+    /* 0. 外交：每回合最多一条；只影响收到消息的一方，人类只收到情报。 */
+    if (state.diplo && state.diplo.sentTurn[seat] !== state.turnSeq && random() < (cfg.diploChance || 0)) {
+      var diplos = [];
+      for (var d0 = 0; d0 < 4; d0++) {
+        if (d0 === me || !state.players[d0].alive) continue;
+        var rel = stanceTo(d0);
+        if (rel && rel.type !== 'hostile' && state.round <= rel.until) continue;
+        var theirPower = troopTotal(state, d0) + countOwned(state, d0) * 4;
+        var kind = 'nap', dscore = 0;
+        if (leader === d0 && myStat && myStat.power < theirPower * 0.92) {
+          kind = 'nap'; dscore = 12 + style.diplomacy * 3;
+        } else if (leader !== null && leader !== me && d0 !== leader && theirPower > (myStat ? myStat.power : 0) * 0.8) {
+          kind = 'coop'; dscore = 10 + style.diplomacy * 3 + (commonEnemy(state, me, d0) === leader ? 5 : 0);
+        } else if (d0 === weakest && style.aggression > 0.9) {
+          kind = 'hostile'; dscore = 8 + style.aggression * 2;
+        } else if (leader === d0 && style.aggression > 1.25) {
+          kind = 'hostile'; dscore = 9 + style.aggression;
+        } else {
+          kind = 'nap'; dscore = 5 + style.diplomacy;
         }
-        if (donor !== null && food >= 1) {
-          var defense = { type: 'dispatch', seat: me, from: donor, to: capIdx, pct: 100, score: 999 };
-          if (!seenAction(defense)) return defense;
-        }
+        dscore += ownerAdjacent(d0) ? 3 : 0;
+        diplos.push({ type: 'diplomacy', seat: me, to: d0, kind: kind, score: dscore });
       }
+      var dip = choose(diplos);
+      if (dip) return dip;
     }
 
-    /* 1b. 首都守备：敌人在附近时，把相邻后方兵力补进首都 */
-    if (cfg.defend && capIdx >= 0 && state.cells[capIdx].owner === me && food >= 1 && (cfg.capGuard || 0) > 0) {
-      var capNow = state.cells[capIdx];
-      if (enemyDist[capIdx] <= (cfg.capDanger || 1) && capNow.troops < cfg.capGuard) {
-        var guardNeed = cfg.capGuard - capNow.troops;
-        var guardMoves = [];
+    /* 1. 首都补防：首都受威胁时优先运兵，必要时倾巢回防。 */
+    if (cfg.defend && capIdx >= 0 && state.cells[capIdx] && state.cells[capIdx].owner === me && food >= 1) {
+      var capCell = state.cells[capIdx];
+      threat = adjacentEnemyTroops(capIdx);
+      var desired = Math.max(cfg.capGuard || 0, threat.troops * 1.35, threat.count > 0 ? 8 : 4);
+      if (capCell.troops < desired && threat.count > 0) {
+        var guardNeed = desired - capCell.troops;
+        var guards = [];
         var nbG = neighbors(state, capIdx);
         for (var g1 = 0; g1 < nbG.length; g1++) {
           var gFrom = nbG[g1];
           var gSrc = state.cells[gFrom];
-          if (gFrom === capIdx || gSrc.owner !== me || gSrc.troops < 2) continue;
-          var guardPct = Math.min(100, Math.max(1, Math.ceil(guardNeed * 100 / gSrc.troops)));
-          var guardMoved = Math.floor(gSrc.troops * guardPct / 100);
-          if (guardMoved < 1) continue;
-          if (enemyDist[gFrom] <= 1 && guardMoved >= gSrc.troops) continue;
-          var guardScore = (enemyDist[gFrom] > 1 ? 12 : 0) + Math.min(gSrc.troops, 30) * 0.2 - Math.abs(guardMoved - guardNeed) * 0.1;
-          guardMoves.push({ type: 'dispatch', seat: me, from: gFrom, to: capIdx, pct: guardPct, score: guardScore });
+          if (gSrc.owner !== me || gSrc.troops < 1) continue;
+          var gPct = Math.min(100, Math.max(1, Math.ceil(guardNeed * 100 / gSrc.troops)));
+          var gMoved = Math.floor(gSrc.troops * gPct / 100);
+          if (gMoved < 1) continue;
+          if (gPct >= 100 && gFrom !== capIdx && enemyDist[gFrom] <= 1 && gSrc.troops > 2 && threat.troops < 3) continue;
+          var gScore = 60 + (gPct >= 100 ? 8 : 0) + (capCell.troops === 0 ? 15 : 0) + style.defense * 4;
+          guards.push({ type: 'dispatch', seat: me, from: gFrom, to: capIdx, pct: gPct, score: gScore });
         }
-        var guardMove = choose(guardMoves);
-        if (guardMove) return guardMove;
+        var guard = choose(guards);
+        if (guard) return guard;
       }
     }
 
-    /* 2. 斩首：相邻敌首都 0 兵 → 1 粮占领 */
+    /* 2. 斩首：相邻敌首都 0 兵且我方有兵 → 1 粮直接占领 */
     if (food >= 1) {
       var kills = [];
       for (var k1 = 0; k1 < own.length; k1++) {
         var fromK = own[k1];
+        if (state.cells[fromK].troops < 1) continue;
         var nbK = neighbors(state, fromK);
         for (var k2 = 0; k2 < nbK.length; k2++) {
-          var toK = nbK[k2];
-          var dK = state.cells[toK];
+          var toK = nbK[k2], dK = state.cells[toK];
           if (dK.owner === null || dK.owner === me || dK.troops !== 0) continue;
-          if (state.cells[fromK].troops < 1) continue;
-          var pK = state.players[dK.owner];
-          if (pK && pK.capital === toK) kills.push({ type: 'annex', seat: me, from: fromK, to: toK, pct: 100, score: 1000 });
+          if (state.players[dK.owner] && state.players[dK.owner].capital === toK) {
+            kills.push({ type: 'annex', seat: me, from: fromK, to: toK, pct: 100, score: 1200 + style.aggression * 10 });
+          }
         }
       }
       var kill = choose(kills);
       if (kill) return kill;
     }
 
-    /* 2b. 困难：先接手敌方无兵建筑，避免长期产能被对手继续利用 */
-    if (cfg.annexFirst && food >= 1) {
-      var earlyAnnexes = [];
+    /* 2b. 高价值无兵敌格：建筑/首都优先 */
+    if (food >= 1) {
+      var early = [];
       for (var ea1 = 0; ea1 < own.length; ea1++) {
-        var fromEA = own[ea1];
-        var srcEA = state.cells[fromEA];
+        var fromEA = own[ea1], srcEA = state.cells[fromEA];
         if (srcEA.troops < 1) continue;
         var nbEA = neighbors(state, fromEA);
         for (var ea2 = 0; ea2 < nbEA.length; ea2++) {
-          var toEA = nbEA[ea2];
-          var dEA = state.cells[toEA];
+          var toEA = nbEA[ea2], dEA = state.cells[toEA];
           if (dEA.owner === null || dEA.owner === me || dEA.troops !== 0) continue;
-          if (!dEA.building) continue;
           var pctEA = cfg.annexPct;
           if (Math.floor(srcEA.troops * pctEA / 100) < 1) pctEA = 100;
           if (Math.floor(srcEA.troops * pctEA / 100) < 1) continue;
-          var scoreEA = 8 + (state.players[dEA.owner] && state.players[dEA.owner].capital === toEA ? 500 : 0);
-          earlyAnnexes.push({ type: 'annex', seat: me, from: fromEA, to: toEA, pct: pctEA, score: scoreEA });
+          var isCapEA = state.players[dEA.owner] && state.players[dEA.owner].capital === toEA;
+          if (isCapEA) continue;
+          if (!dEA.building && !(cfg.focusFire && enemyDist[toEA] <= 2)) continue;
+          var scoreEA = 8 + buildingValue(toEA) * 1.6 + style.aggression * 2;
+          scoreEA -= avoidTarget(dEA.owner) ? (cfg.diploRespect || 20) : 0;
+          scoreEA += dEA.owner === leader ? 5 : 0;
+          early.push({ type: 'annex', seat: me, from: fromEA, to: toEA, pct: pctEA, score: scoreEA });
         }
       }
-      var ea = choose(earlyAnnexes);
+      var ea = choose(early);
       if (ea) return ea;
     }
 
-    /* 3. 攻击 */
+    /* 3. 攻击：夺建筑、斩首、集火、协同与风险控制 */
     var skipAttacks = cfg.skip && random() < cfg.skip;
     if (!skipAttacks && food >= 1) {
       var attacks = [];
       for (var a1 = 0; a1 < own.length; a1++) {
-        var fromA = own[a1];
-        var src = state.cells[fromA];
+        var fromA = own[a1], src = state.cells[fromA];
         if (src.troops < 1) continue;
         var nbA = neighbors(state, fromA);
         for (var a2 = 0; a2 < nbA.length; a2++) {
-          var toA = nbA[a2];
-          var dst = state.cells[toA];
+          var toA = nbA[a2], dst = state.cells[toA];
           if (dst.owner === null || dst.owner === me || dst.troops < 1) continue;
-          if (src.troops <= dst.troops + cfg.attackMargin) continue;
+          var riskMargin = Math.max(0, cfg.attackMargin - (style.risk - 1) * 1.5);
+          if (src.troops <= dst.troops + riskMargin) continue;
+          var avoidA = avoidTarget(dst.owner);
           var isCap = state.players[dst.owner] && state.players[dst.owner].capital === toA;
-          var need = isCap && level !== 'easy' ? 2 : 1;
-          if (food < need) continue;
-          var score = (src.troops - dst.troops) * 0.5 + 4;
-          if (dst.building) score += 6;
-          if (isCap) score += cfg.targetCapital ? 40 : 8;
-          if (cfg.combo && food >= 2) score += 3;
+          var support = cfg.support ? adjacentOwnSupport(toA, fromA) : 0;
+          var ratio = (src.troops - dst.troops) / Math.max(1, dst.troops);
+          var score = 4 + Math.min(14, ratio * 1.8) + buildingValue(toA) * 0.9;
+          score += style.aggression * 2.5;
+          score += style.risk * 2.2;
+          score += support * 1.4;
+          if (isCap) score += cfg.targetCapital ? 42 : 7;
+          if (toA === targetCap) score += 25;
+          score -= avoidA ? (cfg.diploRespect || 20) : 0;
+          if (dst.owner === leader) score += 7;
+          if (dst.owner === weakest) score += 3;
+          if (dst.owner === focusTarget) score += 8;
+          if (stanceTo(dst.owner) && stanceTo(dst.owner).type === 'hostile') score += 6;
+          if (food >= 2) score += 3;
+          if (src.troops - dst.troops < 3 && enemyDist[fromA] <= 1) score -= 4;
+          if (src.owner === me && fromA === capIdx && threat.count > 0) score -= 8;
           attacks.push({ type: 'attack', seat: me, from: fromA, to: toA, score: score });
         }
       }
@@ -1338,21 +1687,23 @@ var GameCore = (function () {
     if (food >= 1) {
       var annexes = [];
       for (var n1 = 0; n1 < own.length; n1++) {
-        var fromN = own[n1];
+        var fromN = own[n1], srcN = state.cells[fromN];
+        if (srcN.troops < 1) continue;
         var nbN = neighbors(state, fromN);
         for (var n2 = 0; n2 < nbN.length; n2++) {
-          var toN = nbN[n2];
-          var dN = state.cells[toN];
+          var toN = nbN[n2], dN = state.cells[toN];
           if (dN.owner === null || dN.owner === me || dN.troops !== 0) continue;
-          var srcN = state.cells[fromN];
-          if (srcN.troops < 1) continue;
+          var avoidN = avoidTarget(dN.owner);
           var pctN = cfg.annexPct;
           if (Math.floor(srcN.troops * pctN / 100) < 1) pctN = 100;
           if (Math.floor(srcN.troops * pctN / 100) < 1) continue;
           var isCapN = state.players[dN.owner] && state.players[dN.owner].capital === toN;
-          var scoreN = 4;
-          if (dN.building) scoreN += 6;
-          if (isCapN) scoreN += 500;
+          var scoreN = 5 + buildingValue(toN) * 1.5;
+          scoreN -= avoidN ? (cfg.diploRespect || 20) : 0;
+          if (isCapN) scoreN += 600;
+          if (dN.owner === leader) scoreN += 5;
+          if (dN.owner === weakest) scoreN += 2;
+          if (pctN >= 100 && enemyDist[fromN] <= 1 && srcN.troops > 4) scoreN -= 3;
           annexes.push({ type: 'annex', seat: me, from: fromN, to: toN, pct: pctN, score: scoreN });
         }
       }
@@ -1360,7 +1711,34 @@ var GameCore = (function () {
       if (an) return an;
     }
 
-    /* 5a. 困难：后期兵营过多、粮草不足时，拆掉后方兵营换田地 */
+    /* 5. 升级：每回合最多一个；困难更重视科技与产出 */
+    if (gold > 0 && state.upgradedTurn !== state.turnSeq && random() < (cfg.upgradeChance || 0)) {
+      var ups = [];
+      for (var u1 = 0; u1 < own.length; u1++) {
+        var ui = own[u1];
+        if (ui === capIdx) continue;
+        var uc = state.cells[ui];
+        if (!uc.building) continue;
+        var ub = CONFIG.buildings[uc.building];
+        if (!ub || !ub.upgradable) continue;
+        var ulv = clampLevel(uc.building, uc.level || 1);
+        if (ulv >= CONFIG.upgradeMaxLevel) continue;
+        var ucost = upgradeCost(uc.building, ulv);
+        if (ucost > gold) continue;
+        var gainCur = buildingOutput(uc.building, ulv);
+        var gainNext = buildingOutput(uc.building, ulv + 1);
+        var safe = enemyDist[ui] >= 3;
+        var uscore = style.tech * 7 + (ulv === 1 ? 5 : 9);
+        uscore += (gainNext.food - gainCur.food) * 5 + (gainNext.gold - gainCur.gold) * 0.18 + (gainNext.troops - gainCur.troops) * 0.55;
+        uscore += safe ? 4 : (level === 'hard' ? 1 : -5);
+        uscore -= ucost * 0.025;
+        ups.push({ type: 'upgrade', seat: me, cell: ui, score: uscore });
+      }
+      var up = choose(ups);
+      if (up) return up;
+    }
+
+    /* 5b. 困难：后期兵营过多、粮草不足时，拆掉后方兵营换田地 */
     if (cfg.demolishEconomy && gold >= CONFIG.buildings.farm.cost && state.round >= 8 && food < 12) {
       var emptyOwn = 0, barCount = 0, mineCount = 0;
       for (var de1 = 0; de1 < own.length; de1++) {
@@ -1373,20 +1751,16 @@ var GameCore = (function () {
       if (emptyOwn === 0 && barCount >= 12 && mineCount >= 2 && dIncome.food < 12) {
         var demos = [];
         for (var de2 = 0; de2 < own.length; de2++) {
-          var dci = own[de2];
-          if (dci === capIdx) continue;
-          var dcell = state.cells[dci];
-          if (dcell.building !== 'barracks') continue;
-          if (enemyDist[dci] < 4) continue;
-          var dscore = 10 + enemyDist[dci] * 0.2 + (dcell.troops < 100 ? 3 : 0) - (dcell.troops > 500 ? 2 : 0);
-          demos.push({ type: 'demolish', seat: me, cell: dci, score: dscore });
+          var dci = own[de2], dcell = state.cells[dci];
+          if (dci === capIdx || dcell.building !== 'barracks' || enemyDist[dci] < 4) continue;
+          demos.push({ type: 'demolish', seat: me, cell: dci, score: 10 + enemyDist[dci] * 0.2 });
         }
         var demo = choose(demos);
         if (demo) return demo;
       }
     }
 
-    /* 5. 建造 */
+    /* 6. 建造：按风格补经济、前线兵营 */
     if (gold > 0) {
       var builds = [];
       var counts = { farm: 0, barracks: 0, mine: 0 };
@@ -1395,6 +1769,7 @@ var GameCore = (function () {
         if (bcell.building && counts[bcell.building] != null) counts[bcell.building]++;
       }
       var income = incomeInfo(state, me);
+      var maxBarracks = Math.max(4, Math.ceil(own.length * 0.18));
       for (var b1 = 0; b1 < own.length; b1++) {
         var ci = own[b1];
         if (ci === capIdx) continue;
@@ -1403,14 +1778,15 @@ var GameCore = (function () {
         var safety = enemyDist[ci];
         var nearEnemy = safety <= 2;
         var safeBonus = safety >= 3 ? 5 : 0;
-        if (gold >= CONFIG.buildings.mine.cost && counts.mine < 2 && safety >= 2) {
-          builds.push({ type: 'build', seat: me, cell: ci, building: 'mine', score: 8 + safeBonus + (gold < 100 ? 3 : 0) - counts.mine * 2 });
+        if (gold >= CONFIG.buildings.mine.cost && counts.mine < 3 && safety >= 2) {
+          builds.push({ type: 'build', seat: me, cell: ci, building: 'mine', score: 8 + safeBonus + style.economy * 4 + (gold < 100 ? 3 : 0) - counts.mine * 2 });
         }
         if (gold >= CONFIG.buildings.farm.cost && safety >= 2) {
-          builds.push({ type: 'build', seat: me, cell: ci, building: 'farm', score: 7 + safeBonus + (income.food < 3 ? 5 : 0) - counts.farm * 1.5 });
+          var farmUrgency = income.food < 3 ? 10 : (income.food < 6 ? 4 : 0);
+          builds.push({ type: 'build', seat: me, cell: ci, building: 'farm', score: 7 + safeBonus + style.economy * 3 + farmUrgency - counts.farm * 1.0 });
         }
-        if (gold >= CONFIG.buildings.barracks.cost && (nearEnemy || safety <= 3)) {
-          builds.push({ type: 'build', seat: me, cell: ci, building: 'barracks', score: 7 + (nearEnemy ? 4 : 0) - counts.barracks * 2 });
+        if (gold >= CONFIG.buildings.barracks.cost && counts.barracks < maxBarracks && (nearEnemy || safety <= 3) && (income.food >= 2 || counts.farm >= 3)) {
+          builds.push({ type: 'build', seat: me, cell: ci, building: 'barracks', score: 7 + (nearEnemy ? 4 : 0) + style.aggression * 2 - counts.barracks * 1.2 });
         }
       }
       if (builds.length) {
@@ -1425,50 +1801,42 @@ var GameCore = (function () {
       }
     }
 
-    /* 6. 向无主格扩张 */
+    /* 7. 向无主格扩张：抢建筑、贴近敌方、避免后方抽空 */
     if (food >= 1) {
       var expands = [];
       for (var e1 = 0; e1 < own.length; e1++) {
-        var fromE = own[e1];
-        var srcE = state.cells[fromE];
+        var fromE = own[e1], srcE = state.cells[fromE];
         if (srcE.troops < 1) continue;
         var nbE = neighbors(state, fromE);
         for (var e2 = 0; e2 < nbE.length; e2++) {
-          var toE = nbE[e2];
-          var dstE = state.cells[toE];
+          var toE = nbE[e2], dstE = state.cells[toE];
           if (dstE.owner !== null) continue;
           var ed = enemyDist[toE];
-          var scoreE = 3 + (dstE.building ? 8 : 0) + Math.max(0, 8 - Math.min(ed, 8)) * 0.4;
-          var chosenPct = -1, chosenMoved = 0;
+          var scoreE = 3 + buildingValue(toE) * 2 + Math.max(0, 8 - Math.min(ed, 8)) * 0.5 + style.expansion * 2 + style.risk * 1.4;
+          scoreE += Math.max(0, 12 - capDist[toE]) * 1.2 + (capDist[fromE] - capDist[toE]) * 2.5;
+          if (dstE.building) scoreE += 5;
+          var chosenPct = -1;
           for (var e3 = 0; e3 < cfg.expandPcts.length; e3++) {
-            var pct = cfg.expandPcts[e3];
-            var moved = Math.floor(srcE.troops * pct / 100);
-            if (moved < 1) continue;
-            if (fromE === capIdx && moved >= srcE.troops && enemyDist[capIdx] <= 2) continue;
-            chosenPct = pct; chosenMoved = moved; break;
+            var pctE = cfg.expandPcts[e3];
+            var movedE = Math.floor(srcE.troops * pctE / 100);
+            if (movedE < 1) continue;
+            if (fromE === capIdx && movedE >= srcE.troops && enemyDist[capIdx] <= 2) continue;
+            chosenPct = pctE; break;
           }
           if (chosenPct < 0) continue;
-          var risk = 0;
-          if (srcE.troops - chosenMoved === 0) {
-            var nbRisk = neighbors(state, fromE);
-            for (var r3 = 0; r3 < nbRisk.length; r3++) {
-              var rc3 = state.cells[nbRisk[r3]];
-              if (rc3.owner !== null && rc3.owner !== me) { risk = 10; break; }
-            }
-          }
-          expands.push({ type: 'dispatch', seat: me, from: fromE, to: toE, pct: chosenPct, score: scoreE - risk });
+          if (chosenPct >= 100 && enemyDist[fromE] <= 1 && srcE.troops > 4) scoreE -= 5;
+          expands.push({ type: 'dispatch', seat: me, from: fromE, to: toE, pct: chosenPct, score: scoreE });
         }
       }
       var ex = choose(expands);
       if (ex) return ex;
     }
 
-    /* 7. 向前线行军：把后方兵力逐格送向敌人方向 */
+    /* 8. 向前线行军：把后方兵力逐格送向敌人方向 */
     if (food >= 1) {
       var marches = [];
       for (var m1 = 0; m1 < own.length; m1++) {
-        var fromM = own[m1];
-        var srcM = state.cells[fromM];
+        var fromM = own[m1], srcM = state.cells[fromM];
         if (srcM.troops < cfg.marchMin) continue;
         var d0 = enemyDist[fromM];
         if (d0 <= 1) continue;
@@ -1484,7 +1852,8 @@ var GameCore = (function () {
           var movedM = Math.floor(srcM.troops * cfg.marchPct / 100);
           if (movedM < 1) continue;
           if (movedM >= srcM.troops && d0 <= 2) continue;
-          var scoreM = (d0 - d1) * 6 + Math.min(movedM, 25) * 0.3;
+          var scoreM = (d0 - d1) * 6 + Math.min(movedM, 25) * 0.3 + style.focus * 2;
+          scoreM += (capDist[fromM] - capDist[toM]) * 5;
           if (dstM.owner === me) scoreM += 1; else scoreM -= 2;
           if (dstM.building) scoreM += 2;
           marches.push({ type: 'dispatch', seat: me, from: fromM, to: toM, pct: cfg.marchPct, score: scoreM });
@@ -1494,20 +1863,20 @@ var GameCore = (function () {
       if (march) return march;
     }
 
-    /* 8. 增援前线：相邻后方把兵力并入已接敌的己方格 */
+    /* 9. 增援前线：相邻后方把兵力并入已接敌的己方格 */
     if (food >= 1) {
       var reinforces = [];
       for (var f1 = 0; f1 < own.length; f1++) {
         var toF = own[f1];
         if (toF === capIdx) continue;
         var dstF = state.cells[toF];
-        if (dstF.troops > 60) continue;
+        if (dstF.troops > 70) continue;
         if (enemyDist[toF] > 1) continue;
         var capThreat = false;
-        var nbCap = neighbors(state, toF);
-        for (var q1 = 0; q1 < nbCap.length; q1++) {
-          var qc = state.cells[nbCap[q1]];
-          if (qc.owner !== null && qc.owner !== me && state.players[qc.owner] && state.players[qc.owner].capital === nbCap[q1]) { capThreat = true; break; }
+        var nbF0 = neighbors(state, toF);
+        for (var q0 = 0; q0 < nbF0.length; q0++) {
+          var qc = state.cells[nbF0[q0]];
+          if (qc.owner !== null && qc.owner !== me && state.players[qc.owner] && state.players[qc.owner].capital === nbF0[q0]) { capThreat = true; break; }
         }
         var nbF = neighbors(state, toF);
         for (var f2 = 0; f2 < nbF.length; f2++) {
@@ -1515,12 +1884,14 @@ var GameCore = (function () {
           if (fromF === capIdx) continue;
           var srcF = state.cells[fromF];
           if (srcF.owner !== me || srcF.troops < 5) continue;
-          if (enemyDist[fromF] <= 1 && srcF.troops < 15) continue;
+          if (enemyDist[fromF] <= 1 && srcF.troops < 18) continue;
           var pctF = cfg.reinforcePct;
           var movedF = Math.floor(srcF.troops * pctF / 100);
           if (movedF < 1) continue;
           if (movedF >= srcF.troops && enemyDist[fromF] <= 1) continue;
-          var scoreF = 6 + (60 - dstF.troops) * 0.05 + (capThreat ? 15 : 0);
+          var scoreF = 6 + (70 - dstF.troops) * 0.05 + style.defense * 2;
+          if (capThreat) scoreF += 15;
+          if (dstF.building) scoreF += buildingValue(toF) * 0.4;
           reinforces.push({ type: 'dispatch', seat: me, from: fromF, to: toF, pct: pctF, score: scoreF });
         }
       }
@@ -1528,7 +1899,31 @@ var GameCore = (function () {
       if (rf) return rf;
     }
 
+    /* 10. 兜底扩地：如果还有粮草，尝试向任意相邻无主格派兵 */
+    if (food >= 1) {
+      var last = [];
+      for (var l1 = 0; l1 < own.length; l1++) {
+        var lf = own[l1], ls = state.cells[lf];
+        if (ls.troops < 2) continue;
+        var lnb = neighbors(state, lf);
+        for (var l2 = 0; l2 < lnb.length; l2++) {
+          var lt = lnb[l2], lc = state.cells[lt];
+          if (lc.owner !== null) continue;
+          var lp = Math.min(50, Math.floor(100 / Math.max(1, ls.troops)));
+          if (Math.floor(ls.troops * lp / 100) < 1) lp = Math.ceil(100 / ls.troops);
+          if (lp > 100 || Math.floor(ls.troops * lp / 100) < 1) continue;
+          last.push({ type: 'dispatch', seat: me, from: lf, to: lt, pct: lp, score: 1 });
+        }
+      }
+      var lx = choose(last);
+      if (lx) return lx;
+    }
     return null;
+  }
+
+  function nearbyOwner(target, me) {
+    for (var t = 0; t < 4; t++) if (t !== me && t !== target) return false;
+    return false;
   }
 
   /* ---------- 导出 ---------- */
@@ -1561,9 +1956,18 @@ var GameCore = (function () {
     annex: annex,
     canBuild: canBuild,
     build: build,
+    canUpgrade: canUpgrade,
+    upgrade: upgrade,
     demolishRefund: demolishRefund,
     canDemolish: canDemolish,
     demolish: demolish,
+    buildingOutput: buildingOutput,
+    upgradeCost: upgradeCost,
+    totalInvested: totalInvested,
+    canSendDiplomacy: canSendDiplomacy,
+    sendDiplomacy: sendDiplomacy,
+    getStance: getStance,
+    DIPLO_KINDS: DIPLO_KINDS,
     eliminatePlayer: eliminatePlayer,
     checkVictory: checkVictory,
     aliveSeats: aliveSeats,
@@ -1639,14 +2043,19 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     var b = CONFIG.buildings[type];
     return b ? b.name : type;
   }
-  function buildingDesc(type) {
+  function levelOf(cell) { return Math.max(1, Math.min(CONFIG.upgradeMaxLevel, (cell && cell.level) || 1)); }
+  function buildingDesc(type, level) {
     var b = CONFIG.buildings[type];
     if (!b) return '';
+    var o = Core.buildingOutput(type, level || 1);
     var parts = [];
-    if (b.food) parts.push('+' + b.food + ' 粮');
-    if (b.gold) parts.push('+' + b.gold + ' 金');
-    if (b.troops) parts.push('本格 +' + b.troops + ' 兵');
+    if (o.food) parts.push('+' + o.food + ' 粮');
+    if (o.gold) parts.push('+' + o.gold + ' 金');
+    if (o.troops) parts.push('本格 +' + o.troops + ' 兵');
     return parts.join(' · ');
+  }
+  function buildingTitle(type, level) {
+    return buildingName(type) + (level ? ' Lv.' + level : '');
   }
   function countHumanAlive() {
     if (!app.state) return 0;
@@ -1848,6 +2257,35 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     startTurnFlow(true);
   }
 
+  function showDiploInbox(seat) {
+    var s = app.state;
+    if (!s || !s.diplo || !s.diplo.messages || !s.diplo.messages.length) return false;
+    if (!s.players[seat] || s.players[seat].kind !== 'human') return false;
+    var list = [];
+    for (var i = 0; i < s.diplo.messages.length; i++) {
+      var m = s.diplo.messages[i];
+      if (m.to === seat && !m.read && s.players[m.from] && s.players[m.from].alive) list.push(m);
+    }
+    if (!list.length) return false;
+    var rows = list.map(function (m) {
+      var kind = Core.DIPLO_KINDS[m.kind] || m.kind;
+      var effect = m.accepted === null
+        ? '单向声明：人类不能回复，也不会自动建立关系。'
+        : (m.accepted ? '对方接受了这条消息。' : '对方拒绝了这条消息。');
+      var focus = m.focus != null ? ('共同目标：' + pname(m.focus) + '。') : '';
+      return '<div class="diplo-msg"><div class="diplo-head"><b style="color:' + pcolor(m.from) + '">' + pname(m.from) + '</b>' +
+        '<span class="diplo-kind ' + m.kind + '">' + kind + '</span><span class="tiny">第 ' + m.round + ' 回合</span></div>' +
+        '<div class="diplo-body">' + effect + focus + '</div></div>';
+    }).join('');
+    for (var k = 0; k < list.length; k++) list[k].read = true;
+    openModal('<h3 class="modal-title">外交信使</h3>' +
+      '<div class="modal-sub">这些消息只有你收到，不会出现在公开战报中。</div>' +
+      '<div class="diplo-list">' + rows + '</div>' +
+      '<div class="modal-actions"><button class="pbtn primary" id="diplo-ok">知道了</button></div>',
+      { after: function () { $('diplo-ok').onclick = function () { closeModal(); }; } });
+    return true;
+  }
+
   function startTurnFlow(initial) {
     if (!app.state || app.state.phase !== 'playing') return;
     var s = app.state;
@@ -1873,6 +2311,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     if (!app.tutorial && countHumanAlive() > 1) {
       openPass(seat);
     } else if (!app.tutorial) {
+      showDiploInbox(seat);
       toast('你的回合：' + pname(seat) + ' · 第 ' + s.round + ' 回合');
     }
   }
@@ -1897,6 +2336,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
           app.busy = false;
           app.selected = p.capital >= 0 ? p.capital : null;
           renderAll();
+          showDiploInbox(seat);
           toast('轮到 ' + pname(seat));
         };
       } }
@@ -1974,8 +2414,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
         out.push('<div class="log-line' + (e.wasCapital ? ' hl' : '') + '"><span class="tag">占领</span>' + seatSpan(e.seat) + ' ' + coord(e.from) + '→' + coord(e.to) + ' · 调兵 ' + (e.moved == null ? '?' : e.moved) + ' · 驻军 ' + (e.moved == null ? '?' : e.moved) + b + extra2 + '</div>');
       } else if (e.t === 'build') {
         out.push('<div class="log-line"><span class="tag">修建</span>' + seatSpan(e.seat) + ' ' + coord(e.cell) + ' · ' + buildingName(e.building) + ' · -' + e.cost + ' 金</div>');
+      } else if (e.t === 'upgrade') {
+        out.push('<div class="log-line"><span class="tag">升级</span>' + seatSpan(e.seat) + ' ' + coord(e.cell) + ' · ' + buildingName(e.building) + ' Lv.' + e.from + '→Lv.' + e.to + ' · -' + e.cost + ' 金</div>');
       } else if (e.t === 'demolish') {
-        out.push('<div class="log-line"><span class="tag">拆除</span>' + seatSpan(e.seat) + ' ' + coord(e.cell) + ' · ' + buildingName(e.building) + ' · +' + e.refund + ' 金</div>');
+        out.push('<div class="log-line"><span class="tag">拆除</span>' + seatSpan(e.seat) + ' ' + coord(e.cell) + ' · ' + buildingName(e.building) + (e.level ? ' Lv.' + e.level : '') + ' · +' + e.refund + ' 金</div>');
       } else if (e.t === 'eliminate') {
         out.push('<div class="log-line hl"><span class="tag">淘汰</span>' + seatSpan(e.seat) + ' 首都失守，被 ' + seatSpan(e.by) + ' 淘汰</div>');
       } else if (e.t === 'victory') {
@@ -1990,8 +2432,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
 
   /* ---------- 棋盘绘制 ---------- */
   function shade(hex, f) {
-    var n = parseInt(hex.slice(1), 16);
-    var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    var r, g, b;
+    if (hex.charAt(0) === '#') {
+      var n = parseInt(hex.slice(1), 16);
+      r = (n >> 16) & 255; g = (n >> 8) & 255; b = n & 255;
+    } else {
+      var m = hex.match(/\d+/g) || [0, 0, 0];
+      r = +m[0]; g = +m[1]; b = +m[2];
+    }
     if (f >= 0) {
       r = Math.round(r + (255 - r) * f); g = Math.round(g + (255 - g) * f); b = Math.round(b + (255 - b) * f);
     } else {
@@ -2159,8 +2607,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
         var i = r * w + c;
         var cell = s.cells[i];
         var x = c * px, y = r * px;
-        var base = cell.owner === null ? '#1a2033' : mix('#151a2b', COLORS[cell.owner], 0.30);
-        ctx.fillStyle = ((r + c) % 2 === 0) ? base : shade(base, 0.035);
+        var base = cell.owner === null ? '#1a2033' : mix('#0e1322', COLORS[cell.owner], 0.70);
+        ctx.fillStyle = ((r + c) % 2 === 0) ? base : shade(base, 0.045);
         ctx.fillRect(x, y, px, px);
         if (cell.owner !== null) {
           ctx.strokeStyle = COLORS[cell.owner];
@@ -2199,13 +2647,30 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
           ctx.fillText(txt, x + px - 3, y + px - 2);
         }
         if (cell.owner !== null) {
-          ctx.font = '700 ' + Math.max(7, Math.round(px * 0.17)) + 'px Consolas, monospace';
+          var lf = Math.max(7, Math.round(px * 0.17));
+          var letter = CONFIG.colorLetters[cell.owner];
+          ctx.font = '700 ' + lf + 'px Consolas, monospace';
           ctx.textAlign = 'left';
           ctx.textBaseline = 'top';
-          ctx.globalAlpha = 0.9;
-          ctx.fillStyle = COLORS[cell.owner];
-          ctx.fillText(CONFIG.colorLetters[cell.owner], x + 3, y + 2);
           ctx.globalAlpha = 1;
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = 'rgba(0,0,0,.9)';
+          ctx.strokeText(letter, x + 3, y + 2);
+          ctx.fillStyle = shade(COLORS[cell.owner], 0.42);
+          ctx.fillText(letter, x + 3, y + 2);
+          if (cell.building && levelOf(cell) > 1) {
+            var lv = levelOf(cell);
+            var pip = Math.max(2, Math.round(px * 0.075));
+            var gap = Math.max(1, Math.round(px * 0.035));
+            var px0 = x + 4 + Math.round(lf * 0.95);
+            ctx.fillStyle = '#ffe9a8';
+            ctx.strokeStyle = '#05070e';
+            ctx.lineWidth = 1;
+            for (var pi = 0; pi < lv; pi++) {
+              ctx.fillRect(px0 + pi * (pip + gap), y + 3, pip, pip);
+              ctx.strokeRect(px0 + pi * (pip + gap) + 0.5, y + 3.5, pip - 1, pip - 1);
+            }
+          }
         }
         if (actable) {
           var act = actionOf(app.selected, i);
@@ -2278,10 +2743,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     var s = app.state;
     var src = s.cells[from], dst = s.cells[to];
     var label = coord(to) + ' · ';
-    if (act === 'move') label += '友军 ' + dst.troops + '兵';
-    else if (act === 'take') label += '无主' + (dst.building ? '·' + buildingName(dst.building) : '');
-    else if (act === 'annex') label += pname(dst.owner) + ' 0兵';
-    else label += pname(dst.owner) + ' ' + dst.troops + '兵' + (dst.building ? '·' + buildingName(dst.building) : '');
+    var bl = dst.building ? ('·' + buildingName(dst.building) + (levelOf(dst) > 1 ? ' Lv.' + levelOf(dst) : '')) : '';
+    if (act === 'move') label += '友军 ' + dst.troops + '兵' + bl;
+    else if (act === 'take') label += '无主' + bl;
+    else if (act === 'annex') label += pname(dst.owner) + ' 0兵' + bl;
+    else label += pname(dst.owner) + ' ' + dst.troops + '兵' + bl;
     var btnText = act === 'move' ? '调遣' : (act === 'take' ? '调遣占领' : (act === 'annex' ? '调兵占领' : '攻击 1粮'));
     var btnTitle = act === 'annex' ? ('从出发格 ' + (src ? src.troops : 0) + ' 兵中按比例调兵，调出多少就驻军多少，消耗 1 粮草') : (act === 'atk' ? '攻击消耗 1 粮草，只清空兵力，不改变归属' : '');
     var cls = act === 'atk' ? 'atk' : (act === 'annex' ? 'annex' : '');
@@ -2305,8 +2771,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       html += '<div class="cell-owner">' + ownerSpan(cell) + (cell.owner !== null ? ' · ' + psub(cell.owner) : ' · 无主格') + '</div>';
       html += '<div class="cell-troops">' + cell.troops + ' <span style="font-size:11px;color:#98a2bd">兵</span></div>';
       if (cell.building) {
-        html += '<div class="cell-building">' + buildingName(cell.building) + ' <span class="muted">· ' + buildingDesc(cell.building) + '</span></div>';
-        if (cell.building === 'capital') html += '<div class="cell-note danger">首都：该格被占领即淘汰。</div>';
+        var lv0 = levelOf(cell);
+        html += '<div class="cell-building">' + buildingName(cell.building) + ' <span class="lvl-badge">Lv.' + lv0 + '</span>' +
+          ' <span class="muted">· ' + buildingDesc(cell.building, lv0) + '</span></div>';
+        if (cell.building === 'capital') html += '<div class="cell-note danger">首都：该格被占领即淘汰；不可升级或拆除。</div>';
       } else {
         html += '<div class="cell-building muted">无建筑</div>';
       }
@@ -2333,9 +2801,19 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
           acts += '</div>';
         } else {
           if (cell.building !== 'capital') {
-            var refund = Core.demolishRefund(cell.building);
-            acts += '<div class="cell-note">已有建筑，不能替换或叠加；可以拆除并返还 ' + refund + ' 金银。</div>' +
-              '<button type="button" class="mini-btn" data-demolish="1" style="width:100%;margin-top:4px">拆除 ' + buildingName(cell.building) + ' · 返还 ' + refund + ' 金</button>';
+            var lvU = levelOf(cell);
+            if (lvU < CONFIG.upgradeMaxLevel) {
+              var uCost = Core.upgradeCost(cell.building, lvU);
+              var uChk = Core.canUpgrade(s, s.currentSeat, sel);
+              acts += '<div class="build-title">建筑升级（每回合最多 1 个）</div>' +
+                '<button type="button" class="mini-btn upgrade" data-upgrade="1" style="width:100%;margin-top:4px"' + (uChk.ok ? '' : ' disabled') + '>升级到 Lv.' + (lvU + 1) + ' · ' + uCost + ' 金 · 产出 ' + buildingDesc(cell.building, lvU + 1) + '</button>';
+              if (!uChk.ok) acts += '<div class="cell-note">' + esc(uChk.reason || '现在不能升级。') + '</div>';
+            } else {
+              acts += '<div class="cell-note">该建筑已满级（Lv.' + CONFIG.upgradeMaxLevel + '）。</div>';
+            }
+            var refund = Core.demolishRefund(cell.building, lvU);
+            acts += '<div class="cell-note" style="margin-top:6px">已有建筑，不能替换或叠加；拆除返还总投入的一半（含升级，当前 ' + refund + ' 金银）。</div>' +
+              '<button type="button" class="mini-btn" data-demolish="1" style="width:100%;margin-top:4px">拆除 ' + buildingTitle(cell.building, lvU) + ' · 返还 ' + refund + ' 金</button>';
           }
         }
         var nbrs = Core.neighbors(s, sel);
@@ -2655,13 +3133,39 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     } });
   }
 
+  function openUpgradeModal() {
+    var s = app.state;
+    var idx = app.selected;
+    if (idx == null || !s) return;
+    var cell = s.cells[idx];
+    if (!cell || !cell.building) return;
+    var lv = levelOf(cell);
+    var chk = Core.canUpgrade(s, s.currentSeat, idx);
+    if (!chk.ok) { toast(chk.reason || '现在不能升级。', true); return; }
+    var cost = chk.cost;
+    var html = '<h3 class="modal-title">升级 ' + buildingTitle(cell.building, lv) + '</h3>' +
+      '<div class="modal-sub">' + coord(idx) + ' · 升到 Lv.' + chk.to + ' · 消耗 ' + cost + ' 金银</div>' +
+      '<div class="preview-box"><div>当前产出：<b>' + buildingDesc(cell.building, lv) + '</b></div>' +
+      '<div>升级后产出：<b class="gold">' + buildingDesc(cell.building, chk.to) + '</b></div>' +
+      '<div>金银：' + s.gold[s.currentSeat] + ' → <b class="gold">' + (s.gold[s.currentSeat] - cost) + '</b></div></div>' +
+      '<div class="info">每个己方回合最多升级 1 座建筑；升级不消耗粮草，也不影响本回合行动。建筑被占领时等级会保留，首都不可升级。</div>' +
+      '<div class="modal-actions"><button class="pbtn" id="up-cancel">取消</button><button class="pbtn primary" id="up-ok">确认升级</button></div>';
+    openModal(html, { after: function () {
+      $('up-cancel').onclick = function () { closeModal(); };
+      $('up-ok').onclick = function () {
+        closeModal();
+        doAction({ type: 'upgrade', seat: s.currentSeat, cell: idx });
+      };
+    } });
+  }
+
   function openDemolishModal() {
     var s = app.state;
     var idx = app.selected;
     if (idx == null || !s) return;
     var cell = s.cells[idx];
     if (!cell || cell.owner !== s.currentSeat || !cell.building || cell.building === 'capital') return;
-    var refund = Core.demolishRefund(cell.building);
+    var refund = Core.demolishRefund(cell.building, levelOf(cell));
     var html = '<h3 class="modal-title">拆除 ' + buildingName(cell.building) + '</h3>' +
       '<div class="modal-sub">' + coord(idx) + ' · 返还 ' + refund + ' 金银</div>' +
       '<div class="preview-box"><div>拆除后该格仍然属于你，只是变回无建筑格。</div>' +
@@ -2739,8 +3243,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       }
     } else if (action.type === 'build') {
       toast('已修建 ' + buildingName(action.building) + '，下个回合开始生产。');
+    } else if (action.type === 'upgrade') {
+      toast('已升级 ' + buildingName(res.building) + ' 到 Lv.' + res.to + '，消耗 ' + res.cost + ' 金银。');
     } else if (action.type === 'demolish') {
-      toast('已拆除 ' + buildingName(res.building) + '，返还 ' + res.refund + ' 金银。');
+      toast('已拆除 ' + buildingTitle(res.building, res.level) + '，返还 ' + res.refund + ' 金银。');
     } else if (action.type === 'attack') {
       if (res.targetTroops === 0 && res.targetOwner != null && res.targetOwner !== action.seat) {
         if (s.food[action.seat] >= 1) {
@@ -3001,17 +3507,18 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       },
       {
         from: R2, to: null,
-        title: '修建田地',
-        text: '选中 ' + '(4,5)' + '，在无建筑格上修建田地，花 35 金。建筑不花粮草；刚建好的建筑从你的下个回合开始生产。',
-        hint: '点击 (4,5) → 在下方“修建建筑”中点田地 → 确认。',
+        title: '修建并升级田地',
+        text: '选中 ' + '(4,5)' + '，先花 35 金修建田地，再点“升级到 Lv.2”花 35 金。升级后田地每回合 +2 粮；每个己方回合最多升级 1 座建筑。',
+        hint: '点击 (4,5) → 修建田地点确认 → 再点升级按钮 → 确认。',
         check: function (st) {
-          return cell(st, R2).owner === 0 && cell(st, R2).building === 'farm' && st.gold[0] === 45;
+          return cell(st, R2).owner === 0 && cell(st, R2).building === 'farm' &&
+            (cell(st, R2).level || 1) === 2 && st.gold[0] === 10;
         }
       },
       {
         from: null, to: null,
         title: '结束回合',
-        text: '点击“结束回合”。红方是脚本对手，会直接结束回合；再轮到你时，首都 +1 粮 +20 金 +5 兵，田地 +1 粮。本步目标：5 粮、65 金。',
+        text: '点击“结束回合”。红方是脚本对手，会直接结束回合；再轮到你时，首都 +1 粮 +20 金 +5 兵，Lv.2 田地 +2 粮。本步目标：6 粮、30 金。',
         hint: '点击右下角“结束回合”→ 确认；红方会自动让过。',
         check: null
       }
@@ -3049,7 +3556,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       '<div>你控制<b style="color:#4c86e0">蓝方</b>，目标是占领红方首都 (7,7)。</div>' +
       '<div>· 点击自己的格子，再点击相邻目标；调遣、攻击、调兵占领各消耗 1 粮草。</div>' +
       '<div>· 攻击只清空兵力，不改变归属；目标 0 兵后从相邻己方格按比例调兵占领，调多少驻多少。</div>' +
-      '<div>· 建筑用金银修建，不花粮草；首都被占领就淘汰。</div>' +
+      '<div>· 建筑用金银修建，不花粮草；可升级提高产量；首都被占领就淘汰。</div>' +
       '<div>· 教程中所有信息公开，跟着提示走即可。</div></div>' +
       '<div class="modal-actions" style="justify-content:center">' +
       '<button class="pbtn big primary" id="tut-begin">开始教程 →</button>' +
@@ -3125,7 +3632,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
   function tutorialAfterEndTurn() {
     if (!app.tutorial) return;
     var st = app.state;
-    if (st.food[0] === 5 && st.gold[0] === 65) {
+    if (st.food[0] === 6 && st.gold[0] === 30) {
       finishTutorial();
       return;
     }
@@ -3138,7 +3645,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
         app.selected = null;
         renderAll();
         updateTutorialStrip();
-        if (st.food[0] === 5 && st.gold[0] === 65) {
+        if (st.food[0] === 6 && st.gold[0] === 30) {
           finishTutorial();
           return;
         }
@@ -3154,7 +3661,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       renderAll();
       updateTutorialStrip();
     }
-    toast('教程本步目标未达成（回到你的下个回合时应为 5 粮 / 65 金），已恢复本步。', true);
+    toast('教程本步目标未达成（回到你的下个回合时应为 6 粮 / 30 金），已恢复本步。', true);
   }
 
   function finishTutorial() {
@@ -3167,7 +3674,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     renderAll();
     var html = '<div class="result-win"><div class="crown" style="color:#ffe9a8">★</div>' +
       '<div class="win-name" style="color:#ffe9a8">教程完成</div>' +
-      '<div class="win-sub">你已经掌握调遣、合并、攻击、占领、建造与生产</div></div>' +
+      '<div class="win-sub">你已经掌握调遣、合并、攻击、占领、建造、升级与生产</div></div>' +
       '<div class="preview-box">' +
       '<div>接下来可以：</div>' +
       '<div>· 在设置里自定义地图长宽，把 4 个座位设为人类或电脑。</div>' +
@@ -3354,6 +3861,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       }
       var bb = e.target.closest('button[data-build]');
       if (bb) { openBuildModal(bb.getAttribute('data-build')); return; }
+      var ub = e.target.closest('button[data-upgrade]');
+      if (ub) { openUpgradeModal(); return; }
       var db = e.target.closest('button[data-demolish]');
       if (db) openDemolishModal();
     });
@@ -3415,7 +3924,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       finishGame: finishGame,
       showResult: showResult,
       doAction: doAction,
-      performEndTurn: performEndTurn
+      performEndTurn: performEndTurn,
+      showDiploInbox: showDiploInbox,
+      openUpgradeModal: openUpgradeModal
     };
   }
 
