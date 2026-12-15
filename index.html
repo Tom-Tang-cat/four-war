@@ -432,7 +432,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
         <button class="pbtn big" id="btn-manual-menu">游戏说明书</button>
       </div>
       <div class="menu-tiles" aria-hidden="true"><i style="background:#4c86e0"></i><i style="background:#e05d55"></i><i style="background:#58b06a"></i><i style="background:#d9ab3f"></i><i style="background:#555f78"></i></div>
-      <div class="menu-foot">全程公开 · 单文件离线 · 约 20–30 分钟一局 · v1.6</div>
+      <div class="menu-foot">全程公开 · 单文件离线 · 约 20–30 分钟一局 · v1.6.1</div>
     </div>
   </section>
 
@@ -464,7 +464,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
           <button class="pbtn small" id="btn-preset-spectate">4 电脑观战</button>
         </div>
         <div class="seat-list" id="setup-seats"></div>
-        <div class="hint" style="margin-top:10px">每名玩家/电脑都可改名并单独设置开局物资倍率（×1 标准；×2 / ×3 只放大开局的粮草与金银，不改变首都兵力、生产与规则）。<br>AI 四档：简单、普通、困难、地狱。每名 AI 开局随机生成九项风格权重与仇恨权重（0.40–1.90），同难度打法也不同；地狱几乎不犹豫，更倾向攻击人类、集火并斩首关键格。<br>v1.6：无主设施可能带无主守军；占领关键支点可让孤立敌格崩塌；AI 会优先终结对手并利用这些规则。<br>外交消息只有发件人与收件人可见：AI 之间、AI 与人类、人类与电脑都可发送；人类每回合最多向电脑发 1 条。</div>
+        <div class="hint" style="margin-top:10px">每名玩家/电脑都可改名并单独设置开局物资倍率（×1 标准；×2 / ×3 只放大开局的粮草与金银，不改变首都兵力、生产与规则）。<br>AI 四档：简单、普通、困难、地狱。每名 AI 开局随机生成九项风格权重与仇恨权重（0.40–1.90），同难度打法也不同；地狱几乎不犹豫，更倾向攻击人类、集火并斩首关键格。<br>v1.6.1：天灾至少每 3 大轮一次、地图越大越频繁，每次 1–3 场；无主设施可能带无主守军；占领关键支点可让孤立敌格崩塌；AI 会优先终结对手并利用这些规则。<br>外交消息只有发件人与收件人可见：AI 之间、AI 与人类、人类与电脑都可发送；人类每回合最多向电脑发 1 条。</div>
       </div>
       <div class="setup-card setup-start">
         <div class="hint">同屏玩家共享这一块屏幕，所有资源、兵力与建筑公开。开始后随机决定先手。</div>
@@ -523,11 +523,11 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
 <div class="overlay" id="modal-root"><div class="overlay-box" id="modal-box"></div></div>
 <div class="overlay" id="manual-overlay">
   <div class="overlay-box manual-box">
-    <div class="manual-head"><h2>四方领土战 · 说明书</h2><span class="tiny">v1.6 · 单文件离线版</span><button class="pbtn small" id="btn-manual-close">关闭</button></div>
+    <div class="manual-head"><h2>四方领土战 · 说明书</h2><span class="tiny">v1.6.1 · 单文件离线版</span><button class="pbtn small" id="btn-manual-close">关闭</button></div>
     <div class="manual-toc">
       <a href="#m-goal">目标</a><a href="#m-start">开局</a><a href="#m-turn">回合</a><a href="#m-troops">调兵</a><a href="#m-combat">攻击</a><a href="#m-annex">占领</a><a href="#m-isolate">孤立</a><a href="#m-res">资源</a><a href="#m-build">建筑</a><a href="#m-upgrade">升级</a><a href="#m-death">淘汰</a><a href="#m-control">操作</a><a href="#m-ai">难度</a><a href="#m-diplo">外交</a><a href="#m-disaster">天灾</a><a href="#m-design">自定规则</a><a href="#m-faq">问答</a>
     </div>
-    <div class="manual-note">这是一款 4 人同机、全程公开的回合制领土战。所有玩家共享同一块屏幕与同一份公开情报；没有隐藏手牌、迷雾或随机战斗。每局约 20–30 分钟（难度、地图与打法会改变时长）。外交消息是唯一不公开的信息：只有发件人与收件人可见。v1.6 新增了孤立崩塌与无主守军，天灾中的蝗灾改为夺走一半粮草，AI 也更善于终结对手与利用这些规则。</div>
+    <div class="manual-note">这是一款 4 人同机、全程公开的回合制领土战。所有玩家共享同一块屏幕与同一份公开情报；没有隐藏手牌、迷雾或随机战斗。每局约 20–30 分钟（难度、地图与打法会改变时长）。外交消息是唯一不公开的信息：只有发件人与收件人可见。v1.6.1 调整了天灾节奏：至少每 3 个大轮一次，地图越大越频繁，每次 1–3 场且大地图更易出现多场。v1.6 新增了孤立崩塌与无主守军，天灾中的蝗灾改为夺走一半粮草，AI 也更善于终结对手与利用这些规则。</div>
 
     <h3 id="m-goal">1. 目标与胜负</h3>
     <p>每位玩家开局只有一座<b>首都</b>和 30 点兵力。目标是<b>占领其他所有玩家的首都</b>。</p>
@@ -677,7 +677,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
       <li><b>各难度都会用的新规则</b>：AI 在评估攻击与占领时会把“孤立收益”计入分数（困难、地狱权重更高）；扩张与行军会避开带守军的无主格，除非先把它打下来；能直接终结对手时，终结动作优先级最高。低难度计算得更少、更容易犹豫。</li>
       <li><b>仇恨</b>：每名 AI 记录对其他座位（含人类）的仇恨值。被攻击、建筑被占、首都被威胁/失守都会增加仇恨；被攻击方的主视角 AI 会记住，仇恨会随回合缓慢衰减。仇恨权重高或仇恨值高的 AI 更容易把目标列为重点打击对象，也更难接受对方的外交。人类没有仇恨数值，也不受仇恨机制限制。</li>
       <li>电脑与人类使用相同规则、相同公开信息，没有隐藏加成；AI 同样受粮草、金银与资源限制。难度之间的差异来自决策质量与行动优先级，而不是作弊。</li>
-      <li><b>随机性</b>：开局的首都分配、无主设施（类型、等级、是否有守军与守军数量）、先手、AI 风格权重与仇恨权重、AI 外交是否被接受，以及天灾的类型、目标、时点与是否加场。战斗结算、生产、建造、升级本身没有随机数，结果完全可预测。</li>
+      <li><b>随机性</b>：开局的首都分配、无主设施（类型、等级、是否有守军与守军数量）、先手、AI 风格权重与仇恨权重、AI 外交是否被接受，以及天灾的类型、目标、时点与场次（1–3 场）。战斗结算、生产、建造、升级本身没有随机数，结果完全可预测。</li>
       <li>标准 9×9 局通常约 30–45 个完整回合；难度、打法、外交、天灾与自定义长条/超大地图都会明显改变时长。</li>
     </ul>
 
@@ -703,8 +703,8 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
       <tr><td><b>洪水</b></td><td>随机的 2×2 区域</td><td>区域内每格<b>损失一半兵力</b>（损失量向下取整，剩余兵力向上取整；只有 1 兵时不会损失）；非首都建筑<b>降低 1 级</b>，Lv.1 则被摧毁；<b>首都建筑不受影响</b>，但首都格上的兵力同样减半。</td></tr>
     </table>
     <ul>
-      <li><b>时点与频率</b>：首次天灾大约在第 6–9 次回合交接后出现。之后每约 4–12 次回合交接出现一次，具体间隔与地图大小有关：地图越大越频繁，间隔约为 <b>clamp(round(12 − 最长边 × 0.5), 4, 12)</b>，并在每次触发后有 −1 / 0 / +1 的抖动。例：7×7 约 9 次交接，9×9 约 8 次，11×11 约 7 次，15×15 约 5 次。</li>
-      <li><b>大地图可能一次多场</b>：单次结算最多 1 场（最长边 &lt; 9）、2 场（9–14）、3 场（≥ 15）。额外场次的概率：9×9 约 15%，11×11 约 50%，15×15 约 75%；各场随机选择类型与目标，可能连续命中同一玩家。</li>
+      <li><b>时点与频率</b>：天灾至少每 3 个大轮出现一次（1 个大轮 = 4 个玩家回合，即 12 次回合交接），并且地图越大越频繁。间隔按 <b>clamp(round(28 − 最长边 × 1.2), 12, 22)</b> 个回合交接计算，并带 −1 / 0 / +1 的抖动（最低仍为 12）。首次天灾在完整间隔后再延迟 0–2 次交接出现。例：7×7 约每 20 次交接（5 大轮），9×9 约 17 次（约 4.25 大轮），11×11 约 15 次（约 3.75 大轮），15×15 约 12 次（3 大轮）。</li>
+      <li><b>每次 1–3 场</b>：每次天灾至少 1 场、至多 3 场；地图越大，出现 3 场的概率越高。7×7：1 场 80% / 2 场 18% / 3 场 2%；9×9：64.5% / 23% / 12.5%；11×11：49% / 28% / 23%；15×15：18% / 38% / 44%（5×5 等小图与 7×7 相同，中间尺寸按最长边线性插值）。若场上没有对应类型的目标，实际场次可能少于抽中的场次。各场随机选择类型与目标，可能连续命中同一玩家。</li>
       <li>天灾在“天灾降临”弹窗中完整列出受影响格子、损失兵力/粮草与建筑等级变化；确认（或等待自动关闭）后，当前玩家才能行动。天灾也写入公开战报。</li>
       <li>天灾不会触发于教程模式；标准对局与全 AI 观战都会触发。</li>
       <li><b>应对建议</b>：不要把大量兵力堆在首都以外的单格或关键建筑里；首都永远是安全建筑但其兵力也会被洪水减半；田地可能被蝗灾降级，分散经济更稳健。</li>
@@ -723,10 +723,10 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
       <li><b>开局资源、改名与倍率</b>：每个座位可改名（最多 8 字符）并单独选择开局物资倍率 ×1–×3；倍率只乘开局粮草与金银（3×倍率粮、40×倍率金），不改变首都兵力与任何生产/造价。标准倍率下先手立即获得一次生产，因此四人首回合实际都是 4 粮/60 金起手；倍率玩家的首回合库存为 (3×倍率+1) 粮、(40×倍率+20) 金（先手再立即获得一次生产）。</li>
       <li><b>地图生成约束</b>：宽高各 5–15 格；四个首都固定在四角，随机分配给四个座位；无主设施按面积随机生成。</li>
       <li><b>回合与资源</b>：无行动上限、无维护费、无资源上限、无撤销；死亡玩家的非首都建筑变为无主。</li>
-      <li><b>随机性</b>：战斗与生产没有随机数；随机性只用于开局布置、AI 风格/仇恨权重、外交接受判定，以及天灾的类型、目标、时点与是否加场。</li>
+      <li><b>随机性</b>：战斗与生产没有随机数；随机性只用于开局布置、AI 风格/仇恨权重、外交接受判定，以及天灾的类型、目标、时点与场次（1–3 场）。</li>
       <li><b>AI 风格、仇恨与外交</b>：每名 AI 开局随机获得九项风格权重与仇恨权重；仇恨由被攻击/建筑被占/首都威胁累积并随回合衰减，影响攻击优先级与外交接受率。AI 每回合最多发一条私密外交；人类每回合最多向电脑发一条，人类之间不能互发。外交不写入公开战报。</li>
       <li><b>四档 AI</b>：简单 / 普通 / 困难 / 地狱；地狱优先攻击人类并更善于集中兵力，但仍受资源与规则限制。v1.6 起 AI 会计算孤立收益、清理兵营积压、保护关键桥接格，并在能直接终结敌方首都时优先执行，不再因为其他行动错过胜机。</li>
-      <li><b>天灾</b>：雷暴、蝗灾、洪水三种；只在回合交接时触发，不淘汰玩家，不摧毁首都建筑；频率随地图增大而提高，大地图可一次多场。v1.6 起蝗灾优先袭击有主田地，并夺走田主当前粮草的一半（向下取整），再降 1 级。</li>
+      <li><b>天灾</b>：雷暴、蝗灾、洪水三种；只在回合交接时触发，不淘汰玩家，不摧毁首都建筑；至少每 3 个大轮一次，频率随地图增大而提高，每次 1–3 场且大地图出现 3 场的概率更高。v1.6 起蝗灾优先袭击有主田地，并夺走田主当前粮草的一半（向下取整），再降 1 级。</li>
       <li><b>全格阵营色</b>：占领格整格使用所属阵营色，方便同屏玩家一眼判断领土；建筑、兵力、等级仍以图案与文字显示。</li>
       <li><b>人机与观战</b>：电脑与人类同规则；人类被淘汰后可观战到结束；设置中可选择“4 电脑观战”，以全 AI 对局纯观战。</li>
       <li><b>操作</b>：回合开始不自动选中；点击空白处取消选中。</li>
@@ -775,7 +775,7 @@ var GameCore = (function () {
   'use strict';
 
   var CONFIG = {
-    version: '1.6.0',
+    version: '1.6.1',
     sizes: [7, 9, 11],
     defaultSize: 9,
     defaultWidth: 9,
@@ -813,10 +813,9 @@ var GameCore = (function () {
     buildTypes: ['farm', 'barracks', 'mine'],
     disaster: {
       types: ['thunder', 'locust', 'flood'],
-      firstMin: 6, firstMax: 9,
-      minInterval: 4, maxInterval: 12,
-      locustFoodPct: 50,
-      maxEventsLarge: 3
+      firstJitter: 2,
+      minInterval: 12, maxInterval: 22,
+      locustFoodPct: 50
     },
     dirs: [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]]
   };
@@ -1069,7 +1068,7 @@ var GameCore = (function () {
     state.currentSeat = first;
     state.startSeat = first;
     state.cycleSeat = first;
-    state.disaster.nextTurn = CONFIG.disaster.firstMin + randInt(rng, CONFIG.disaster.firstMax - CONFIG.disaster.firstMin + 1);
+    state.disaster.nextTurn = intervalForDisaster(state) + randInt(rng, CONFIG.disaster.firstJitter + 1);
     state.log.push({ t: 'start', seed: seed, width: width, height: height, size: width, first: first });
     produce(state, first);
     return state;
@@ -1573,20 +1572,28 @@ var GameCore = (function () {
 
   function intervalForDisaster(state) {
     var maxDim = Math.max(state.width, state.height);
-    var raw = Math.round(12 - maxDim * 0.5);
+    var raw = Math.round(28 - maxDim * 1.2);
     return Math.max(CONFIG.disaster.minInterval, Math.min(CONFIG.disaster.maxInterval, raw));
+  }
+
+  function disasterEventChances(state) {
+    var maxDim = Math.max(state.width, state.height);
+    var t = Math.max(0, Math.min(1, (maxDim - 7) / 8));
+    var p3 = Math.round((0.02 + 0.42 * t) * 1000) / 1000;
+    var p2 = Math.round((0.18 + 0.20 * t) * 1000) / 1000;
+    var p1 = Math.round((1 - p2 - p3) * 1000) / 1000;
+    return { p1: p1, p2: p2, p3: p3 };
   }
 
   function resolveDisasters(state, rng) {
     if (!state || state.phase !== 'playing' || !state.disaster || state.mode === 'tutorial') return [];
     if (state.turnSeq < state.disaster.nextTurn) return [];
     var localRng = rng || makeRng((state.seed ^ Math.imul((state.turnSeq || 0) + 1, 2654435761)) >>> 0);
-    var maxDim = Math.max(state.width, state.height);
-    var maxEvents = maxDim >= 15 ? 3 : (maxDim >= 9 ? 2 : 1);
-    var extraChance = maxDim >= 15 ? 0.75 : (maxDim >= 11 ? 0.5 : (maxDim >= 9 ? 0.15 : 0));
+    var chances = disasterEventChances(state);
+    var roll = localRng();
+    var count = roll < chances.p3 ? 3 : (roll < chances.p3 + chances.p2 ? 2 : 1);
     var events = [], guard = 0;
-    while (events.length < maxEvents && guard++ < 20) {
-      if (events.length > 0 && localRng() >= extraChance) break;
+    while (events.length < count && guard++ < 20) {
       var type = pickDisasterType(state, localRng);
       if (!type) break;
       var ev = applyDisaster(state, type, localRng);
@@ -1596,7 +1603,9 @@ var GameCore = (function () {
       state.disaster.count = (state.disaster.count || 0) + 1;
     }
     if (events.length) { state.disaster.lastTurn = state.turnSeq; state.actionSeq++; }
-    state.disaster.nextTurn = state.turnSeq + intervalForDisaster(state) + randInt(localRng, 3) - 1;
+    var gap = intervalForDisaster(state) + randInt(localRng, 3) - 1;
+    if (gap < CONFIG.disaster.minInterval) gap = CONFIG.disaster.minInterval;
+    state.disaster.nextTurn = state.turnSeq + gap;
     if (state.disaster.nextTurn <= state.turnSeq) state.disaster.nextTurn = state.turnSeq + 1;
     for (var e = 0; e < events.length; e++) { events[e].total = events.length; events[e].seq = e + 1; }
     return events;
@@ -2548,6 +2557,7 @@ var GameCore = (function () {
     pickDisasterType: pickDisasterType,
     applyDisaster: applyDisaster,
     intervalForDisaster: intervalForDisaster,
+    disasterEventChances: disasterEventChances,
     resolveDisasters: resolveDisasters,
     eliminatePlayer: eliminatePlayer,
     collapseIsolated: collapseIsolated,
