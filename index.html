@@ -432,7 +432,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
         <button class="pbtn big" id="btn-manual-menu">游戏说明书</button>
       </div>
       <div class="menu-tiles" aria-hidden="true"><i style="background:#4c86e0"></i><i style="background:#e05d55"></i><i style="background:#58b06a"></i><i style="background:#d9ab3f"></i><i style="background:#555f78"></i></div>
-      <div class="menu-foot">全程公开 · 单文件离线 · 约 20–30 分钟一局 · v1.5</div>
+      <div class="menu-foot">全程公开 · 单文件离线 · 约 20–30 分钟一局 · v1.6</div>
     </div>
   </section>
 
@@ -464,7 +464,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
           <button class="pbtn small" id="btn-preset-spectate">4 电脑观战</button>
         </div>
         <div class="seat-list" id="setup-seats"></div>
-        <div class="hint" style="margin-top:10px">每名玩家/电脑都可改名并单独设置开局物资倍率（×1 标准；×2 / ×3 只放大开局的粮草与金银，不改变首都兵力、生产与规则）。<br>AI 四档：简单、普通、困难、地狱。每名 AI 开局随机生成九项风格权重与仇恨权重（0.40–1.90），同难度打法也不同；地狱几乎不犹豫，更倾向攻击人类、集火并斩首关键格。<br>外交消息只有发件人与收件人可见：AI 之间、AI 与人类、人类与电脑都可发送；人类每回合最多向电脑发 1 条。</div>
+        <div class="hint" style="margin-top:10px">每名玩家/电脑都可改名并单独设置开局物资倍率（×1 标准；×2 / ×3 只放大开局的粮草与金银，不改变首都兵力、生产与规则）。<br>AI 四档：简单、普通、困难、地狱。每名 AI 开局随机生成九项风格权重与仇恨权重（0.40–1.90），同难度打法也不同；地狱几乎不犹豫，更倾向攻击人类、集火并斩首关键格。<br>v1.6：无主设施可能带无主守军；占领关键支点可让孤立敌格崩塌；AI 会优先终结对手并利用这些规则。<br>外交消息只有发件人与收件人可见：AI 之间、AI 与人类、人类与电脑都可发送；人类每回合最多向电脑发 1 条。</div>
       </div>
       <div class="setup-card setup-start">
         <div class="hint">同屏玩家共享这一块屏幕，所有资源、兵力与建筑公开。开始后随机决定先手。</div>
@@ -493,7 +493,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
         </div>
         <div class="legend" id="board-legend">
           <span class="lg"><i class="b"></i>蓝</span><span class="lg"><i class="r"></i>红</span><span class="lg"><i class="g"></i>绿</span><span class="lg"><i class="y"></i>黄</span><span class="lg"><i class="n"></i>无主</span>
-          <span class="lg"><i class="move"></i>绿框=调遣/合并</span><span class="lg"><i class="take"></i>青框=占无主</span><span class="lg"><i class="annex"></i>黄框=占空敌格</span><span class="lg"><i class="atk"></i>红框=攻击</span>
+          <span class="lg"><i class="move"></i>绿框=调遣/合并</span><span class="lg"><i class="take"></i>青框=占无主</span><span class="lg"><i class="annex"></i>黄框=占空敌格</span><span class="lg"><i class="atk"></i>红框=攻击</span><span class="lg">无主守军=带兵数字的无主格</span>
         </div>
         <div id="tutorial-strip" class="tutorial-strip hidden">
           <div class="tut-head"><span id="tut-step">教程 1 / 10</span><strong id="tut-title">目标</strong></div>
@@ -523,11 +523,11 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
 <div class="overlay" id="modal-root"><div class="overlay-box" id="modal-box"></div></div>
 <div class="overlay" id="manual-overlay">
   <div class="overlay-box manual-box">
-    <div class="manual-head"><h2>四方领土战 · 说明书</h2><span class="tiny">v1.5 · 单文件离线版</span><button class="pbtn small" id="btn-manual-close">关闭</button></div>
+    <div class="manual-head"><h2>四方领土战 · 说明书</h2><span class="tiny">v1.6 · 单文件离线版</span><button class="pbtn small" id="btn-manual-close">关闭</button></div>
     <div class="manual-toc">
-      <a href="#m-goal">目标</a><a href="#m-start">开局</a><a href="#m-turn">回合</a><a href="#m-troops">调兵</a><a href="#m-combat">攻击</a><a href="#m-annex">占领</a><a href="#m-res">资源</a><a href="#m-build">建筑</a><a href="#m-upgrade">升级</a><a href="#m-death">淘汰</a><a href="#m-control">操作</a><a href="#m-ai">难度</a><a href="#m-diplo">外交</a><a href="#m-disaster">天灾</a><a href="#m-design">自定规则</a><a href="#m-faq">问答</a>
+      <a href="#m-goal">目标</a><a href="#m-start">开局</a><a href="#m-turn">回合</a><a href="#m-troops">调兵</a><a href="#m-combat">攻击</a><a href="#m-annex">占领</a><a href="#m-isolate">孤立</a><a href="#m-res">资源</a><a href="#m-build">建筑</a><a href="#m-upgrade">升级</a><a href="#m-death">淘汰</a><a href="#m-control">操作</a><a href="#m-ai">难度</a><a href="#m-diplo">外交</a><a href="#m-disaster">天灾</a><a href="#m-design">自定规则</a><a href="#m-faq">问答</a>
     </div>
-    <div class="manual-note">这是一款 4 人同机、全程公开的回合制领土战。所有玩家共享同一块屏幕与同一份公开情报；没有隐藏手牌、迷雾或随机战斗。每局约 20–30 分钟（难度、地图与打法会改变时长）。外交消息是唯一不公开的信息：只有发件人与收件人可见。天灾是 v1.5 新增的随机事件，规则见第 14 节。</div>
+    <div class="manual-note">这是一款 4 人同机、全程公开的回合制领土战。所有玩家共享同一块屏幕与同一份公开情报；没有隐藏手牌、迷雾或随机战斗。每局约 20–30 分钟（难度、地图与打法会改变时长）。外交消息是唯一不公开的信息：只有发件人与收件人可见。v1.6 新增了孤立崩塌与无主守军，天灾中的蝗灾改为夺走一半粮草，AI 也更善于终结对手与利用这些规则。</div>
 
     <h3 id="m-goal">1. 目标与胜负</h3>
     <p>每位玩家开局只有一座<b>首都</b>和 30 点兵力。目标是<b>占领其他所有玩家的首都</b>。</p>
@@ -544,6 +544,8 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
       <li>地图<b>宽、高均可自定义，每边 5–15 格</b>，默认 9×9。快捷预设：<b>7×7（快速，约 12–18 分钟）</b>、<b>9×9（标准，约 20–30 分钟）</b>、<b>11×11（大战，约 30–40 分钟）</b>；长条地图也可以。</li>
       <li>四个首都固定落在地图<b>四角</b>，随机分配给四个座位；首都初始 30 兵。每个玩家从自己的角落向外扩张。</li>
       <li>地图上会随机生成无主设施，数量约每 40 格 1 个（面积不足 40 格时为 0；7×7 为 1 个，9×9 为 2 个，11×11 为 3 个），类型在田地、兵营、矿场中随机。无主设施不生产，必须先派兵进入占领，之后归你所有。</li>
+      <li><b>无主设施等级</b>：初始无主设施有 40% 概率为 Lv.1、35% 为 Lv.2、25% 为 Lv.3。等级会保留到被占领之后，按对应等级产出。Lv.1 无主设施没有守军；Lv.2 有 45% 概率带 6–10 名无主守军；Lv.3 有 75% 概率带 12–20 名无主守军。</li>
+      <li><b>无主守军</b>：无主格上的守军不会移动、不会生产、也不会主动攻击，但被攻击时会按战斗规则<b>反击</b>。不能直接对有守军的无主格调遣；必须先攻击清空（1 粮，按攻击公式结算），清空后该格仍是无主，再花 1 粮调兵进入才能占领。无主守军不参与“孤立崩塌”判定。</li>
       <li>先手随机。座位颜色固定为：蓝方、红方、绿方、黄方，对应玩家 1–4。</li>
       <li>开局库存为 <b>3×倍率 粮草、40×倍率 金银</b>；每个玩家在自己回合开始时获得建筑生产。因此先手在开局时立即获得一次生产；标准倍率下每个人第一次行动时，实际都会先拿到首都产出，即 <b>4 粮草、60 金银、首都 35 兵</b>。</li>
     </ul>
@@ -562,13 +564,13 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
       <li>点击自己的格子，再点击相邻高亮格（含斜向，共 8 个方向），可下达命令。</li>
       <li><b>调遣</b>消耗 <b>1 粮草</b>。可选择调出该格 1%–100% 的兵力，实际调出量 <b>向下取整</b>；不足 1 兵的调遣无法执行。</li>
       <li>调到<b>自己的格子</b>：兵力自动合并，原格保留归属。</li>
-      <li>调到<b>无主格</b>：立即占领该格，兵力进入；若该格有无主建筑，建筑一并归你。无主格<b>不能</b>用 1 粮直接“占领”，必须调兵进入。</li>
+      <li>调到<b>没有守军的无主格</b>：立即占领该格，兵力进入；若该格有无主建筑，建筑一并归你。无主格<b>不能</b>用 1 粮直接“占领”，必须调兵进入。有<b>无主守军</b>的格子不能直接调遣，先攻击清空后再调兵进入。</li>
       <li>调到<b>敌方格子</b>：不允许。敌方格子必须先攻击清空，再花 1 粮占领。</li>
       <li>没有兵力的己方格仍然属于你，也可以修建建筑，但不能调遣、攻击或作为“占领”的出发格。</li>
     </ul>
 
     <h3 id="m-combat">5. 攻击与结算</h3>
-    <p>点击自己的有兵格，再点击相邻的敌方有兵格，可发起攻击。攻击消耗 <b>1 粮草</b>。结算只看双方当前兵力，没有随机数：</p>
+    <p>点击自己的有兵格，再点击相邻的其他玩家有兵格，或相邻的<b>无主守军</b>，可发起攻击。攻击消耗 <b>1 粮草</b>。结算只看双方当前兵力，没有随机数：</p>
     <table>
       <tr><th>情况</th><th>攻方结果</th><th>守方格结果</th></tr>
       <tr><td><b>我方兵力 &gt; 敌方</b></td><td>失去等同于敌方兵力的兵，剩余继续留在原格</td><td>兵力归零，<b>归属不变</b>，变成“0 兵敌格”</td></tr>
@@ -579,6 +581,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
       <li>攻击<b>不会</b>直接转移格子归属，只会清空/削减兵力。要夺地，必须在目标变成 0 兵后执行“占领”。</li>
       <li>即使攻方兵力归零，出发格仍是攻方的领土；不会因为 0 兵而丢失。</li>
       <li>攻击敌方首都并清空其兵力，<b>不会</b>淘汰对方；守住 0 兵首都的玩家仍然存活。必须占领该格才会淘汰。</li>
+      <li><b>攻击无主守军</b>：无主守军不会主动出击，只会在被攻击时反击，结算表完全适用。清空后该格仍为无主（建筑保留），不会自动归攻方；需要再花 1 粮从相邻己方格调兵进入才能占领。攻击无主守军同样消耗 1 粮草，建议留够再进攻的粮草。</li>
     </ul>
 
     <h3 id="m-annex">6. 占领、建筑转移与首都</h3>
@@ -586,8 +589,17 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
       <li>“占领”消耗 <b>1 粮草</b>，目标必须是<b>相邻、属于其他玩家、兵力为 0</b> 的格子；出发格必须是你的领地，且至少 1 兵。</li>
       <li><b>占领视作一次调兵</b>：弹窗中选择调出出发格 1%–100% 的兵力，实际调出量向下取整；<b>调出多少，目标格就驻军多少</b>，出发格保留剩余兵力。</li>
       <li>目标格上的建筑一并归你；<b>首都除外</b>：首都建筑会被摧毁，该格变成你的普通领地，原主立即被淘汰。</li>
-      <li>无主格不能“占领”，只能调兵进入。无主建筑也不会生产，直到被某位玩家占有。</li>
+      <li>无主格不能“占领”，只能调兵进入（有守军的先攻击清空）。无主建筑也不会生产，直到被某位玩家占有。</li>
       <li>一个格子只能有一座建筑，不能替换或叠加；<b>非首都建筑可以拆除</b>，返还总投入的一半金银，拆除不花粮草。</li>
+    </ul>
+
+    <h3 id="m-isolate">6.5 孤立崩塌（补给线）</h3>
+    <p>当一次“占领”改变归属后，会立即检查全图：任何<b>有主、非首都</b>的格子，如果周围一圈（含斜向的 8 格）<b>没有任何同阵营格子</b>，会立刻崩塌为无主格并失去全部兵力；格上的建筑保留、变为无主建筑（等级保留，不生产）。</p>
+    <ul>
+      <li><b>首都始终豁免</b>；无主守军不参与此判定；无主格没有“孤立”概念。</li>
+      <li>只在“占领”成功后触发一次，多个孤立格同时结算；不会连锁影响更远的格子，被孤立的无主格也不会再影响别人。</li>
+      <li>调遣、攻击、建造、拆除、升级不会触发孤立检查。</li>
+      <li><b>战术</b>：夺取一个据点的“唯一友方邻格”，就能让孤立在外的敌人据点（连同兵力）崩塌；反过来说，前线格子要尽量保持与主力的相邻连接，不要把兵留在四面无援的孤点上。AI 也会利用这一点。</li>
     </ul>
 
     <h3 id="m-res">7. 两种资源</h3>
@@ -660,10 +672,12 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
       <li><b>简单</b>：会犹豫和跳过行动，主要在明显优势时进攻；扩张与建造较随意，很少升级或外交。</li>
       <li><b>普通</b>：会集结、扩张、攻击弱点、争夺建筑和威胁首都；会使用升级与外交，但判断较保守。</li>
       <li><b>困难</b>：几乎不犹豫，会为“攻击后再占领”预留粮草；优先夺取敌方 0 兵的高价值建筑、斩首首都、集火、防守要害、升级关键建筑，并更积极地外交。</li>
-      <li><b>地狱</b>：顶尖难度，比困难更少失误、更会囤粮、更集中兵力；会把<span style="color:#ff9a9a">人类玩家</span>列为更高优先级目标，并更倾向于对高仇恨目标与关键格发动连续打击。它仍使用与人类完全相同的规则和公开信息，没有额外资源、隐藏兵力或作弊视野。</li>
+      <li><b>困难</b>：几乎不犹豫，会为“攻击后再占领”预留粮草；优先夺取敌方 0 兵的高价值建筑、斩首首都、集火、防守要害、升级关键建筑，并更积极地外交。它会主动把兵营中积压的兵力调往前线，并在能直接清空或占领敌方首都时<b>优先终结对局</b>。</li>
+      <li><b>地狱</b>：顶尖难度，比困难更少失误、更会囤粮、更集中兵力；会把<span style="color:#ff9a9a">人类玩家</span>列为更高优先级目标，并更倾向于对高仇恨目标与关键格发动连续打击。它还会保护连接前线的桥接格、计算“夺取某格后能让哪些敌格孤立崩塌”，并优先完成对敌首都的最后一击。它仍使用与人类完全相同的规则和公开信息，没有额外资源、隐藏兵力或作弊视野。</li>
+      <li><b>各难度都会用的新规则</b>：AI 在评估攻击与占领时会把“孤立收益”计入分数（困难、地狱权重更高）；扩张与行军会避开带守军的无主格，除非先把它打下来；能直接终结对手时，终结动作优先级最高。低难度计算得更少、更容易犹豫。</li>
       <li><b>仇恨</b>：每名 AI 记录对其他座位（含人类）的仇恨值。被攻击、建筑被占、首都被威胁/失守都会增加仇恨；被攻击方的主视角 AI 会记住，仇恨会随回合缓慢衰减。仇恨权重高或仇恨值高的 AI 更容易把目标列为重点打击对象，也更难接受对方的外交。人类没有仇恨数值，也不受仇恨机制限制。</li>
       <li>电脑与人类使用相同规则、相同公开信息，没有隐藏加成；AI 同样受粮草、金银与资源限制。难度之间的差异来自决策质量与行动优先级，而不是作弊。</li>
-      <li><b>随机性</b>：开局的首都分配、无主设施、先手、AI 的风格权重与仇恨权重、AI 外交是否被接受，以及天灾的类型、目标与时点。战斗结算、生产、建造、升级本身没有随机数，结果完全可预测。</li>
+      <li><b>随机性</b>：开局的首都分配、无主设施（类型、等级、是否有守军与守军数量）、先手、AI 风格权重与仇恨权重、AI 外交是否被接受，以及天灾的类型、目标、时点与是否加场。战斗结算、生产、建造、升级本身没有随机数，结果完全可预测。</li>
       <li>标准 9×9 局通常约 30–45 个完整回合；难度、打法、外交、天灾与自定义长条/超大地图都会明显改变时长。</li>
     </ul>
 
@@ -685,7 +699,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
     <table>
       <tr><th>天灾</th><th>目标</th><th>效果</th></tr>
       <tr><td><b>雷暴</b></td><td>随机一个<b>非首都</b>、已有兵力或建筑的格子</td><td>该格<b>全部兵力清零</b>；若该格有建筑则<b>直接摧毁</b>（无主建筑也会被毁）。既无兵力又无建筑的空格不会成为目标。</td></tr>
-      <tr><td><b>蝗灾</b></td><td>地图上随机一块<b>田地</b>（含无主田地）</td><td>夺走田地主人 15–25 粮草（不足则清零）；田地<b>降低 1 级</b>，若为 Lv.1 则被摧毁。无主田地无粮可夺，但仍会被啃食降级/摧毁。</td></tr>
+      <tr><td><b>蝗灾</b></td><td>优先随机一块<b>有主且存活玩家</b>的田地；没有时再选无主田地</td><td>夺走田地主人<b>当前粮草的一半</b>（向下取整）；田地<b>降低 1 级</b>，若为 Lv.1 则被摧毁。无主田地无粮可夺，但仍会被啃食降级/摧毁。</td></tr>
       <tr><td><b>洪水</b></td><td>随机的 2×2 区域</td><td>区域内每格<b>损失一半兵力</b>（损失量向下取整，剩余兵力向上取整；只有 1 兵时不会损失）；非首都建筑<b>降低 1 级</b>，Lv.1 则被摧毁；<b>首都建筑不受影响</b>，但首都格上的兵力同样减半。</td></tr>
     </table>
     <ul>
@@ -702,15 +716,17 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
       <li><b>占领按比例调兵驻军</b>：占领不是凭空产生兵力，而是从相邻出发格调兵进入；调出多少就驻军多少，向下取整，出发格至少要有 1 兵。</li>
       <li><b>攻击只清空兵力，不转移归属</b>：夺取归属必须单独执行“占领”；攻击清空后目标仍属于原主。</li>
       <li><b>首都 0 兵不淘汰</b>：只有首都格被占领才失败。</li>
-      <li><b>无主设施</b>：数量按面积约每 40 格 1 个，面积不足 40 格时为 0；必须先派兵占领，无主建筑不生产。</li>
+      <li><b>无主设施</b>：数量按面积约每 40 格 1 个，面积不足 40 格时为 0；初始等级 Lv.1 40%、Lv.2 35%、Lv.3 25%；必须先派兵占领，无主建筑不生产。</li>
+      <li><b>无主守军（v1.6 新增）</b>：只有开局随机生成的无主设施可能带守军：Lv.1 不带；Lv.2 有 45% 概率带 6–10 兵；Lv.3 有 75% 概率带 12–20 兵。无主守军不会移动、不会生产、不会主动攻击，只会在被攻击时按战斗规则反击。不能直接向有守军的无主格调遣；必须先用 1 粮攻击清空，再花 1 粮调兵进入。被清空后仍是无主，建筑与等级保留。无主守军不参与孤立崩塌判定。</li>
+      <li><b>孤立崩塌（v1.6 新增）</b>：一次“占领”改变归属后立即检查全图；任何有主、非首都、周围 8 格没有任何同阵营格子的格子，会变为无主并失去全部兵力，建筑保留为无主建筑（等级保留、不生产）。首都豁免；无主守军不参与；只在占领成功后检查一次，没有连锁；调遣、攻击、建造、拆除、升级不触发。开局四角首都与教程布局均不会触发。</li>
       <li><b>建造、升级与拆除</b>：每格最多一座建筑，不能替换或叠加；非首都建筑可升级到 Lv.3（1→2 原价，2→3 双倍价）；从 v1.5 起<b>升级不限次数</b>，同一回合可连续升级同一建筑或升级多座；也可拆除并返还总投入的一半金银（向下取整）。拆除不花粮草；新建筑或升级后的建筑从下一个己方回合开始按新等级生产。</li>
       <li><b>开局资源、改名与倍率</b>：每个座位可改名（最多 8 字符）并单独选择开局物资倍率 ×1–×3；倍率只乘开局粮草与金银（3×倍率粮、40×倍率金），不改变首都兵力与任何生产/造价。标准倍率下先手立即获得一次生产，因此四人首回合实际都是 4 粮/60 金起手；倍率玩家的首回合库存为 (3×倍率+1) 粮、(40×倍率+20) 金（先手再立即获得一次生产）。</li>
       <li><b>地图生成约束</b>：宽高各 5–15 格；四个首都固定在四角，随机分配给四个座位；无主设施按面积随机生成。</li>
       <li><b>回合与资源</b>：无行动上限、无维护费、无资源上限、无撤销；死亡玩家的非首都建筑变为无主。</li>
       <li><b>随机性</b>：战斗与生产没有随机数；随机性只用于开局布置、AI 风格/仇恨权重、外交接受判定，以及天灾的类型、目标、时点与是否加场。</li>
       <li><b>AI 风格、仇恨与外交</b>：每名 AI 开局随机获得九项风格权重与仇恨权重；仇恨由被攻击/建筑被占/首都威胁累积并随回合衰减，影响攻击优先级与外交接受率。AI 每回合最多发一条私密外交；人类每回合最多向电脑发一条，人类之间不能互发。外交不写入公开战报。</li>
-      <li><b>四档 AI</b>：简单 / 普通 / 困难 / 地狱；地狱优先攻击人类并更善于集中兵力，但仍受资源与规则限制。</li>
-      <li><b>天灾</b>：雷暴、蝗灾、洪水三种；只在回合交接时触发，不淘汰玩家，不摧毁首都建筑；频率随地图增大而提高，大地图可一次多场。</li>
+      <li><b>四档 AI</b>：简单 / 普通 / 困难 / 地狱；地狱优先攻击人类并更善于集中兵力，但仍受资源与规则限制。v1.6 起 AI 会计算孤立收益、清理兵营积压、保护关键桥接格，并在能直接终结敌方首都时优先执行，不再因为其他行动错过胜机。</li>
+      <li><b>天灾</b>：雷暴、蝗灾、洪水三种；只在回合交接时触发，不淘汰玩家，不摧毁首都建筑；频率随地图增大而提高，大地图可一次多场。v1.6 起蝗灾优先袭击有主田地，并夺走田主当前粮草的一半（向下取整），再降 1 级。</li>
       <li><b>全格阵营色</b>：占领格整格使用所属阵营色，方便同屏玩家一眼判断领土；建筑、兵力、等级仍以图案与文字显示。</li>
       <li><b>人机与观战</b>：电脑与人类同规则；人类被淘汰后可观战到结束；设置中可选择“4 电脑观战”，以全 AI 对局纯观战。</li>
       <li><b>操作</b>：回合开始不自动选中；点击空白处取消选中。</li>
@@ -718,9 +734,13 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
 
     <h3 id="m-faq">16. 常见问题</h3>
     <h4>为什么我不能 1 粮占领旁边的无主格？</h4>
-    <p>无主格不属于任何玩家，只能派兵进入。1 粮“占领”只针对其他玩家的 0 兵格。</p>
+    <p>无主格不属于任何玩家，只能派兵进入。1 粮“占领”只针对其他玩家的 0 兵格。若这块无主格带有<b>无主守军</b>，还要先花 1 粮攻击清空，再花 1 粮调兵进入。</p>
     <h4>为什么敌方 0 兵格不能攻击？</h4>
-    <p>攻击需要目标有兵力。0 兵敌格请使用“占领”（1 粮），并从相邻出发格按比例调兵驻军。</p>
+    <p>敌方 0 兵格请使用“占领”（1 粮），并从相邻出发格按比例调兵驻军。无主守军不同：它有兵力、会反击，所以可以对它攻击；清空后格子仍是无主，不能直接“占领”，只能再花 1 粮调兵进入。</p>
+    <h4>为什么我的格子突然变成无主了？</h4>
+    <p>这是“孤立崩塌”。当一次占领结束后，某个非首都格子周围 8 格没有任何同阵营格子，它就会变成无主并失去全部兵力；建筑会保留为无主建筑。首都不会崩塌。请保持前线格子与主力的相邻连接，不要只留一个孤立据点。</p>
+    <h4>蝗灾会夺走我多少粮草？</h4>
+    <p>蝗灾优先选一块有主田地（没有有主田地时才选无主田），夺走田主<b>当前粮草的一半</b>（向下取整），再把田地降 1 级；Lv.1 田地会被毁。粮草为 1 时损失 0，粮草为 0 时不会损失。</p>
     <h4>为什么我打空了敌方首都却没赢？</h4>
     <p>攻击只清空兵力，不改变归属。必须再用 1 粮占领该格，才会淘汰对方。</p>
     <h4>升级有限制吗？</h4>
@@ -755,7 +775,7 @@ var GameCore = (function () {
   'use strict';
 
   var CONFIG = {
-    version: '1.5.0',
+    version: '1.6.0',
     sizes: [7, 9, 11],
     defaultSize: 9,
     defaultWidth: 9,
@@ -777,6 +797,8 @@ var GameCore = (function () {
     upgradesPerTurn: 0,
     maxActionsPerTurn: 80,
     annexDefaultPct: 50,
+    isolationRule: true,
+    neutralTroops: { lv2Chance: 0.45, lv2Min: 6, lv2Max: 10, lv3Chance: 0.75, lv3Min: 12, lv3Max: 20 },
     colors: ['#4c86e0', '#e05d55', '#58b06a', '#d9ab3f'],
     colorNames: ['蓝', '红', '绿', '黄'],
     colorTags: ['P1', 'P2', 'P3', 'P4'],
@@ -793,7 +815,7 @@ var GameCore = (function () {
       types: ['thunder', 'locust', 'flood'],
       firstMin: 6, firstMax: 9,
       minInterval: 4, maxInterval: 12,
-      locustMin: 15, locustMax: 25,
+      locustFoodPct: 50,
       maxEventsLarge: 3
     },
     dirs: [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]]
@@ -1013,8 +1035,17 @@ var GameCore = (function () {
     var shuffled = shuffle(rng, candidates);
     var types = ['farm', 'barracks', 'mine'];
     for (var m = 0; m < Math.min(count, shuffled.length); m++) {
-      state.cells[shuffled[m]].building = pick(rng, types);
-      state.cells[shuffled[m]].level = 1;
+      var ncell = state.cells[shuffled[m]];
+      ncell.building = pick(rng, types);
+      // 无主设施等级：Lv.1 40%，Lv.2 35%，Lv.3 25%；Lv.2/3 有概率驻扎无主守军。
+      var lvRoll = randInt(rng, 100);
+      var nlv = lvRoll < 40 ? 1 : (lvRoll < 75 ? 2 : 3);
+      ncell.level = nlv;
+      var nt = CONFIG.neutralTroops;
+      var garrison = 0;
+      if (nlv === 2 && rng() < nt.lv2Chance) garrison = nt.lv2Min + randInt(rng, nt.lv2Max - nt.lv2Min + 1);
+      else if (nlv === 3 && rng() < nt.lv3Chance) garrison = nt.lv3Min + randInt(rng, nt.lv3Max - nt.lv3Min + 1);
+      ncell.troops = garrison;
     }
   }
 
@@ -1090,6 +1121,7 @@ var GameCore = (function () {
     if (src.owner !== seat) return fail('出发格不是你的领地');
     if (src.troops < 1) return fail('出发格没有兵力');
     if (dst.owner !== null && dst.owner !== seat) return fail('敌方格子需要攻击或占领');
+    if (dst.owner === null && dst.troops > 0) return fail('无主格有守军，需要先攻击清空');
     if (state.food[seat] < 1) return fail('粮草不足（需要 1 粮草）');
     if (typeof pct !== 'number' || !isFinite(pct) || pct < 1 || pct > 100) return fail('调遣比例需在 1–100% 之间');
     var moved = Math.floor(src.troops * pct / 100);
@@ -1139,9 +1171,8 @@ var GameCore = (function () {
     var src = state.cells[from], dst = state.cells[to];
     if (src.owner !== seat) return fail('出发格不是你的领地');
     if (src.troops < 1) return fail('出发格没有兵力');
-    if (dst.owner === null) return fail('无主格不能攻击，请直接调遣占领');
     if (dst.owner === seat) return fail('不能攻击自己的领地');
-    if (dst.troops < 1) return fail('目标没有兵力，请使用“占领”（1 粮草）');
+    if (dst.troops < 1) return dst.owner === null ? fail('无主格没有守军，请直接调遣占领') : fail('目标没有兵力，请使用“占领”（1 粮草）');
     if (state.food[seat] < 1) return fail('粮草不足（需要 1 粮草）');
     return { ok: true };
   }
@@ -1168,11 +1199,37 @@ var GameCore = (function () {
     var wasCapTarget = state.players[dst.owner] && state.players[dst.owner].capital === to;
     addGrudge(state, dst.owner, seat, 1 + (D >= 8 ? 1 : 0) + (wasCapTarget ? 2 : 0));
     state.actionSeq++;
-    state.log.push({ t: 'attack', seat: seat, from: from, to: to, A: A, D: D, result: result });
+    state.log.push({ t: 'attack', seat: seat, from: from, to: to, A: A, D: D, result: result, targetOwner: dst.owner });
     return { ok: true, result: result, attackerLeft: attackerLeft, defenderLeft: defenderLeft, targetOwner: dst.owner, targetTroops: dst.troops, food: state.food[seat] };
   }
 
   /* ---------- 占领（1 粮草，按比例调兵进入相邻敌方 0 兵格） ---------- */
+  /* ---------- 孤立崩塌：非首都的占领格若周围 8 格没有同阵营友方占领格，立即变为无主并清空兵力 ---------- */
+  function collapseIsolated(state) {
+    if (!state || CONFIG.isolationRule === false) return [];
+    var N = state.cells.length;
+    var owners = new Array(N);
+    for (var i = 0; i < N; i++) owners[i] = state.cells[i].owner;
+    var events = [];
+    for (var q = 0; q < N; q++) {
+      var owner = owners[q];
+      if (owner === null || owner === undefined) continue;
+      var p = state.players[owner];
+      if (!p || !p.alive) continue;
+      if (p.capital === q) continue; // 首都永不因孤立变为无主
+      var nb = neighbors(state, q), supported = false;
+      for (var k = 0; k < nb.length; k++) { if (owners[nb[k]] === owner) { supported = true; break; } }
+      if (supported) continue;
+      var cell = state.cells[q];
+      var ev = { cell: q, seat: owner, troopsLost: cell.troops, building: cell.building, level: cell.level || 0 };
+      cell.owner = null; cell.troops = 0;
+      events.push(ev);
+      state.log.push({ t: 'isolate', cell: q, seat: owner, troopsLost: ev.troopsLost, building: ev.building, level: ev.level });
+    }
+    if (events.length) state.actionSeq++;
+    return events;
+  }
+
   function canAnnex(state, seat, from, to, pct) {
     if (!state || state.phase !== 'playing') return fail('对局已结束');
     if (state.currentSeat !== seat) return fail('不是你的回合');
@@ -1211,10 +1268,11 @@ var GameCore = (function () {
       dst.level = 0;
       eliminatePlayer(state, victim, seat);
     }
+    var isolated = wasCapital ? [] : collapseIsolated(state);
     state.actionSeq++;
     state.log.push({ t: 'annex', seat: seat, from: from, to: to, moved: moved, left: src.troops, victim: victim, wasCapital: wasCapital, building: building, level: wasCapital ? 0 : capturedLevel });
     checkVictory(state);
-    return { ok: true, wasCapital: wasCapital, victim: victim, building: building, level: wasCapital ? 0 : capturedLevel, moved: moved, left: src.troops, garrison: moved, gameOver: state.phase === 'over', food: state.food[seat], winner: state.winner };
+    return { ok: true, wasCapital: wasCapital, victim: victim, building: building, level: wasCapital ? 0 : capturedLevel, moved: moved, left: src.troops, garrison: moved, isolated: isolated, gameOver: state.phase === 'over', food: state.food[seat], winner: state.winner };
   }
 
   /* ---------- 建造 ---------- */
@@ -1411,7 +1469,7 @@ var GameCore = (function () {
   /* ---------- 天灾：回合开始时结算；雷暴/蝗灾/洪水 ---------- */
   var DISASTER_INFO = {
     thunder: { key: 'thunder', name: '雷暴', desc: '随机劈中一个非首都格：清空该格全部兵力并摧毁此格建筑（含无主建筑）。' },
-    locust: { key: 'locust', name: '蝗灾', desc: '随机袭击一块田地：夺走 15–25 粮草，田地降低 1 级；Lv.1 田地会被毁。' },
+    locust: { key: 'locust', name: '蝗灾', desc: '随机袭击一块有主田地：夺走田主一半粮草（向下取整），田地降低 1 级；Lv.1 田地会被毁。' },
     flood: { key: 'flood', name: '洪水', desc: '随机淹没一片 2×2 区域：其中每格兵力减半（向下取整），非首都建筑降低 1 级（Lv.1 会被毁）；首都建筑不受影响。' }
   };
 
@@ -1424,7 +1482,14 @@ var GameCore = (function () {
         if (c.troops > 0 || c.building) out.push(i);
       }
     } else if (type === 'locust') {
-      for (var j = 0; j < state.cells.length; j++) if (state.cells[j].building === 'farm') out.push(j);
+      var allFarms = [], ownedFarms = [];
+      for (var j = 0; j < state.cells.length; j++) {
+        if (state.cells[j].building !== 'farm') continue;
+        allFarms.push(j);
+        var fo = state.cells[j].owner;
+        if (fo !== null && fo !== undefined && state.players[fo] && state.players[fo].alive) ownedFarms.push(j);
+      }
+      return ownedFarms.length ? ownedFarms : allFarms;
     } else if (type === 'flood') {
       for (var r = 0; r < state.height - 1; r++) {
         for (var col = 0; col < state.width - 1; col++) {
@@ -1473,8 +1538,7 @@ var GameCore = (function () {
       var lOwner = lc.owner, lFrom = lc.level || 1;
       var loss = 0;
       if (lOwner !== null && state.players[lOwner] && state.players[lOwner].alive) {
-        var dmg = CONFIG.disaster.locustMin + randInt(rng, CONFIG.disaster.locustMax - CONFIG.disaster.locustMin + 1);
-        loss = Math.min(state.food[lOwner], dmg);
+        loss = Math.floor(state.food[lOwner] * (CONFIG.disaster.locustFoodPct || 50) / 100);
         state.food[lOwner] -= loss;
       }
       base.cell = li; base.seat = lOwner; base.foodLoss = loss; base.fromLevel = lFrom;
@@ -1609,10 +1673,8 @@ var GameCore = (function () {
     for (var i = 0; i < state.cells.length; i++) {
       var cell = state.cells[i];
       var r = Math.floor(i / w), c = i % w;
-      if (cell.troops > 0 && cell.owner === null) bad.push('cell ' + r + ',' + c + ' has troops but no owner');
       if (cell.troops < 0) bad.push('cell ' + r + ',' + c + ' negative troops');
       if (cell.owner !== null && !state.players[cell.owner].alive) bad.push('cell ' + r + ',' + c + ' owned by dead player');
-      if (cell.owner === null && cell.troops !== 0) bad.push('cell ' + r + ',' + c + ' neutral with troops');
       var maxLv = cell.building ? (CONFIG.buildings[cell.building].levels || [1]).length : 1;
       if (cell.level && (cell.level < 1 || cell.level > maxLv)) bad.push('cell ' + r + ',' + c + ' invalid level ' + cell.level);
       if (!cell.building && cell.level) bad.push('cell ' + r + ',' + c + ' has level without building');
@@ -1655,9 +1717,11 @@ var GameCore = (function () {
     var R = idx(n, 6, 6);
     state.cells[R].owner = 1; state.cells[R].troops = 30; state.cells[R].building = 'capital'; state.cells[R].level = 1;
     state.players[1].capital = R;
-    state.cells[idx(n, 1, 4)] = { owner: 1, troops: 5, building: null, level: 0 };
-    state.cells[idx(n, 3, 4)] = { owner: 1, troops: 3, building: null, level: 0 };
-    state.cells[idx(n, 3, 2)] = { owner: 1, troops: 30, building: null, level: 0 };
+    // 红方前线必须保持连通，否则会触发“孤立变无主”规则；另设 (2,3) 前哨与 R3 相连。
+    state.cells[idx(n, 1, 3)] = { owner: 1, troops: 5, building: null, level: 0 };
+    state.cells[idx(n, 3, 3)] = { owner: 1, troops: 3, building: null, level: 0 };
+    state.cells[idx(n, 2, 2)] = { owner: 1, troops: 30, building: null, level: 0 };
+    state.cells[idx(n, 1, 2)] = { owner: 1, troops: 1, building: null, level: 0 };
     state.players[2].alive = false; state.players[2].capital = -1;
     state.players[3].alive = false; state.players[3].capital = -1;
     state.food[0] = 10; state.gold[0] = 80;
@@ -1674,10 +1738,10 @@ var GameCore = (function () {
 
   /* ---------- AI ---------- */
   var AI_CFG = {
-    easy:   { skip: 0.12, attackMargin: 0, buildRandom: 0.30, expandPcts: [50, 67], annexPct: 50, targetCapital: true, defend: true, combo: false, marchPct: 50, marchMin: 5, reinforcePct: 50, capGuard: 0, capDanger: 1, noise: 0.80, upgradeChance: 0.03, upgradeMax: 1, saveFood: 0, targetWeakest: false, diploChance: 0.04, diploRespect: 10, support: false, focusFire: false, betrayal: 0.22, keyDefense: false, preferHuman: 0, grudgeMult: 0.25, supportWeight: 1.2, reinforceMax: 60, reinforceDonorMin: 5, staging: false, grudgeBreak: 999 },
-    normal: { skip: 0.035, attackMargin: 0, buildRandom: 0.12, expandPcts: [50, 67], annexPct: 67, targetCapital: true, defend: true, combo: true, marchPct: 50, marchMin: 5, reinforcePct: 50, capGuard: 0, capDanger: 2, noise: 0.55, upgradeChance: 0.22, upgradeMax: 1, diploChance: 0.12, diploRespect: 8, support: false, focusFire: false, betrayal: 0.10, keyDefense: false, preferHuman: 0, grudgeMult: 0.35, supportWeight: 1.4, reinforceMax: 65, reinforceDonorMin: 5, staging: false, grudgeBreak: 999 },
-    hard:   { attackFood: 2, skip: 0, attackMargin: 0, buildRandom: 0, expandPcts: [50, 75], annexPct: 67, targetCapital: true, defend: true, combo: true, marchPct: 60, marchMin: 4, reinforcePct: 50, capGuard: 3, capDanger: 2, noise: 0.12, upgradeChance: 0.55, upgradeMax: 2, saveFood: 1, targetWeakest: true, diploChance: 0.22, diploRespect: 6, support: true, focusFire: true, capRush: true, betrayal: 0.0, annexFirst: true, demolishEconomy: true, keyDefense: true, preferHuman: 0, grudgeMult: 0.5, supportWeight: 1.6, reinforceMax: 75, reinforceDonorMin: 5, staging: false, grudgeBreak: 14 },
-    hell:   { skip: 0, attackMargin: 0, buildRandom: 0, expandPcts: [50, 75], annexPct: 67, targetCapital: true, defend: true, combo: true, marchPct: 60, marchMin: 4, reinforcePct: 50, capGuard: 3, capDanger: 2, noise: 0.04, upgradeChance: 0.55, upgradeMax: 2, saveFood: 2, targetWeakest: true, diploChance: 0.18, diploRespect: 4, support: true, focusFire: true, capRush: true, betrayal: 0.0, annexFirst: true, demolishEconomy: true, keyDefense: false, preferHuman: 12, grudgeMult: 0.65, supportWeight: 2.0, reinforceMax: 75, reinforceDonorMin: 5, staging: false, grudgeBreak: 10, attackFood: 2 }
+    easy:   { skip: 0.12, attackMargin: 0, buildRandom: 0.30, expandPcts: [50, 67], annexPct: 50, targetCapital: true, defend: true, combo: false, marchPct: 50, marchMin: 5, reinforcePct: 50, capGuard: 0, capDanger: 1, noise: 0.80, upgradeChance: 0.03, upgradeMax: 1, saveFood: 0, targetWeakest: false, diploChance: 0.04, diploRespect: 10, support: false, focusFire: false, betrayal: 0.22, keyDefense: false, bridgeDefense: false, preferHuman: 0, grudgeMult: 0.25, supportWeight: 1.2, reinforceMax: 60, reinforceDonorMin: 5, staging: false, grudgeBreak: 999, isoWeight: 0.3 },
+    normal: { skip: 0.035, attackMargin: 0, buildRandom: 0.12, expandPcts: [50, 67], annexPct: 67, targetCapital: true, defend: true, combo: true, marchPct: 50, marchMin: 5, reinforcePct: 50, capGuard: 0, capDanger: 2, noise: 0.55, upgradeChance: 0.22, upgradeMax: 1, diploChance: 0.12, diploRespect: 8, support: false, focusFire: false, betrayal: 0.10, keyDefense: false, bridgeDefense: false, preferHuman: 0, grudgeMult: 0.35, supportWeight: 1.4, reinforceMax: 65, reinforceDonorMin: 5, staging: false, grudgeBreak: 999, isoWeight: 0.8 },
+    hard:   { attackFood: 2, skip: 0, attackMargin: 0, buildRandom: 0, expandPcts: [50, 75], annexPct: 67, targetCapital: true, defend: true, combo: true, marchPct: 60, marchMin: 4, reinforcePct: 50, capGuard: 3, capDanger: 2, noise: 0.12, upgradeChance: 0.55, upgradeMax: 2, saveFood: 1, targetWeakest: true, diploChance: 0.22, diploRespect: 6, support: true, focusFire: true, capRush: true, betrayal: 0.0, annexFirst: true, demolishEconomy: true, keyDefense: true, bridgeDefense: false, preferHuman: 0, grudgeMult: 0.5, supportWeight: 1.6, reinforceMax: 75, reinforceDonorMin: 5, staging: false, grudgeBreak: 14, isoWeight: 1.2 },
+    hell:   { skip: 0, attackMargin: 0, buildRandom: 0, expandPcts: [50, 75], annexPct: 67, targetCapital: true, defend: true, combo: true, marchPct: 60, marchMin: 4, reinforcePct: 50, capGuard: 3, capDanger: 2, noise: 0.04, upgradeChance: 0.55, upgradeMax: 2, saveFood: 2, targetWeakest: true, diploChance: 0.18, diploRespect: 4, support: true, focusFire: true, capRush: true, betrayal: 0.0, annexFirst: true, demolishEconomy: true, keyDefense: false, bridgeDefense: true, preferHuman: 12, grudgeMult: 0.65, supportWeight: 2.0, reinforceMax: 75, reinforceDonorMin: 5, staging: false, grudgeBreak: 10, attackFood: 2, isoWeight: 1.6 }
   };
 
   function computeDistTo(state, target) {
@@ -1796,6 +1860,51 @@ var GameCore = (function () {
       }
       return count;
     }
+    /* 桥接格：非首都己方格，是某个非首都己方格唯一的同阵营友邻；失去它会让对方因孤立而变无主。 */
+    function bridgeOf(idx) {
+      var c = state.cells[idx];
+      if (!c || c.owner !== me) return false;
+      var nb = neighbors(state, idx);
+      for (var b1 = 0; b1 < nb.length; b1++) {
+        var n = nb[b1], nc = state.cells[n];
+        if (nc.owner !== me || n === capIdx) continue;
+        var nb2 = neighbors(state, n), supported = false;
+        for (var b2 = 0; b2 < nb2.length; b2++) {
+          if (nb2[b2] !== idx && state.cells[nb2[b2]].owner === me) { supported = true; break; }
+        }
+        if (!supported) return true;
+      }
+      return false;
+    }
+    /* 估算占领 target 后，victim 因孤立而崩落的相邻格数量、兵力与建筑数。 */
+    function isoEstimate(target, victim) {
+      var out = { count: 0, troops: 0, buildings: 0 };
+      if (victim === null || victim === undefined) return out;
+      var vp = state.players[victim];
+      if (!vp || !vp.alive) return out;
+      var nb = neighbors(state, target);
+      for (var q1 = 0; q1 < nb.length; q1++) {
+        var u = nb[q1];
+        if (u === target) continue;
+        var uc = state.cells[u];
+        if (uc.owner !== victim || u === vp.capital) continue;
+        var n2 = neighbors(state, u), sup = false;
+        for (var q2 = 0; q2 < n2.length; q2++) {
+          if (n2[q2] !== target && state.cells[n2[q2]].owner === victim) { sup = true; break; }
+        }
+        if (!sup) {
+          out.count++;
+          out.troops += Math.min(uc.troops, 80);
+          if (uc.building) out.buildings++;
+        }
+      }
+      return out;
+    }
+    function isoBonus(iso, mult) {
+      if (!iso || !iso.count) return 0;
+      var w = (cfg.isoWeight === undefined ? 1 : cfg.isoWeight) * (mult || 1);
+      return (iso.count * 10 + iso.buildings * 5 + Math.min(30, iso.troops * 0.12)) * w;
+    }
     function adjacentEnemyTroops(idx) {
       var n = neighbors(state, idx), total = 0, count = 0;
       for (var q = 0; q < n.length; q++) {
@@ -1837,7 +1946,45 @@ var GameCore = (function () {
       prio[pi] = pv;
     }
 
-    /* 0. 外交：每回合最多一条；只影响收到消息的一方，人类只收到情报。 */
+    /* 0. 终结优先：能直接占领敌首都就立即占领；能打穿敌首都就立即攻击（下一次选择必先占领）。
+       这一步早于外交、回防与建造，避免“能毁首都却去干别的”。 */
+    if (food >= 1) {
+      var kills = [];
+      for (var k1 = 0; k1 < own.length; k1++) {
+        var fromK = own[k1];
+        if (state.cells[fromK].troops < 1) continue;
+        var nbK = neighbors(state, fromK);
+        for (var k2 = 0; k2 < nbK.length; k2++) {
+          var toK = nbK[k2], dK = state.cells[toK];
+          if (dK.owner === null || dK.owner === me || dK.troops !== 0) continue;
+          if (state.players[dK.owner] && state.players[dK.owner].capital === toK) {
+            kills.push({ type: 'annex', seat: me, from: fromK, to: toK, pct: 100, score: 5000 + style.aggression * 10 });
+          }
+        }
+      }
+      var kill = choose(kills);
+      if (kill) return kill;
+    }
+    if (food >= 2) {
+      var capAttacks = [];
+      for (var ca1 = 0; ca1 < own.length; ca1++) {
+        var fromCA = own[ca1], srcCA = state.cells[fromCA];
+        if (srcCA.troops < 1) continue;
+        var nbCA = neighbors(state, fromCA);
+        for (var ca2 = 0; ca2 < nbCA.length; ca2++) {
+          var toCA = nbCA[ca2], dstCA = state.cells[toCA];
+          if (dstCA.owner === null || dstCA.owner === me || dstCA.troops < 1) continue;
+          var dpCA = state.players[dstCA.owner];
+          if (!dpCA || !dpCA.alive || dpCA.capital !== toCA) continue;
+          if (srcCA.troops <= dstCA.troops) continue;
+          capAttacks.push({ type: 'attack', seat: me, from: fromCA, to: toCA, score: 4000 + (srcCA.troops - dstCA.troops) * 0.02 + style.aggression * 4 });
+        }
+      }
+      var capAtk = choose(capAttacks);
+      if (capAtk) return capAtk;
+    }
+
+    /* 0b. 外交：每回合最多一条；只影响收到消息的一方，人类只收到情报。 */
     if (state.diplo && state.diplo.sentTurn[seat] !== state.turnSeq && random() < (cfg.diploChance || 0)) {
       var diplos = [];
       for (var d0 = 0; d0 < 4; d0++) {
@@ -1890,25 +2037,6 @@ var GameCore = (function () {
       }
     }
 
-    /* 2. 斩首：相邻敌首都 0 兵且我方有兵 → 1 粮直接占领 */
-    if (food >= 1) {
-      var kills = [];
-      for (var k1 = 0; k1 < own.length; k1++) {
-        var fromK = own[k1];
-        if (state.cells[fromK].troops < 1) continue;
-        var nbK = neighbors(state, fromK);
-        for (var k2 = 0; k2 < nbK.length; k2++) {
-          var toK = nbK[k2], dK = state.cells[toK];
-          if (dK.owner === null || dK.owner === me || dK.troops !== 0) continue;
-          if (state.players[dK.owner] && state.players[dK.owner].capital === toK) {
-            kills.push({ type: 'annex', seat: me, from: fromK, to: toK, pct: 100, score: 1200 + style.aggression * 10 });
-          }
-        }
-      }
-      var kill = choose(kills);
-      if (kill) return kill;
-    }
-
     /* 2b. 高价值无兵敌格：建筑/首都优先 */
     if (food >= 1) {
       var early = [];
@@ -1929,6 +2057,7 @@ var GameCore = (function () {
           scoreEA -= avoidTarget(dEA.owner) ? (cfg.diploRespect || 20) : 0;
           scoreEA += dEA.owner === leader ? 5 : 0;
           scoreEA += prio[dEA.owner] || 0;
+          scoreEA += isoBonus(isoEstimate(toEA, dEA.owner));
           early.push({ type: 'annex', seat: me, from: fromEA, to: toEA, pct: pctEA, score: scoreEA });
         }
       }
@@ -1946,26 +2075,37 @@ var GameCore = (function () {
         var nbA = neighbors(state, fromA);
         for (var a2 = 0; a2 < nbA.length; a2++) {
           var toA = nbA[a2], dst = state.cells[toA];
-          if (dst.owner === null || dst.owner === me || dst.troops < 1) continue;
+          if (dst.owner === me || dst.troops < 1) continue;
+          var isNeutralA = dst.owner === null;
+          var isCapA = !isNeutralA && state.players[dst.owner] && state.players[dst.owner].capital === toA;
+          /* 攻击无主守军或敌方首都后还要留 1 粮调兵/占领，否则可能出现“打空却占不了”的浪费。 */
+          var needFoodA = (isNeutralA || isCapA) ? Math.max(2, cfg.attackFood || 1) : (cfg.attackFood || 1);
+          if (food < needFoodA) continue;
           var riskMargin = Math.max(0, cfg.attackMargin - (style.risk - 1) * 1.5);
           if (src.troops <= dst.troops + riskMargin) continue;
-          var avoidA = avoidTarget(dst.owner);
-          var isCap = state.players[dst.owner] && state.players[dst.owner].capital === toA;
+          var avoidA = isNeutralA ? false : avoidTarget(dst.owner);
+          var isCap = isCapA;
           var support = cfg.support ? adjacentOwnSupport(toA, fromA) : 0;
           var ratio = (src.troops - dst.troops) / Math.max(1, dst.troops);
           var score = 4 + Math.min(14, ratio * 1.8) + buildingValue(toA) * 0.9;
           score += style.aggression * 2.5;
           score += style.risk * 2.2;
           score += support * (cfg.supportWeight || 1.4);
-          score += prio[dst.owner] || 0;
+          score += isNeutralA ? 0 : (prio[dst.owner] || 0);
           if (cfg.eff && src.troops - dst.troops > 24) score -= (src.troops - dst.troops - 24) * 0.08;
           if (isCap) score += cfg.targetCapital ? 42 : 7;
           if (toA === targetCap) score += 25;
           score -= avoidA ? (cfg.diploRespect || 20) : 0;
-          if (dst.owner === leader) score += 7;
-          if (dst.owner === weakest) score += 3;
-          if (dst.owner === focusTarget) score += 8;
-          if (stanceTo(dst.owner) && stanceTo(dst.owner).type === 'hostile') score += 6;
+          if (!isNeutralA) {
+            if (dst.owner === leader) score += 7;
+            if (dst.owner === weakest) score += 3;
+            if (dst.owner === focusTarget) score += 8;
+            if (stanceTo(dst.owner) && stanceTo(dst.owner).type === 'hostile') score += 6;
+            if (!isCap) score += isoBonus(isoEstimate(toA, dst.owner), 0.7);
+          } else {
+            /* 无主守军没有主人，清空后还要再花 1 粮调兵进入；只给中等优先级，避免为无关空格浪费粮草。 */
+            score += 5 + style.aggression * 1.5;
+          }
           if (food >= 2) score += 3;
           if (src.troops - dst.troops < 3 && enemyDist[fromA] <= 1) score -= 4;
           if (src.owner === me && fromA === capIdx && threat.count > 0) score -= 8;
@@ -2037,6 +2177,7 @@ var GameCore = (function () {
           if (dN.owner === leader) scoreN += 5;
           if (dN.owner === weakest) scoreN += 2;
           scoreN += prio[dN.owner] || 0;
+          if (!isCapN) scoreN += isoBonus(isoEstimate(toN, dN.owner));
           if (pctN >= 100 && enemyDist[fromN] <= 1 && srcN.troops > 4) scoreN -= 3;
           annexes.push({ type: 'annex', seat: me, from: fromN, to: toN, pct: pctN, score: scoreN });
         }
@@ -2045,8 +2186,42 @@ var GameCore = (function () {
       if (an) return an;
     }
 
+    /* 4c. 收回已清空的无主格（如被攻击清空的无主守军）：花 1 粮调兵进入，带建筑或靠近敌首的目标优先。
+       这一步保证“打空无主守军”之后会真正占领，而不是让胜利果实一直留在原地。 */
+    if (food >= 1) {
+      var claims = [];
+      for (var cl1 = 0; cl1 < own.length; cl1++) {
+        var fromC = own[cl1], srcC = state.cells[fromC];
+        if (srcC.troops < 1) continue;
+        var nbC = neighbors(state, fromC);
+        for (var cl2 = 0; cl2 < nbC.length; cl2++) {
+          var toC = nbC[cl2], dstC = state.cells[toC];
+          if (dstC.owner !== null || dstC.troops !== 0) continue;
+          var pctC = cfg.annexPct;
+          var movedC = Math.floor(srcC.troops * pctC / 100);
+          if (movedC < 1) { pctC = 100; movedC = srcC.troops; }
+          if (movedC >= srcC.troops && fromC !== capIdx) {
+            pctC = Math.floor((srcC.troops - 1) * 100 / srcC.troops);
+            if (pctC < 1) continue;
+            movedC = Math.floor(srcC.troops * pctC / 100);
+            if (movedC < 1) continue;
+          }
+          if (fromC === capIdx && movedC >= srcC.troops && enemyDist[capIdx] <= 2) continue;
+          var scoreC = 7 + buildingValue(toC) * 2 + style.expansion * 2 + style.aggression;
+          scoreC += Math.max(0, 6 - enemyDist[toC]) * 0.5 + (capDist[fromC] - capDist[toC]) * 2;
+          if (dstC.building) scoreC += 4;
+          if (fromC === capIdx && movedC >= srcC.troops) scoreC -= 4;
+          claims.push({ type: 'dispatch', seat: me, from: fromC, to: toC, pct: pctC, score: scoreC });
+        }
+      }
+      var cl = choose(claims);
+      if (cl) return cl;
+    }
+
     /* 4b. 关键格防守：进攻与占领之后，用剩余粮草补给受威胁的建筑与空的前线格；不抢进攻的粮草 */
-    if (cfg.keyDefense && food >= 1 + (cfg.saveFood || 0)) {
+    var kdMode = cfg.keyDefense || cfg.bridgeDefense;
+    var kdFoodNeed = cfg.keyDefense ? 1 + (cfg.saveFood || 0) : 1;
+    if (kdMode && food >= kdFoodNeed) {
       var keyDefs = [];
       for (var kd1 = 0; kd1 < own.length; kd1++) {
         var kdIdx = own[kd1];
@@ -2055,14 +2230,20 @@ var GameCore = (function () {
         var kdThreat = adjacentEnemyTroops(kdIdx);
         if (kdThreat.count === 0) continue;
         var kdFront = enemyDist[kdIdx] <= 1;
-        if (!kdCell.building && (kdCell.troops > 0 || !kdFront)) continue;
+        var kdBridge = bridgeOf(kdIdx);
+        if (cfg.keyDefense) {
+          if (!kdCell.building && !kdBridge && (kdCell.troops > 0 || !kdFront)) continue;
+        } else {
+          /* 只守 0 兵的桥接格：1 粮就能避免一座桥塌掉并连带丢格。 */
+          if (!kdBridge || kdCell.troops > 0) continue;
+        }
         var kdMaxE = 0;
         var kdNb = neighbors(state, kdIdx);
         for (var kd2 = 0; kd2 < kdNb.length; kd2++) {
           var kdN = state.cells[kdNb[kd2]];
           if (kdN.owner !== null && kdN.owner !== me && kdN.troops > kdMaxE) kdMaxE = kdN.troops;
         }
-        var kdDesired = Math.max(kdCell.building ? 6 : 4, Math.ceil(kdMaxE * 1.15) + 1);
+        var kdDesired = Math.max(kdCell.building ? 6 : 4, kdBridge ? 2 : 0, Math.ceil(kdMaxE * 1.15) + 1);
         if (kdCell.troops >= kdDesired) continue;
         var kdNeed = kdDesired - kdCell.troops;
         for (var kd3 = 0; kd3 < kdNb.length; kd3++) {
@@ -2076,7 +2257,7 @@ var GameCore = (function () {
           var kdMoved = Math.floor(kdSrc.troops * kdPct / 100);
           if (kdMoved < 1) continue;
           if (kdPct >= 100 && kdSrc.troops > 2 && enemyDist[kdFrom] <= 1 && kdMaxE < 3) continue;
-          var kdScore = 34 + buildingValue(kdIdx) * 1.4 + style.defense * 3 + (kdFront ? 6 : 0) + (kdCell.troops === 0 ? 6 : 0) - kdPct * 0.02;
+          var kdScore = 34 + buildingValue(kdIdx) * 1.4 + style.defense * 3 + (kdFront ? 6 : 0) + (kdCell.troops === 0 ? 6 : 0) + (kdBridge ? 10 : 0) - kdPct * 0.02;
           keyDefs.push({ type: 'dispatch', seat: me, from: kdFrom, to: kdIdx, pct: kdPct, score: kdScore });
         }
       }
@@ -2192,6 +2373,7 @@ var GameCore = (function () {
         for (var e2 = 0; e2 < nbE.length; e2++) {
           var toE = nbE[e2], dstE = state.cells[toE];
           if (dstE.owner !== null) continue;
+          if (dstE.troops > 0) continue; /* 有守军的无主格必须先攻击清空，不能直接调遣 */
           var ed = enemyDist[toE];
           var scoreE = 3 + buildingValue(toE) * 2 + Math.max(0, 8 - Math.min(ed, 8)) * 0.5 + style.expansion * 2 + style.risk * 1.4;
           scoreE += Math.max(0, 12 - capDist[toE]) * 1.2 + (capDist[fromE] - capDist[toE]) * 2.5;
@@ -2213,14 +2395,16 @@ var GameCore = (function () {
       if (ex) return ex;
     }
 
-    /* 8. 向前线行军：把后方兵力逐格送向敌人方向 */
-    if (food >= 1 + (cfg.saveFood || 0)) {
+    /* 8. 向前线行军：把后方兵力逐格送向敌人方向；兵营即使不在最前线也要把兵倒出来，只留 1 兵守营。 */
+    if (food >= 1) {
       var marches = [];
       for (var m1 = 0; m1 < own.length; m1++) {
         var fromM = own[m1], srcM = state.cells[fromM];
-        if (srcM.troops < cfg.marchMin) continue;
+        var isBarM = srcM.building === 'barracks';
+        var marchMinM = isBarM ? Math.min(cfg.marchMin, 3) : cfg.marchMin;
+        if (srcM.troops < marchMinM) continue;
         var d0 = enemyDist[fromM];
-        if (d0 <= 1) continue;
+        if (!isBarM && d0 <= 1) continue;
         if (fromM === capIdx && d0 <= 2) continue;
         var nbM = neighbors(state, fromM);
         for (var m2 = 0; m2 < nbM.length; m2++) {
@@ -2228,16 +2412,21 @@ var GameCore = (function () {
           if (toM === capIdx) continue;
           var dstM = state.cells[toM];
           if (dstM.owner !== null && dstM.owner !== me) continue;
+          if (dstM.owner === null && dstM.troops > 0) continue;
           var d1 = enemyDist[toM];
-          if (d1 >= d0) continue;
-          var movedM = Math.floor(srcM.troops * cfg.marchPct / 100);
+          var capGainM = capDist[fromM] - capDist[toM];
+          if (!(d1 < d0 || (d1 === d0 && capGainM > 0))) continue;
+          var pctM = (isBarM && d0 >= 2) ? 99 : cfg.marchPct;
+          var movedM = Math.floor(srcM.troops * pctM / 100);
           if (movedM < 1) continue;
-          if (movedM >= srcM.troops && d0 <= 2) continue;
+          if (!isBarM && movedM >= srcM.troops && d0 <= 2) continue;
+          if (isBarM && movedM >= srcM.troops) continue;
           var scoreM = (d0 - d1) * 6 + Math.min(movedM, 25) * 0.3 + style.focus * 2;
-          scoreM += (capDist[fromM] - capDist[toM]) * 5;
+          scoreM += capGainM * 5;
           if (dstM.owner === me) scoreM += 1; else scoreM -= 2;
           if (dstM.building) scoreM += 2;
-          marches.push({ type: 'dispatch', seat: me, from: fromM, to: toM, pct: cfg.marchPct, score: scoreM });
+          if (isBarM) scoreM += 3;
+          marches.push({ type: 'dispatch', seat: me, from: fromM, to: toM, pct: pctM, score: scoreM });
         }
       }
       var march = choose(marches);
@@ -2245,7 +2434,7 @@ var GameCore = (function () {
     }
 
     /* 9. 增援前线：相邻后方把兵力并入已接敌的己方格 */
-    if (food >= 1 + (cfg.saveFood || 0)) {
+    if (food >= 1) {
       var reinforces = [];
       for (var f1 = 0; f1 < own.length; f1++) {
         var toF = own[f1];
@@ -2280,8 +2469,8 @@ var GameCore = (function () {
       if (rf) return rf;
     }
 
-    /* 10. 兜底扩地：如果还有粮草，尝试向任意相邻无主格派兵 */
-    if (food >= 1 + (cfg.saveFood || 0)) {
+    /* 10. 兜底扩地：如果还有粮草，尝试向任意相邻无主空格派兵 */
+    if (food >= 1) {
       var last = [];
       for (var l1 = 0; l1 < own.length; l1++) {
         var lf = own[l1], ls = state.cells[lf];
@@ -2290,6 +2479,7 @@ var GameCore = (function () {
         for (var l2 = 0; l2 < lnb.length; l2++) {
           var lt = lnb[l2], lc = state.cells[lt];
           if (lc.owner !== null) continue;
+          if (lc.troops > 0) continue;
           var lp = Math.min(50, Math.floor(100 / Math.max(1, ls.troops)));
           if (Math.floor(ls.troops * lp / 100) < 1) lp = Math.ceil(100 / ls.troops);
           if (lp > 100 || Math.floor(ls.troops * lp / 100) < 1) continue;
@@ -2360,6 +2550,7 @@ var GameCore = (function () {
     intervalForDisaster: intervalForDisaster,
     resolveDisasters: resolveDisasters,
     eliminatePlayer: eliminatePlayer,
+    collapseIsolated: collapseIsolated,
     checkVictory: checkVictory,
     aliveSeats: aliveSeats,
     nextAliveSeat: nextAliveSeat,
@@ -2713,7 +2904,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
         '<div>' + (e.destroyed ? '建筑 ' + buildingTitle(e.building, e.level) + ' 被摧毁' : '该格没有建筑') + '</div>';
     } else if (e.kind === 'locust') {
       body = '<div><b>' + coord(e.cell) + '</b>（' + who(e.seat) + '） · 田地 Lv.' + e.fromLevel + '</div>' +
-        '<div>' + (e.foodLoss > 0 ? '夺走粮草 ' + e.foodLoss : '未夺走粮草（粮草已空）') + ' · ' + (e.destroyed ? '田地 Lv.' + e.fromLevel + ' 被毁' : '田地降为 Lv.' + e.toLevel) + '</div>';
+        '<div>' + (e.foodLoss > 0 ? '夺走一半粮草 -' + e.foodLoss : '夺走一半粮草（粮草为 0）') + ' · ' + (e.destroyed ? '田地 Lv.' + e.fromLevel + ' 被毁' : '田地降为 Lv.' + e.toLevel) + '</div>';
     } else if (e.kind === 'flood') {
       body = '<div>区域：<b>' + coord(e.r * app.state.width + e.c) + '</b> 起的 2×2 范围</div>';
       var lines = [];
@@ -2879,7 +3070,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       } else if (e.t === 'dispatch') {
         out.push('<div class="log-line"><span class="tag">调遣</span>' + seatSpan(e.seat) + ' ' + coord(e.from) + '→' + coord(e.to) + ' · ' + e.moved + ' 兵' + (e.claimed ? '（占领无主）' : '（合并）') + '</div>');
       } else if (e.t === 'attack') {
-        out.push('<div class="log-line"><span class="tag">攻击</span>' + seatSpan(e.seat) + ' ' + coord(e.from) + '→' + coord(e.to) + ' · ' + e.A + ' vs ' + e.D + ' · ' + resultText(e.result) + '</div>');
+        out.push('<div class="log-line"><span class="tag">攻击</span>' + seatSpan(e.seat) + ' ' + coord(e.from) + '→' + coord(e.to) + ' · ' + (e.targetOwner === null ? '无主守军 · ' : '') + e.A + ' vs ' + e.D + ' · ' + resultText(e.result) + '</div>');
       } else if (e.t === 'annex') {
         var extra2 = e.wasCapital ? ' <span style="color:#ffd2d2;font-weight:700">占领首都！</span>' : '';
         var b = e.building ? '（接管 ' + buildingName(e.building) + '）' : '';
@@ -2890,13 +3081,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
         out.push('<div class="log-line"><span class="tag">升级</span>' + seatSpan(e.seat) + ' ' + coord(e.cell) + ' · ' + buildingName(e.building) + ' Lv.' + e.from + '→Lv.' + e.to + ' · -' + e.cost + ' 金</div>');
       } else if (e.t === 'demolish') {
         out.push('<div class="log-line"><span class="tag">拆除</span>' + seatSpan(e.seat) + ' ' + coord(e.cell) + ' · ' + buildingName(e.building) + (e.level ? ' Lv.' + e.level : '') + ' · +' + e.refund + ' 金</div>');
+      } else if (e.t === 'isolate') {
+        out.push('<div class="log-line"><span class="tag">孤立</span>' + seatSpan(e.seat) + ' ' + coord(e.cell) + ' 周围没有友方占领格，变为无主并失去 ' + e.troopsLost + ' 兵' + (e.building ? ' · ' + buildingTitle(e.building, e.level) + ' 变为无主' : '') + '</div>');
       } else if (e.t === 'disaster') {
         var dinfo = (Core.DISASTER_INFO && Core.DISASTER_INFO[e.kind]) || { name: e.kind };
         var dtail = '';
         if (e.kind === 'thunder') {
           dtail = ' ' + coord(e.cell) + ' · 兵力 -' + e.troopsLost + (e.destroyed ? ' · ' + buildingTitle(e.building, e.level) + ' 被毁' : ' · 无建筑');
         } else if (e.kind === 'locust') {
-          dtail = ' ' + coord(e.cell) + ' · 粮草 -' + e.foodLoss + ' · ' + (e.destroyed ? '田地 Lv.' + e.fromLevel + ' 被毁' : '田地 Lv.' + e.fromLevel + '→Lv.' + e.toLevel);
+          dtail = ' ' + coord(e.cell) + ' · ' + (e.seat == null ? '无主田地' : pname(e.seat) + ' 田地') + ' · 夺走一半粮草 -' + e.foodLoss + ' · ' + (e.destroyed ? '田地 Lv.' + e.fromLevel + ' 被毁' : '田地 Lv.' + e.fromLevel + '→Lv.' + e.toLevel);
         } else if (e.kind === 'flood') {
           var lostT = 0, bLost = 0, hasCap = false;
           for (var fe = 0; fe < e.cells.length; fe++) { lostT += e.cells[fe].troopsLost; if (e.cells[fe].building === 'capital') hasCap = true; else if (e.cells[fe].building) bLost++; }
@@ -3067,7 +3260,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     var src = app.state.cells[from], dst = app.state.cells[to];
     if (!src || !dst || src.owner === null) return null;
     if (src.troops < 1) return null;
-    if (dst.owner === null) return 'take';
+    if (dst.owner === null) return dst.troops > 0 ? 'atk' : 'take';
     if (dst.owner === src.owner) return 'move';
     if (dst.troops === 0) return 'annex';
     return 'atk';
@@ -3232,9 +3425,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     if (act === 'move') label += '友军 ' + dst.troops + '兵' + bl;
     else if (act === 'take') label += '无主' + bl;
     else if (act === 'annex') label += pname(dst.owner) + ' 0兵' + bl;
+    else if (dst.owner === null) label += '无主守军 ' + dst.troops + '兵' + bl;
     else label += pname(dst.owner) + ' ' + dst.troops + '兵' + bl;
     var btnText = act === 'move' ? '调遣' : (act === 'take' ? '调遣占领' : (act === 'annex' ? '调兵占领' : '攻击 1粮'));
-    var btnTitle = act === 'annex' ? ('从出发格 ' + (src ? src.troops : 0) + ' 兵中按比例调兵，调出多少就驻军多少，消耗 1 粮草') : (act === 'atk' ? '攻击消耗 1 粮草，只清空兵力，不改变归属' : '');
+    var btnTitle = act === 'annex' ? ('从出发格 ' + (src ? src.troops : 0) + ' 兵中按比例调兵，调出多少就驻军多少，消耗 1 粮草') : (act === 'atk' ? (dst.owner === null ? '攻击无主守军：消耗 1 粮草，按战斗规则互相消耗；清空后还需再花 1 粮调兵进入才能占领' : '攻击消耗 1 粮草，只清空兵力，不改变归属') : '');
     var cls = act === 'atk' ? 'atk' : (act === 'annex' ? 'annex' : '');
     var dis = (s.food[s.currentSeat] < 1 || (act === 'annex' && (!src || src.troops < 1))) ? ' disabled' : '';
     var dataAct = act === 'atk' ? 'attack' : (act === 'annex' ? 'annex' : 'dispatch');
@@ -3264,7 +3458,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
         html += '<div class="cell-building muted">无建筑</div>';
       }
       if (cell.owner === null) {
-        html += '<div class="cell-note">无主格不能直接“占领”；派兵进入才能取得，建筑会一并归你。</div>';
+        if (cell.troops > 0) html += '<div class="cell-note danger">无主守军：不会移动或主动攻击，但被攻击时会反击。先花 1 粮攻击清空，再花 1 粮调兵进入才能占领；直接调遣会被拒绝。</div>';
+        else html += '<div class="cell-note">无主格不能直接“占领”；派兵进入才能取得，建筑会一并归你。若有建筑与等级也一并保留。</div>';
       } else if (cell.owner !== s.currentSeat && cell.troops === 0) {
         html += '<div class="cell-note">敌方 0 兵格：从相邻己方格按比例调兵占领（1 粮），调多少兵就驻军多少。' + (cell.building === 'capital' ? ' 这是敌方首都，占领即淘汰对方。' : '') + '</div>';
       } else if (cell.owner !== s.currentSeat && cell.troops > 0) {
@@ -3306,7 +3501,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
         for (var i = 0; i < nbrs.length; i++) {
           var to = nbrs[i], dst = s.cells[to];
           if (dst.owner === null) {
-            if (cell.troops > 0) rows.push(targetButtons(sel, to, 'take'));
+            if (cell.troops > 0) rows.push(targetButtons(sel, to, dst.troops > 0 ? 'atk' : 'take'));
           } else if (dst.owner === s.currentSeat) {
             if (cell.troops > 0) rows.push(targetButtons(sel, to, 'move'));
           } else if (dst.troops === 0) {
@@ -3328,7 +3523,20 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
           if (s.cells[nn[j]].owner === s.currentSeat) ownSources.push(nn[j]);
         }
         if (cell.owner === null) {
-          if (ownSources.length) {
+          if (cell.troops > 0) {
+            var guardSources = [];
+            for (var gs = 0; gs < ownSources.length; gs++) if (s.cells[ownSources[gs]].troops > 0) guardSources.push(ownSources[gs]);
+            if (guardSources.length) {
+              acts += '<div class="build-title">攻击无主守军（1粮，清空后再花1粮调兵进入）</div><div class="action-list">';
+              for (var gq = 0; gq < guardSources.length; gq++) {
+                acts += '<div class="target-row"><span class="tr-main">' + coord(guardSources[gq]) + ' · ' + s.cells[guardSources[gq]].troops + '兵</span>' +
+                  '<button class="mini-btn atk" data-act="attack" data-from="' + guardSources[gq] + '" data-to="' + sel + '"' + (s.food[s.currentSeat] < 1 ? ' disabled' : '') + '>攻击 1粮</button></div>';
+              }
+              acts += '</div>';
+            } else {
+              acts += '<div class="cell-note">相邻没有带兵的己方格；无法攻击无主守军。</div>';
+            }
+          } else if (ownSources.length) {
             acts += '<div class="build-title">从相邻己方格调兵进入</div><div class="action-list">';
             for (var k = 0; k < ownSources.length; k++) {
               var src = s.cells[ownSources[k]];
@@ -3538,14 +3746,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     var s = app.state;
     var src = s.cells[from], dst = s.cells[to];
     var pv = Core.previewAttack(s, from, to);
-    var isCap = s.players[dst.owner] && s.players[dst.owner].capital === to;
-    var outcome = pv.result === 'win' ? '我方胜利：敌格清空，攻方剩 ' + pv.attackerLeft + ' 兵。' :
+    var isNeutralDst = dst.owner === null;
+    var isCap = !isNeutralDst && s.players[dst.owner] && s.players[dst.owner].capital === to;
+    var outcome = pv.result === 'win' ? (isNeutralDst ? '无主守军被清空（仍为无主）；还需再花 1 粮调兵进入才能占领。' : '我方胜利：敌格清空，攻方剩 ' + pv.attackerLeft + ' 兵。') :
       (pv.result === 'equal' ? '同归于尽：双方兵力归零，归属不变。' :
-        '我方失败：攻方归零，守方剩 ' + pv.defenderLeft + ' 兵。');
+        (isNeutralDst ? '我方失败：攻方归零，无主守军剩 ' : '我方失败：攻方归零，守方剩 ') + pv.defenderLeft + ' 兵。');
     var html = '<h3 class="modal-title">攻击</h3>' +
-      '<div class="modal-sub">' + coord(from) + ' → ' + coord(to) + ' · 目标：' + pname(dst.owner) + '</div>' +
+      '<div class="modal-sub">' + coord(from) + ' → ' + coord(to) + ' · 目标：' + (isNeutralDst ? '无主守军' : pname(dst.owner)) + '</div>' +
       '<div class="preview-box"><div>攻方 <b>' + pv.A + '</b> 兵 &nbsp; vs &nbsp; 守方 <b>' + pv.D + '</b> 兵</div><div class="big">' + pv.A + ' vs ' + pv.D + '</div><div>' + outcome + '</div>' +
       (isCap ? '<div class="warn">这是敌方首都。攻击只清空兵力，不会淘汰对方；若目标变为 0 兵，还需再花 1 粮占领，才会淘汰。</div>' : '') +
+      (isNeutralDst ? '<div class="warn">无主守军不会主动出击，但会按战斗规则反击。清空后格子仍是无主，需要再花 1 粮从相邻己方格调兵进入才能占领。</div>' : '') +
       '<div>消耗 1 粮草，剩余 <b class="gold">' + (s.food[s.currentSeat] - 1) + '</b> 粮草。</div></div>' +
       '<div class="modal-actions"><button class="pbtn" id="atk-cancel">取消</button><button class="pbtn danger-btn" id="atk-ok">确认攻击（1粮）</button></div>';
     openModal(html, { after: function () {
@@ -3798,6 +4008,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       } else {
         toast('驻军 ' + res.moved + ' 兵，占领 ' + coord(action.to) + '。');
       }
+      if (res.isolated && res.isolated.length) {
+        var isoLost = 0;
+        for (var ii = 0; ii < res.isolated.length; ii++) isoLost += res.isolated[ii].troopsLost || 0;
+        toast('占领后 ' + res.isolated.length + ' 个孤立格变为无主，失去 ' + isoLost + ' 兵。');
+      }
     } else if (action.type === 'build') {
       toast('已修建 ' + buildingName(action.building) + '，下个回合开始生产。');
     } else if (action.type === 'upgrade') {
@@ -3805,7 +4020,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     } else if (action.type === 'demolish') {
       toast('已拆除 ' + buildingTitle(res.building, res.level) + '，返还 ' + res.refund + ' 金银。');
     } else if (action.type === 'attack') {
-      if (res.targetTroops === 0 && res.targetOwner != null && res.targetOwner !== action.seat) {
+      if (res.targetTroops === 0 && res.targetOwner === null) {
+        if (s.food[action.seat] >= 1) toast('无主守军已清空（仍为无主），可花 1 粮调兵进入占领。');
+        else toast('无主守军已清空，但粮草不足，无法调兵进入占领。', true);
+      } else if (res.targetTroops === 0 && res.targetOwner != null && res.targetOwner !== action.seat) {
         if (s.food[action.seat] >= 1) {
           var capTip = (s.players[res.targetOwner] && s.players[res.targetOwner].capital === action.to) ? '这是敌方首都，占领后立即淘汰对方。' : '';
           toast('目标已清空，可花 1 粮占领。' + capTip);
@@ -3991,9 +4209,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     var n = 7;
     var C = 2 * n + 3;   // (3,4) 1-based
     var A = 2 * n + 4;   // (3,5)
-    var R1 = 1 * n + 4;  // (2,5)
-    var R2 = 3 * n + 4;  // (4,5)
-    var R3 = 3 * n + 2;  // (4,3)
+    var R1 = 1 * n + 3;  // (2,4)
+    var R2 = 3 * n + 3;  // (4,4)
+    var R3 = 2 * n + 2;  // (3,3)
     function cell(st, i) { return st.cells[i]; }
     return [
       {
@@ -4025,8 +4243,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       {
         from: A, to: R1,
         title: '攻击红格',
-        text: '选中 ' + '(3,5)' + '，攻击相邻红格 ' + '(2,5)' + ' 的 5 兵。8 > 5：红格兵力归零但仍归红方，你剩 3 兵。',
-        hint: '点击 (3,5) → 点击红格 (2,5) → 确认攻击。',
+        text: '选中 ' + '(3,5)' + '，攻击相邻红格 ' + '(2,4)' + ' 的 5 兵。8 > 5：红格兵力归零但仍归红方，你剩 3 兵。',
+        hint: '点击 (3,5) → 点击红格 (2,4) → 确认攻击。',
         check: function (st) {
           return cell(st, R1).owner === 1 && cell(st, R1).troops === 0 &&
             cell(st, A).owner === 0 && cell(st, A).troops === 3;
@@ -4035,8 +4253,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       {
         from: C, to: R1,
         title: '调兵占领 0 兵敌格',
-        text: '红格 ' + '(2,5)' + ' 现在 0 兵。改从首都 ' + '(3,4)' + ' 的 22 兵中调 50%（11 兵）占领它：首都剩 11，新领地驻军 11。',
-        hint: '点击 (3,4) → 点击 (2,5) → 滑条选 50% → 确认调兵占领（1粮）。',
+        text: '红格 ' + '(2,4)' + ' 现在 0 兵。改从首都 ' + '(3,4)' + ' 的 22 兵中调 50%（11 兵）占领它：首都剩 11，新领地驻军 11。',
+        hint: '点击 (3,4) → 点击 (2,4) → 滑条选 50% → 确认调兵占领（1粮）。',
         check: function (st) {
           return cell(st, R1).owner === 0 && cell(st, R1).troops === 11 &&
             cell(st, C).owner === 0 && cell(st, C).troops === 11;
@@ -4045,8 +4263,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       {
         from: A, to: R2,
         title: '同归于尽',
-        text: '选中 ' + '(3,5)' + ' 的 3 兵，攻击红格 ' + '(4,5)' + ' 的 3 兵。3 对 3：双方归零，目标归属不变。',
-        hint: '点击 (3,5) → 点击红格 (4,5) → 确认攻击。',
+        text: '选中 ' + '(3,5)' + ' 的 3 兵，攻击红格 ' + '(4,4)' + ' 的 3 兵。3 对 3：双方归零，目标归属不变。',
+        hint: '点击 (3,5) → 点击红格 (4,4) → 确认攻击。',
         check: function (st) {
           return cell(st, R2).owner === 1 && cell(st, R2).troops === 0 &&
             cell(st, A).owner === 0 && cell(st, A).troops === 0;
@@ -4055,8 +4273,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       {
         from: C, to: R2,
         title: '调兵占领',
-        text: '红格 ' + '(4,5)' + ' 已 0 兵。从首都 ' + '(3,4)' + ' 的 11 兵中调 50%（5 兵）占领它：首都剩 6，新领地驻军 5。',
-        hint: '点击 (3,4) → 点击 (4,5) → 滑条选 50% → 确认调兵占领（1粮）。',
+        text: '红格 ' + '(4,4)' + ' 已 0 兵。从首都 ' + '(3,4)' + ' 的 11 兵中调 50%（5 兵）占领它：首都剩 6，新领地驻军 5。',
+        hint: '点击 (3,4) → 点击 (4,4) → 滑条选 50% → 确认调兵占领（1粮）。',
         check: function (st) {
           return cell(st, R2).owner === 0 && cell(st, R2).troops === 5 &&
             cell(st, C).owner === 0 && cell(st, C).troops === 6;
@@ -4065,8 +4283,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       {
         from: C, to: R3,
         title: '以少打多',
-        text: '选中首都 ' + '(3,4)' + ' 的 6 兵，攻击红格 ' + '(4,3)' + ' 的 30 兵。6 < 30：你的首都归零但仍归你（0 兵不会失败），红方剩 24。',
-        hint: '点击 (3,4) → 点击红格 (4,3) → 确认攻击。',
+        text: '选中首都 ' + '(3,4)' + ' 的 6 兵，攻击红格 ' + '(3,3)' + ' 的 30 兵。6 < 30：你的首都归零但仍归你（0 兵不会失败），红方剩 24。',
+        hint: '点击 (3,4) → 点击红格 (3,3) → 确认攻击。',
         check: function (st) {
           return cell(st, C).owner === 0 && cell(st, C).troops === 0 &&
             cell(st, R3).owner === 1 && cell(st, R3).troops === 24;
@@ -4075,8 +4293,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       {
         from: R2, to: null,
         title: '修建并升级田地',
-        text: '选中 ' + '(4,5)' + '，先花 35 金修建田地，再点“升级到 Lv.2”花 35 金。升级后田地每回合 +2 粮；升级不限次数，本步先升到 Lv.2。',
-        hint: '点击 (4,5) → 修建田地点确认 → 再点升级按钮 → 确认。',
+        text: '选中 ' + '(4,4)' + '，先花 35 金修建田地，再点“升级到 Lv.2”花 35 金。升级后田地每回合 +2 粮；升级不限次数，本步先升到 Lv.2。',
+        hint: '点击 (4,4) → 修建田地点确认 → 再点升级按钮 → 确认。',
         check: function (st) {
           return cell(st, R2).owner === 0 && cell(st, R2).building === 'farm' &&
             (cell(st, R2).level || 1) === 2 && st.gold[0] === 10;
