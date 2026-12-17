@@ -443,7 +443,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
         <button class="pbtn big" id="btn-manual-menu">游戏说明书</button>
       </div>
       <div class="menu-tiles" aria-hidden="true"><i style="background:#4c86e0"></i><i style="background:#e05d55"></i><i style="background:#58b06a"></i><i style="background:#d9ab3f"></i><i style="background:#555f78"></i></div>
-      <div class="menu-foot">全程公开 · 单文件离线 · 约 20–30 分钟一局 · v1.8.1</div>
+      <div class="menu-foot">全程公开 · 单文件离线 · 约 20–30 分钟一局 · v1.9</div>
     </div>
   </section>
 
@@ -491,7 +491,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
         </div>
         <div class="seat-list" id="setup-seats"></div>
         <label class="ai-hunt"><input type="checkbox" id="chk-target-human"><span><b>AI 针对玩家</b>（默认关闭）<br><span class="tiny">开启后，AI 在选目标、斩首与外交上会更倾向针对人类；关闭时地狱 AI 也不会特意针对玩家，只按局势、仇恨与随机权重行动。</span></span></label>
-        <div class="hint" style="margin-top:10px">每名玩家/电脑都可改名并单独设置开局物资倍率（×1 标准；×2 / ×3 只放大开局的粮草与金银，不改变首都兵力、生产与规则）。<br>AI 四档：简单、普通、困难、地狱；每名 AI 开局随机生成九项风格权重与仇恨权重（0.40–1.90），还会随机产生初始仇恨与对部分玩家的成见，同难度打法也会不同。地狱几乎不犹豫，会集火、斩首、保护关键格并把后方大军压到前线；勾选“AI 针对玩家”后，AI 会更倾向针对人类。<br>首都由算法随机分散放置（尽量远离，不再固定四角）；每格随机无主设施带等级与无主守军；可花 70 金银迁都（每局每人仅 1 次）；可建碉堡（防守 1 兵换 2 兵，不可升级）；每回合最多选一个格子升级，但同格可连续升级。<br>外交只存在于电脑之间：人类不能发送或接收；每名 AI 每回合最多向另一名 AI 发 1 条，对方可接受、拒绝或无视。天灾至少每 3 大轮一次，地图越大越频繁，每次 1–3 场。</div>
+        <div class="hint" style="margin-top:10px">每名玩家/电脑都可改名并单独设置开局物资倍率（×1 标准；×2 / ×3 只放大开局的粮草与金银，不改变首都兵力、生产与规则）。<br>AI 四档：简单、普通、困难、地狱；每名 AI 开局随机生成九项风格权重与仇恨权重（0.40–1.90），还会随机产生初始仇恨与对部分玩家的成见，同难度打法也会不同。地狱几乎不犹豫，会集火、斩首、保护关键格并把后方大军压到前线，也会预测对手下回合的进攻、在首都危急时回防或迁都、绕后偷家；勾选“AI 针对玩家”后，AI 会更倾向针对人类。<br>首都由算法随机分散放置（尽量远离，不再固定四角）；每格随机无主设施带等级与无主守军；可花 70 金银迁都（每局每人仅 1 次）；可建碉堡（防守 1 兵换 2 兵，不可升级）；每回合最多选一个格子升级，但同格可连续升级。<br>外交只存在于电脑之间：人类不能发送或接收；每名 AI 每回合最多向另一名 AI 发 1 条，对方可接受、拒绝或无视。天灾至少每 3 大轮一次，地图越大越频繁，每次 1–3 场。</div>
       </div>
       <div class="setup-card setup-start">
         <div class="hint">同屏玩家共享这一块屏幕，所有资源、兵力与建筑公开。开始后随机决定先手。</div>
@@ -550,11 +550,11 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
 <div class="overlay" id="modal-root"><div class="overlay-box" id="modal-box"></div></div>
 <div class="overlay" id="manual-overlay">
   <div class="overlay-box manual-box">
-    <div class="manual-head"><h2>四方领土战 · 说明书</h2><span class="tiny">v1.8.1 · 单文件离线版</span><button class="pbtn small" id="btn-manual-close">关闭</button></div>
+    <div class="manual-head"><h2>四方领土战 · 说明书</h2><span class="tiny">v1.9 · 单文件离线版</span><button class="pbtn small" id="btn-manual-close">关闭</button></div>
     <div class="manual-toc">
       <a href="#m-goal">目标</a><a href="#m-start">开局</a><a href="#m-turn">回合</a><a href="#m-troops">调兵</a><a href="#m-combat">攻击</a><a href="#m-annex">占领</a><a href="#m-isolate">孤立</a><a href="#m-res">资源</a><a href="#m-build">建筑</a><a href="#m-upgrade">升级</a><a href="#m-relocate">迁都</a><a href="#m-death">淘汰</a><a href="#m-control">操作</a><a href="#m-ai">难度</a><a href="#m-diplo">外交</a><a href="#m-disaster">天灾</a><a href="#m-design">自定规则</a><a href="#m-faq">问答</a>
     </div>
-    <div class="manual-note">这是一款 4 人同机、全程公开的回合制领土战。所有玩家共享同一块屏幕与同一份公开情报；没有隐藏手牌、迷雾或随机战斗。每局约 20–30 分钟（地图、难度与打法会改变时长）。v1.8.1：不规则地图可调<b>离散度 0%–100%</b>；<b>地形机制已移除</b>（调遣/攻击/占领各 1 粮、建造按原价）；新增<b>迁都</b>（70 金银，每名玩家每局仅 1 次）与<b>碉堡</b>（防守 1 兵换 2 兵，不可升级）；无主设施按等级可能带<b>无主守军</b>；<b>孤立崩塌</b>继续生效；每回合最多选择<b>一个格子</b>升级、同格不限次数；外交仍为<b>电脑专属</b>；首都随机分散，不再固定四角。</div>
+    <div class="manual-note">这是一款 4 人同机、全程公开的回合制领土战。所有玩家共享同一块屏幕与同一份公开情报；没有隐藏手牌、迷雾或随机战斗。每局约 20–30 分钟（地图、难度与打法会改变时长）。v1.9：AI 专项强化——会预测对手下回合的生产与可调动兵力，首都危急时优先回防或迁都，会绕后、偷家、寻找薄弱突破口，并在正面打不过时保存实力。v1.8.1：不规则地图可调<b>离散度 0%–100%</b>；<b>地形机制已移除</b>（调遣/攻击/占领各 1 粮、建造按原价）；新增<b>迁都</b>（70 金银，每名玩家每局仅 1 次）与<b>碉堡</b>（防守 1 兵换 2 兵，不可升级）；无主设施按等级可能带<b>无主守军</b>；<b>孤立崩塌</b>继续生效；每回合最多选择<b>一个格子</b>升级、同格不限次数；外交仍为<b>电脑专属</b>；首都随机分散，不再固定四角。</div>
 
     <h3 id="m-goal">1. 目标与胜负</h3>
     <p>每位玩家开局只有一座<b>首都</b>和 30 点兵力。目标是<b>占领其他所有玩家的首都</b>。</p>
@@ -695,8 +695,8 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
     <ul>
       <li>四档 AI：<b>简单 / 普通 / 困难 / 地狱</b>。每个座位可独立设置人类或电脑及难度；至少 1 名人类或全电脑观战均可。</li>
       <li>每名 AI 开局随机生成<b>九项风格权重</b>（进攻、扩张、经济、防守、冒险、外交、科技、协同、守信）与<b>仇恨权重</b>（共 10 项，0.40–1.90），并随机带有初始仇恨与对部分玩家的成见；同难度每局打法也不同。</li>
-      <li>AI 读取与人类相同的公开信息（领地、兵力、粮草、金银、建筑与等级、无主守军、外交关系、仇恨、首都位置），没有隐藏兵力或作弊视野。AI 会评估全图威胁，优先终结可占领/可打穿的敌首都，保护己方首都与关键连接格，把后方大军前送，集火、斩首、利用孤立崩塌与碉堡，并遵守每回合只能升级一个格子的限制。</li>
-      <li><b>简单</b>：更犹豫、进攻要求更高兵力差，扩张与升级较少，适合新手。<b>普通</b>：会评估建筑价值、斩首与基础升级、外交。<b>困难</b>：更少犹豫、更会储粮、集火、守关键格、升级和迁都（每局仅 1 次）。<b>地狱</b>：几乎不犹豫，更重视粮草储备、兵力集中、全图终结与高价值目标，最擅长抓住 0 兵首都与孤立机会。</li>
+      <li>AI 读取与人类相同的公开信息（领地、兵力、粮草、金银、建筑与等级、无主守军、外交关系、仇恨、首都位置），没有隐藏兵力或作弊视野。AI 会评估全图威胁，优先终结可占领/可打穿的敌首都，保护己方首都与关键连接格，把后方大军前送，集火、斩首、利用孤立崩塌与碉堡，并遵守每回合只能升级一个格子的限制。AI 还会<b>预测对手下回合可用的粮草、兵营与首都生产</b>：当对手凭现有兵力加下回合生产已经能攻破己方首都时，会立刻调兵回防，守不住则用迁都保存实力；当正面兵力明显不如对手时不硬拼，而是寻找薄弱的敌首都或高价值目标绕后、偷家。</li>
+      <li><b>简单</b>：更犹豫、进攻要求更高兵力差，扩张与升级较少，适合新手。<b>普通</b>：会评估建筑价值、斩首与基础升级、外交。<b>困难</b>：更少犹豫、更会储粮、集火、守关键格、升级和迁都（每局仅 1 次），会偷家与绕后。<b>地狱</b>：几乎不犹豫，更重视粮草储备、兵力集中、全图终结与高价值目标，最擅长抓住 0 兵首都、薄弱首都与孤立机会；首都危急时会果断迁都。AI 对AI 混战的胜负受座位、随机风格与地形局面影响很大，地狱不保证每局获胜。</li>
       <li><b>AI 针对性</b>：设置页“AI 针对玩家”默认关闭。开启后 AI 在目标选择上会更倾向人类玩家（地狱等难度也一样）；关闭时不会特意针对人类，只按局势、仇恨与随机权重行动。此开关只改变目标偏好，不改变规则或资源。</li>
       <li><b>仇恨</b>：AI 会记住被攻击、被占领建筑/首都等事件并累积仇恨；被攻击的目标会获得仇恨加成，首都与高等级建筑损失会加重仇恨；仇恨每回合缓慢衰减。高仇恨会提高对该玩家的攻击优先级，甚至让 AI 打破互不侵犯/合作约定；玩家可通过外交暂时缓和。</li>
       <li><b>随机性</b>：地图形状与离散度、无主设施（类型、等级、守军）、首都位置、先手、AI 风格/仇恨/成见、AI 外交是否被接受、天灾的类型/目标/时点/场次。战斗、生产、建造、升级本身没有随机数。</li>
@@ -736,7 +736,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
       <li><b>地图与离散度</b>：矩形宽高 5–15；不规则格子数 20–200，轮廓始终 4 连通；离散度 0–100% 决定紧凑或分散程度，不会破坏连通性。首都尽量分散，不再四角。</li>
       <li><b>开局资源</b>：3 粮/40 金 × 每座位倍率（1–3 倍）；先手开局立即生产一次；AI 与人类完全同规则、同信息。</li>
       <li><b>回合与资源</b>：行动无上限、无维护费、无资源上限、无撤销；天灾在回合开始生产后结算。</li>
-      <li><b>AI 与随机性</b>：AI 风格与仇恨权重开局随机（每项 0.40–1.90，共 10 项）；AI 每回合最多发一条外交；外交仅 AI 参与；AI 全部使用公开信息，不获得额外资源或隐藏信息。天灾、地图、无主设施、首都位置、AI 权重与外交判定带来随机性，战斗与生产没有随机数。</li>
+      <li><b>AI 与随机性</b>：AI 风格与仇恨权重开局随机（每项 0.40–1.90，共 10 项）；AI 每回合最多发一条外交；外交仅 AI 参与；AI 全部使用公开信息，不获得额外资源或隐藏信息；其临场判断（例如预测对手下回合可投入的兵力）只基于当前公开盘面与规则推演，不读取未公开数据。天灾、地图、无主设施、首都位置、AI 权重与外交判定带来随机性，战斗与生产没有随机数。</li>
     </ul>
 
     <h3 id="m-faq">17. 常见问题</h3>
@@ -780,7 +780,7 @@ var GameCore = (function () {
   'use strict';
 
   var CONFIG = {
-    version: '1.8.1',
+    version: '1.9.0',
     sizes: [7, 9, 11],
     defaultSize: 9,
     defaultWidth: 9,
@@ -1988,7 +1988,7 @@ var GameCore = (function () {
   }
 
 
-  function aiChooseAction(state, seat, level, rng, memo) {
+  function aiChooseActionInner(state, seat, level, rng, memo) {
     if (!state || state.phase !== 'playing' || state.currentSeat !== seat) return null;
     var cfg = AI_CFG[level] || AI_CFG.normal;
     var random = rng || Math.random;
@@ -2020,20 +2020,35 @@ var GameCore = (function () {
     var weakest = stats.length ? stats[stats.length - 1].seat : null;
     var myStat = null;
     for (var st0 = 0; st0 < stats.length; st0++) if (stats[st0].seat === me) myStat = stats[st0];
+    var myPower = myStat ? myStat.power : (troopTotal(state, me) + own.length * 4);
+    var powerOf = [0, 0, 0, 0];
+    for (var pw0 = 0; pw0 < stats.length; pw0++) powerOf[stats[pw0].seat] = stats[pw0].power;
     var targetCap = -1, targetOwner = -1, bestCapD = 1e9;
     if (capIdx >= 0) {
       for (var tc0 = 0; tc0 < 4; tc0++) {
-        if (tc0 === me || !state.players[tc0].alive || state.players[tc0].capital < 0) continue;
-        var cd = distCheb(state, capIdx, state.players[tc0].capital);
-        var capTroops = state.cells[state.players[tc0].capital].troops;
-        var capScore = cd + capTroops * 0.05;
+        if (tc0 === me || !state.players[tc0].alive) continue;
+        var tcCap = state.players[tc0].capital;
+        if (tcCap < 0) continue;
+        var tcCell = state.cells[tcCap];
+        var tcDistMap = computeDistTo(state, tcCap);
+        var tcNear = 99;
+        for (var tq = 0; tq < own.length; tq++) if (tcDistMap[own[tq]] < tcNear) tcNear = tcDistMap[own[tq]];
+        var tcTroops = tcCell.troops;
+        var tcDef = tcTroops + adjacentOwnerForce(tcCap, tc0) * 0.25 + (tcCell.building === 'bunker' ? tcTroops : 0);
+        /* 目标首都评分：离我方越近、守军越少越优先；薄弱的敌首都就是“偷家”目标。 */
+        var capScore = tcNear * 0.85 + tcDef * 0.12;
+        if (tcTroops <= 10) capScore -= 3.5;
+        if (tcDef <= Math.max(12, myPower * 0.10)) capScore -= 3;
         if (humanBias && state.players[tc0].kind === 'human') capScore -= humanBias * 0.5;
         if (cfg.grudgeMult) capScore -= (grudgeOf(state, me, tc0) || 0) * (style.grudge || 1) * 0.06;
         if (cfg.targetWeakest && tc0 === weakest) capScore -= 4;
-        if (capScore < bestCapD) { bestCapD = capScore; targetCap = state.players[tc0].capital; targetOwner = tc0; }
+        if (capScore < bestCapD) { bestCapD = capScore; targetCap = tcCap; targetOwner = tc0; }
       }
     }
     var capDist = computeDistTo(state, targetCap);
+    var targetCapCell = targetCap >= 0 ? state.cells[targetCap] : null;
+    /* 目标首都很薄时，全队围绕“偷家”加速推进：更愿意沿最短路径接近它、绕开正面。 */
+    var raidScale = targetCapCell && (targetCapCell.troops + adjacentOwnerForce(targetCap, targetOwner || 0)) <= Math.max(12, myPower * 0.11) ? 1.6 : 1.0;
     function seenAction(a) { return seen.has(actionSignature(a)); }
     function choose(list) {
       var bestA = null, bestS = -Infinity;
@@ -2124,6 +2139,136 @@ var GameCore = (function () {
       }
       return { troops: total, count: count };
     }
+    /* 预判对手下一步：对手每个回合开始会先完成一次生产，再用粮草调兵/攻击/占领。
+       这里估算某个敌人在其下一个回合最多能向 anchor 汇聚多少兵力：先花 1 粮
+       把相邻己方格子的兵调进 anchor，再花 1 粮攻击、1 粮占领。只用公开信息。 */
+    function nextFoodOf(o) {
+      var inc = incomeInfo(state, o);
+      return (state.food[o] || 0) + ((inc && inc.food) || 0);
+    }
+    function adjacentOwnerForce(idx, owner) {
+      var nb = neighbors(state, idx), total = 0;
+      for (var q = 0; q < nb.length; q++) {
+        var c = state.cells[nb[q]];
+        if (c.owner === owner) total += c.troops;
+      }
+      return total;
+    }
+    function adjacentOwnerCount(idx, owner) {
+      var nb = neighbors(state, idx), count = 0;
+      for (var q = 0; q < nb.length; q++) if (state.cells[nb[q]].owner === owner) count++;
+      return count;
+    }
+    /* 该格在 owner 的下个回合开始生产后会有多少兵（兵营/首都）。预测敌方进攻时要把这笔增援算进去。 */
+    function nextProduceAt(idx, owner) {
+      var c = state.cells[idx];
+      if (!c || c.owner !== owner || !c.building) return 0;
+      if (c.building === 'barracks') return buildingOutput('barracks', c.level || 1).troops || 0;
+      if (c.building === 'capital') return buildingOutput('capital', 1).troops || 0;
+      return 0;
+    }
+    function donorForceInto(anchor, owner, excluded, maxCount, targetIdx) {
+      if (maxCount <= 0) return 0;
+      var arr = [], nb = neighbors(state, anchor);
+      for (var q = 0; q < nb.length; q++) {
+        var d = nb[q];
+        if (d === anchor || d === excluded || d === targetIdx) continue;
+        var c = state.cells[d];
+        if (c.owner === owner && c.troops >= 1) arr.push(c.troops + nextProduceAt(d, owner));
+      }
+      arr.sort(function (a, b) { return b - a; });
+      var sum = 0, take = Math.min(maxCount, arr.length);
+      for (var i = 0; i < take; i++) sum += arr[i];
+      return sum;
+    }
+    function enemyCaptureInfo(idx, o, excluded) {
+      var target = state.cells[idx];
+      if (!target || target.owner !== me) return { can: false, force: 0 };
+      var f = nextFoodOf(o);
+      if (f < 1) return { can: false, force: 0 };
+      var T = target.troops || 0;
+      var dm = target.building === 'bunker' ? 2 : 1;
+      var nb = neighbors(state, idx), maxForce = 0;
+      for (var q = 0; q < nb.length; q++) {
+        var n = nb[q];
+        if (n === excluded) continue;
+        var c = state.cells[n];
+        if (c.owner !== o) continue;
+        /* 对手下回合先生产再行动：相邻兵营会多出 10/20/30 兵，首都多 5 兵。 */
+        var ct = c.troops + nextProduceAt(n, o);
+        if (T === 0) {
+          /* 目标无兵：相邻敌军可 1 粮直接占领；若该格也无兵，则先调 1 次兵进格再占领（共 2 粮）。 */
+          if (ct >= 1) { if (ct > maxForce) maxForce = ct; }
+          else if (f >= 2) {
+            var df = donorForceInto(n, o, excluded, f - 1, idx);
+            if (df > maxForce) maxForce = df;
+          }
+        } else {
+          /* 目标有兵：需 1 粮攻击 + 1 粮占领；剩余粮草先调兵进攻击格。 */
+          if (f < 2) continue;
+          var force = ct + donorForceInto(n, o, excluded, f - 2, idx);
+          if (force > maxForce) maxForce = force;
+        }
+      }
+      var can = T === 0 ? maxForce >= 1 : maxForce > T * dm;
+      return { can: can, force: maxForce };
+    }
+    function capitalLethalInfo(excluded) {
+      if (capIdx < 0 || !state.cells[capIdx] || state.cells[capIdx].owner !== me) return null;
+      var worst = null;
+      for (var step = 1; step < 4; step++) {
+        var o = (me + step) % 4;
+        if (o === me || !state.players[o].alive) continue;
+        var info = enemyCaptureInfo(capIdx, o, excluded);
+        if (info.can && (!worst || info.force > worst.force)) worst = { seat: o, force: info.force };
+      }
+      return worst;
+    }
+    function capitalPressure() {
+      if (capIdx < 0 || !state.cells[capIdx] || state.cells[capIdx].owner !== me) return 0;
+      var force = 0;
+      for (var step = 1; step < 4; step++) {
+        var o = (me + step) % 4;
+        if (o === me || !state.players[o].alive) continue;
+        var info = enemyCaptureInfo(capIdx, o, -1);
+        if (info.force > force) force = info.force;
+      }
+      return force;
+    }
+    /* 迁都目的地：不能在敌格相邻处，也不能是敌人下回合能顺手拿下的格；优先远离敌人、有驻军的己方格。 */
+    function relocateCandidates() {
+      var out = [];
+      for (var q = 0; q < own.length; q++) {
+        var rc = own[q];
+        if (rc === capIdx) continue;
+        if (enemyDist[rc] < 2) continue;
+        if (adjacentEnemyTroops(rc).count > 0) continue;
+        var danger = false;
+        for (var step = 1; step < 4; step++) {
+          var o = (me + step) % 4;
+          if (o === me || !state.players[o].alive) continue;
+          if (enemyCaptureInfo(rc, o, -1).can) { danger = true; break; }
+        }
+        if (danger) continue;
+        var rcell = state.cells[rc];
+        var rs = Math.min(enemyDist[rc], 6) * 7 + Math.min(12, rcell.troops * 0.12) - buildingValue(rc) * 1.2;
+        out.push({ cell: rc, score: rs });
+      }
+      return out;
+    }
+    /* 攻击/占领某个敌格后，对己方首都与关键格的间接保护价值。 */
+    function defenseValueAt(idx) {
+      var nb = neighbors(state, idx), v = 0;
+      for (var q = 0; q < nb.length; q++) {
+        var u = nb[q], c = state.cells[u];
+        if (c.owner !== me) continue;
+        if (u === capIdx) v += 22;
+        else if (c.building) v += 6 + buildingValue(u) * 1.2;
+        else if (bridgeOf(u)) v += 7;
+        else if (c.troops === 0 && enemyDist[u] <= 1) v += 4;
+      }
+      return v;
+    }
     function ownerAdjacent(t) {
       for (var q = 0; q < own.length; q++) {
         var n = neighbors(state, own[q]);
@@ -2200,6 +2345,40 @@ var GameCore = (function () {
       if (capAtk) return capAtk;
     }
 
+    /* 0a. 首都危急预测：如果对手在其下个回合（含生产后的粮草、先调兵再攻击再占领）
+       已经能拿下我的首都，就立即回防；能用相邻兵力守住就补兵，守不住就用本局唯一的迁都机会搬家。
+       这一步与 0 终结优先同级：能立刻反杀敌首都的走法已经在上面返回。 */
+    var capLethal = capitalLethalInfo(-1);
+    if (capLethal && capIdx >= 0 && state.cells[capIdx] && state.cells[capIdx].owner === me) {
+      var emer = [];
+      var emerCap = state.cells[capIdx];
+      var emerNeed = Math.max(0, capLethal.force + 2 - emerCap.troops);
+      var emerAdjTotal = 0, emerNb = neighbors(state, capIdx);
+      for (var em0 = 0; em0 < emerNb.length; em0++) {
+        var emSrc0 = state.cells[emerNb[em0]];
+        if (emSrc0.owner === me && emSrc0.troops > 0) emerAdjTotal += emSrc0.troops;
+      }
+      var emerFull = emerNeed <= 0 || emerAdjTotal >= emerNeed;
+      if (emerNeed > 0 && food >= 1) {
+        for (var em1 = 0; em1 < emerNb.length; em1++) {
+          var emFrom = emerNb[em1], emSrc = state.cells[emFrom];
+          if (emSrc.owner !== me || emSrc.troops < 1) continue;
+          var emPct = Math.min(100, Math.max(1, Math.ceil(emerNeed * 100 / emSrc.troops)));
+          if (Math.floor(emSrc.troops * emPct / 100) < 1) continue;
+          var emScore = 9860 + (emerFull ? 20 : 0) - emPct * 0.03 + style.defense * 2;
+          emer.push({ type: 'dispatch', seat: me, from: emFrom, to: capIdx, pct: emPct, score: emScore });
+        }
+      }
+      if (cfg.relocate && !state.players[me].relocateUsed && gold >= (CONFIG.relocateCost || 70)) {
+        var emRels = relocateCandidates();
+        for (var em2 = 0; em2 < emRels.length; em2++) {
+          emer.push({ type: 'relocate', seat: me, cell: emRels[em2].cell, score: (emerFull ? 9720 : 9900) + emRels[em2].score * 0.05 });
+        }
+      }
+      var emerMove = choose(emer);
+      if (emerMove) return emerMove;
+    }
+
     /* 0b. 外交：只在电脑之间进行，每回合最多一条；消息只对收发双方可见，人类看不到也发不了。 */
     if (state.diplo && state.diplo.sentTurn[seat] !== state.turnSeq && random() < (cfg.diploChance || 0)) {
       var diplos = [];
@@ -2266,17 +2445,12 @@ var GameCore = (function () {
     }
     /* 0d. 迁都：困难/地狱在首都即将被攻破时，把首都迁到安全的己方格，保留有生力量。 */
     if (cfg.relocate && !state.players[me].relocateUsed && state.gold[me] >= (CONFIG.relocateCost || 70) && capIdx >= 0 && state.cells[capIdx] && state.cells[capIdx].owner === me) {
-      var relThreat = adjacentEnemyTroops(capIdx);
+      var relPressure = capitalPressure();
       var relCap = state.cells[capIdx];
-      if (relThreat.count > 0 && relThreat.troops > relCap.troops + 2 && relThreat.troops >= 4) {
-        var rels = [], relCost = CONFIG.relocateCost || 70;
-        for (var rl1 = 0; rl1 < own.length; rl1++) {
-          var rcIdx = own[rl1];
-          if (rcIdx === capIdx) continue;
-          if (enemyDist[rcIdx] <= 1) continue;
-          var rcell = state.cells[rcIdx];
-          var rscore = Math.min(enemyDist[rcIdx], 4) * 3 + (rcell.troops > 0 ? 2 : 0) - (rcell.building ? 4 : 0) + style.defense * 1.5;
-          rels.push({ type: 'relocate', seat: me, cell: rcIdx, score: rscore });
+      if (relPressure > relCap.troops + 2 && relPressure >= 4) {
+        var rels = relocateCandidates();
+        for (var rl1 = 0; rl1 < rels.length; rl1++) {
+          rels[rl1] = { type: 'relocate', seat: me, cell: rels[rl1].cell, score: 45 + rels[rl1].score + style.defense * 1.5 };
         }
         var relMove = choose(rels);
         if (relMove) return relMove;
@@ -2285,8 +2459,9 @@ var GameCore = (function () {
     if (cfg.defend && capIdx >= 0 && state.cells[capIdx] && state.cells[capIdx].owner === me && food >= 1) {
       var capCell = state.cells[capIdx];
       threat = adjacentEnemyTroops(capIdx);
-      var desired = Math.max(cfg.capGuard || 0, threat.troops * 1.35, threat.count > 0 ? 8 : 4);
-      if (capCell.troops < desired && threat.count > 0) {
+      var capPress = capitalPressure();
+      var desired = Math.max(cfg.capGuard || 0, capPress * 1.3 + 2, threat.count > 0 ? 8 : 4);
+      if (capCell.troops < desired && (threat.count > 0 || capPress > 0)) {
         var guardNeed = desired - capCell.troops;
         var guards = [];
         var guardCost = targetFoodCost(state, capIdx);
@@ -2300,7 +2475,7 @@ var GameCore = (function () {
           var gMoved = Math.floor(gSrc.troops * gPct / 100);
           if (gMoved < 1) continue;
           if (gPct >= 100 && gFrom !== capIdx && enemyDist[gFrom] <= 1 && gSrc.troops > 2 && threat.troops < 3) continue;
-          var gScore = 60 + (gPct >= 100 ? 8 : 0) + (capCell.troops === 0 ? 15 : 0) + style.defense * 4;
+          var gScore = 60 + (gPct >= 100 ? 8 : 0) + (capCell.troops === 0 ? 15 : 0) + style.defense * 4 + Math.min(12, capPress * 0.2);
           guards.push({ type: 'dispatch', seat: me, from: gFrom, to: capIdx, pct: gPct, score: gScore });
         }
         var guard = choose(guards);
@@ -2332,6 +2507,7 @@ var GameCore = (function () {
           scoreEA += dEA.owner === leader ? 5 : 0;
           scoreEA += prio[dEA.owner] || 0;
           scoreEA += isoBonus(isoEstimate(toEA, dEA.owner));
+          scoreEA += (capDist[fromEA] - capDist[toEA]) * 2.2 * raidScale + defenseValueAt(toEA) * 0.5;
           early.push({ type: 'annex', seat: me, from: fromEA, to: toEA, pct: pctEA, score: scoreEA });
         }
       }
@@ -2374,8 +2550,15 @@ var GameCore = (function () {
           if (cfg.eff && surplusA > 24) score -= (surplusA - 24) * 0.08;
           if (isCap) score += cfg.targetCapital ? 42 : 7;
           if (toA === targetCap) score += 25;
+          /* 向目标首都推进（偷家路线）与解除对我方关键格的威胁。 */
+          score += (capDist[fromA] - capDist[toA]) * 2.2 * raidScale;
+          score += defenseValueAt(toA) * 0.6;
           score -= avoidA ? (cfg.diploRespect || 20) : 0;
           if (!isNeutralA) {
+            var suppCntA = adjacentOwnerCount(toA, dst.owner);
+            var weakA = (dst.troops * defMultA <= 4 ? 3 : 0) + (suppCntA <= 1 ? 4 : 0) + (suppCntA >= 3 && dst.troops * defMultA > 12 ? -3 : 0);
+            score += weakA;
+            if ((powerOf[dst.owner] || 0) > myPower * 1.3 && !isCap) score -= 4;
             if (dst.owner === leader) score += 7;
             if (dst.owner === weakest) score += 3;
             if (dst.owner === focusTarget) score += 8;
@@ -2385,6 +2568,18 @@ var GameCore = (function () {
             /* 无主守军没有主人，清空后还要再花 1 粮调兵进入；只给中等优先级，避免为无关空格浪费粮草。 */
             score += 5 + style.aggression * 1.5;
           }
+          /* 别把出发格抽空后让旁边更强的敌人顺手吃掉：胜利后若留守兵力会被邻敌击穿则扣分。 */
+          var leftA = Math.max(1, src.troops - effDstA);
+          var srcDmA = src.building === 'bunker' ? 2 : 1;
+          var exposeA = 0, nbSA = neighbors(state, fromA);
+          for (var sxA = 0; sxA < nbSA.length; sxA++) {
+            var sxIdx = nbSA[sxA];
+            if (sxIdx === toA) continue;
+            var sxc = state.cells[sxIdx];
+            if (sxc.owner !== null && sxc.owner !== me && sxc.troops > leftA * srcDmA + 1) exposeA = Math.max(exposeA, sxc.troops - leftA * srcDmA);
+          }
+          if (exposeA > 0) score -= (src.building || bridgeOf(fromA) ? 12 : 6) + Math.min(8, exposeA * 0.06);
+          if (surplusA <= 2 && !isCap) score -= 2.5;
           if (food >= 2) score += 3;
           if (surplusA < 3 && enemyDist[fromA] <= 1) score -= 4;
           if (src.owner === me && fromA === capIdx && threat.count > 0) score -= 8;
@@ -2461,6 +2656,7 @@ var GameCore = (function () {
           if (dN.owner === weakest) scoreN += 2;
           scoreN += prio[dN.owner] || 0;
           if (!isCapN) scoreN += isoBonus(isoEstimate(toN, dN.owner));
+          scoreN += (capDist[fromN] - capDist[toN]) * 2.2 * raidScale + defenseValueAt(toN) * 0.5;
           if (pctN >= 100 && enemyDist[fromN] <= 1 && srcN.troops > 4) scoreN -= 3;
           annexes.push({ type: 'annex', seat: me, from: fromN, to: toN, pct: pctN, score: scoreN });
         }
@@ -2526,11 +2722,14 @@ var GameCore = (function () {
         }
         var kdMaxE = 0;
         var kdNb = neighbors(state, kdIdx);
-        for (var kd2 = 0; kd2 < kdNb.length; kd2++) {
-          var kdN = state.cells[kdNb[kd2]];
-          if (kdN.owner !== null && kdN.owner !== me && kdN.troops > kdMaxE) kdMaxE = kdN.troops;
+        for (var kdE = 0; kdE < 4; kdE++) {
+          if (kdE === me || !state.players[kdE] || !state.players[kdE].alive) continue;
+          var kdInfo = enemyCaptureInfo(kdIdx, kdE, -1);
+          if (kdInfo.can && kdInfo.force > kdMaxE) kdMaxE = kdInfo.force;
         }
-        var kdDesired = Math.max(kdCell.building ? 6 : 4, kdBridge ? 2 : 0, Math.ceil(kdMaxE * 1.15) + 1);
+        if (kdMaxE < 1) continue;
+        var kdDm = kdCell.building === 'bunker' ? 2 : 1;
+        var kdDesired = Math.max(kdCell.building ? 6 : 4, kdBridge ? 2 : 0, Math.ceil((kdMaxE + 2) / kdDm));
         if (kdCell.troops >= kdDesired) continue;
         var kdNeed = kdDesired - kdCell.troops;
         for (var kd3 = 0; kd3 < kdNb.length; kd3++) {
@@ -2677,7 +2876,7 @@ var GameCore = (function () {
           var ed = enemyDist[toE];
           var scoreE = 3 + buildingValue(toE) * 2 + Math.max(0, 8 - Math.min(ed, 8)) * 0.5 + style.expansion * 2 + style.risk * 1.4;
           if (costE > 1) scoreE -= 2;
-          scoreE += Math.max(0, 12 - capDist[toE]) * 1.2 + (capDist[fromE] - capDist[toE]) * 2.5;
+          scoreE += Math.max(0, 12 - capDist[toE]) * 1.2 + (capDist[fromE] - capDist[toE]) * 2.2 * raidScale;
           if (dstE.building) scoreE += 5;
           var chosenPct = -1;
           for (var e3 = 0; e3 < cfg.expandPcts.length; e3++) {
@@ -2716,11 +2915,12 @@ var GameCore = (function () {
           if (dstM.owner === null && dstM.troops > 0) continue;
           var d1 = enemyDist[toM];
           var capGainM = capDist[fromM] - capDist[toM];
-          if (!(d1 < d0 || (d1 === d0 && capGainM > 0))) continue;
+          /* 不只看“离最近敌人更近”：沿偷家路线取得进展的横向/绕后移动也算前进；必要时可暂时远离主战线一路向敌首都侧翼集结。 */
+          if (!(d1 < d0 || (d1 === d0 && capGainM > 0) || (d1 === d0 + 1 && capGainM >= 2 && dstM.owner === me && d0 >= 2))) continue;
           var costM = targetFoodCost(state, toM);
           if (food < costM) continue;
           var bigRearM = !isBarM && d0 >= 2 && srcM.troops >= (cfg.marchMinBig || 9999);
-          var pctM = (bigRearM || (isBarM && d0 >= 2)) ? 99 : cfg.marchPct;
+          var pctM = (bigRearM || isBarM) ? 99 : cfg.marchPct;
           var movedM = Math.floor(srcM.troops * pctM / 100);
           if (movedM < 1) continue;
           if (!isBarM && movedM >= srcM.troops && d0 <= 2) continue;
@@ -2728,7 +2928,7 @@ var GameCore = (function () {
           var scoreM = (d0 - d1) * 6 + Math.min(movedM, 25) * 0.3 + style.focus * 2;
           if (bigRearM) scoreM += 10 + Math.min(30, srcM.troops * 0.02) + Math.min(12, (d0 - 1) * 1.2);
           if (costM > 1) scoreM -= 2;
-          scoreM += capGainM * 5;
+          scoreM += capGainM * 5 * raidScale;
           if (dstM.owner === me) scoreM += 1; else scoreM -= 2;
           if (dstM.building) scoreM += 2;
           if (isBarM) scoreM += 3;
@@ -2799,6 +2999,49 @@ var GameCore = (function () {
       }
       var lx = choose(last);
       if (lx) return lx;
+    }
+    return null;
+  }
+
+  /* Capital guard: reject candidate actions that would leave the capital below max(4, adjacent enemy threat + 2). Attacks/annex on an enemy capital are always allowed. */
+  function drainsCapitalUnsafe(state, seat, act) {
+    if (!act) return false;
+    if (act.type !== 'dispatch' && act.type !== 'annex' && act.type !== 'attack') return false;
+    var capIdx = state.players[seat].capital;
+    if (capIdx < 0 || act.from !== capIdx) return false;
+    var target = state.cells[act.to];
+    if (target && target.owner !== null && target.owner !== seat && state.players[target.owner] && state.players[target.owner].capital === act.to) return false;
+    var troops = state.cells[capIdx].troops || 0;
+    var remain;
+    if (act.type === 'attack') {
+      var pv = previewAttack(state, capIdx, act.to);
+      if (!pv || !pv.ok) return false;
+      remain = pv.attackerLeft;
+    } else {
+      var moved = Math.floor(troops * (act.pct == null ? 50 : act.pct) / 100);
+      remain = troops - moved;
+    }
+    var threat = 0, nb = neighbors(state, capIdx);
+    for (var i = 0; i < nb.length; i++) {
+      var c = state.cells[nb[i]];
+      if (c.owner !== null && c.owner !== seat) {
+        var extra = 0;
+        if (c.building === 'barracks') extra = buildingOutput('barracks', c.level || 1).troops || 0;
+        else if (c.building === 'capital') extra = buildingOutput('capital', 1).troops || 0;
+        threat += (c.troops || 0) + extra;
+      }
+    }
+    var floorNeed = Math.max(4, threat + 2);
+    return remain < floorNeed;
+  }
+
+  function aiChooseAction(state, seat, level, rng, memo) {
+    var seen = memo || new Set();
+    for (var tries = 0; tries < 16; tries++) {
+      var act = aiChooseActionInner(state, seat, level, rng, seen);
+      if (!act) return null;
+      if (!drainsCapitalUnsafe(state, seat, act)) return act;
+      seen.add(actionSignature(act));
     }
     return null;
   }
