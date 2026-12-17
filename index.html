@@ -443,7 +443,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
         <button class="pbtn big" id="btn-manual-menu">游戏说明书</button>
       </div>
       <div class="menu-tiles" aria-hidden="true"><i style="background:#4c86e0"></i><i style="background:#e05d55"></i><i style="background:#58b06a"></i><i style="background:#d9ab3f"></i><i style="background:#555f78"></i></div>
-      <div class="menu-foot">全程公开 · 单文件离线 · 约 20–30 分钟一局 · v1.9</div>
+      <div class="menu-foot">全程公开 · 单文件离线 · 约 20–30 分钟一局 · v1.9.2</div>
     </div>
   </section>
 
@@ -475,9 +475,9 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
             <label class="map-field">格子数 <input class="map-input" id="setup-cells" type="number" min="20" max="200" step="1" value="80" inputmode="numeric"></label>
             <span class="hint small">可自定义 20–200 格</span>
           </div>
-          <div class="hint small" style="margin-top:8px">每局都重新生成一个连通的不规则形状：不会断开、不会出现孤立格；尺寸越大越可能有复杂轮廓。</div>
+          <div class="hint small" style="margin-top:8px">每局都重新生成一个 4 邻接连通的不规则形状：不会断开；尺寸、位置和留白都随机，不强制贴边（可能挨着边缘，也可能悬在地图中部）；格子数越大越可能有复杂轮廓。</div>
           <div class="disp-row"><span class="tiny">离散度</span><input type="range" id="setup-dispersion" min="0" max="100" step="5" value="50" aria-label="不规则地图离散度"><b class="disp-val" id="setup-dispersion-val">50%</b></div>
-          <div class="hint small" style="margin-top:6px">离散度 0% 最紧凑（接近方形）；100% 最分散（拉长、枝杈多）。无论离散度多少，地图始终连成一片，不会断开。</div>
+          <div class="hint small" style="margin-top:6px">离散度 0% 最紧凑（接近方形）；100% 最分散（拉长、枝杈多）。无论离散度多少，地图始终连成一片，不会断开；四边留白各自随机 0–3 格。</div>
         </div>
         <div class="hint" id="size-hint" style="margin-top:10px"></div>
       </div>
@@ -550,11 +550,11 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
 <div class="overlay" id="modal-root"><div class="overlay-box" id="modal-box"></div></div>
 <div class="overlay" id="manual-overlay">
   <div class="overlay-box manual-box">
-    <div class="manual-head"><h2>四方领土战 · 说明书</h2><span class="tiny">v1.9 · 单文件离线版</span><button class="pbtn small" id="btn-manual-close">关闭</button></div>
+    <div class="manual-head"><h2>四方领土战 · 说明书</h2><span class="tiny">v1.9.2 · 单文件离线版</span><button class="pbtn small" id="btn-manual-close">关闭</button></div>
     <div class="manual-toc">
       <a href="#m-goal">目标</a><a href="#m-start">开局</a><a href="#m-turn">回合</a><a href="#m-troops">调兵</a><a href="#m-combat">攻击</a><a href="#m-annex">占领</a><a href="#m-isolate">孤立</a><a href="#m-res">资源</a><a href="#m-build">建筑</a><a href="#m-upgrade">升级</a><a href="#m-relocate">迁都</a><a href="#m-death">淘汰</a><a href="#m-control">操作</a><a href="#m-ai">难度</a><a href="#m-diplo">外交</a><a href="#m-disaster">天灾</a><a href="#m-design">自定规则</a><a href="#m-faq">问答</a>
     </div>
-    <div class="manual-note">这是一款 4 人同机、全程公开的回合制领土战。所有玩家共享同一块屏幕与同一份公开情报；没有隐藏手牌、迷雾或随机战斗。每局约 20–30 分钟（地图、难度与打法会改变时长）。v1.9：AI 专项强化——会预测对手下回合的生产与可调动兵力，首都危急时优先回防或迁都，会绕后、偷家、寻找薄弱突破口，并在正面打不过时保存实力。v1.8.1：不规则地图可调<b>离散度 0%–100%</b>；<b>地形机制已移除</b>（调遣/攻击/占领各 1 粮、建造按原价）；新增<b>迁都</b>（70 金银，每名玩家每局仅 1 次）与<b>碉堡</b>（防守 1 兵换 2 兵，不可升级）；无主设施按等级可能带<b>无主守军</b>；<b>孤立崩塌</b>继续生效；每回合最多选择<b>一个格子</b>升级、同格不限次数；外交仍为<b>电脑专属</b>；首都随机分散，不再固定四角。</div>
+    <div class="manual-note">这是一款 4 人同机、全程公开的回合制领土战。所有玩家共享同一块屏幕与同一份公开情报；没有隐藏手牌、迷雾或随机战斗。每局约 20–30 分钟（地图、难度与打法会改变时长）。v1.9.2：AI 建造前会先推演对手下回合能否拿下该格，拿得下的格不建；经济建筑不放在前线，兵营不贴脸，碉堡也必须有人守；已有的受威胁建筑会优先补兵保护。v1.9.1：不规则地图改为每局随机尺寸、位置与留白，不再强制贴边（可能贴着边缘，也可能悬在地图中部），形状与连通性仍保证。v1.9：AI 专项强化——会预测对手下回合的生产与可调动兵力，首都危急时优先回防或迁都，会绕后、偷家、寻找薄弱突破口，并在正面打不过时保存实力。v1.8.1：不规则地图可调<b>离散度 0%–100%</b>；<b>地形机制已移除</b>（调遣/攻击/占领各 1 粮、建造按原价）；新增<b>迁都</b>（70 金银，每名玩家每局仅 1 次）与<b>碉堡</b>（防守 1 兵换 2 兵，不可升级）；无主设施按等级可能带<b>无主守军</b>；<b>孤立崩塌</b>继续生效；每回合最多选择<b>一个格子</b>升级、同格不限次数；外交仍为<b>电脑专属</b>；首都随机分散，不再固定四角。</div>
 
     <h3 id="m-goal">1. 目标与胜负</h3>
     <p>每位玩家开局只有一座<b>首都</b>和 30 点兵力。目标是<b>占领其他所有玩家的首都</b>。</p>
@@ -569,7 +569,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
       <li><b>改名</b>：设置页每个座位都有名称输入框，最多 8 个字符；留空恢复默认颜色名（蓝方/红方/绿方/黄方）。颜色与座位固定，名称只用于显示。</li>
       <li><b>初始物资增强</b>：每个座位可单独设 ×1（标准）、×2、×3（最高）。倍率只乘开局库存：<b>3×倍率 粮草、40×倍率 金银</b>；不改变首都 30 兵、生产、造价或规则。</li>
       <li><b>矩形地图</b>：宽、高均可自定义，每边 5–15 格，默认 9×9。快捷预设：7×7（快速，约 12–18 分钟）、9×9（标准，约 20–30 分钟）、11×11（大战，约 30–40 分钟）；长条地图也可。</li>
-      <li><b>不规则地图</b>：选择“不规则地图（随机连通）”，指定格子数（20–200，默认 80）与<b>离散度 0%–100%</b>（默认 50%）。系统从一格出发向外生长出指定数量的连通格子：离散度低则更紧凑、接近方形；离散度高则更分散、拉长、枝杈更多。无论离散度多少，有效格始终四方向连通，不会断开。轮廓外的空白格不属于任何玩家，不能通行、攻击、建造，也不会显示建筑。</li>
+      <li><b>不规则地图</b>：选择“不规则地图（随机连通）”，指定格子数（20–200，默认 80）与<b>离散度 0%–100%</b>（默认 50%）。系统从随机一格出发，在更大的虚拟画布上生长出指定数量的 4 连通格子，再裁出形状并随机决定它在最终地图中的位置与四边留白（每边 0–3 格）：因此每局的地图尺寸、轮廓和摆放位置都不同，可能贴着边缘，也可能整块悬在地图中部。离散度低则更紧凑、接近方形；离散度高则更分散、拉长、枝杈更多。无论离散度多少，有效格始终四方向连通，不会断开；地图最大 15×15，格子数接近上限时留白会变小、可能贴边。轮廓外的空白格不属于任何玩家，不能通行、攻击、建造，也不会显示建筑。</li>
       <li><b>首都</b>：首都不再固定四角。系统随机选第一座，之后尽量选取离最近首都最远的可通行格，使四座首都尽量互相远离且每局位置不同；随机分配给四个座位。首都初始 30 兵。</li>
       <li><b>无主设施</b>：地图开局随机生成无主建筑，数量约每 40 个有效格 1 个，最多 8 个（面积不足 40 格时为 0；7×7 为 1 个，9×9 为 2 个，11×11 为 3 个）。类型在田地、兵营、矿场中随机；初始等级 Lv.1 40%、Lv.2 35%、Lv.3 25%。无主设施不生产，必须先派兵进入占领，之后归你所有；也可以先攻破无主守军再派兵进入。</li>
       <li><b>无主守军</b>：Lv.1 无主设施没有守军；Lv.2 有 45% 概率带 6–10 名无主守军；Lv.3 有 75% 概率带 12–20 名。无主守军不会移动、不会生产、也不会主动攻击，但被攻击时会按战斗规则<b>反击</b>。不能直接对有守军的无主格调遣；必须先花 1 粮攻击清空，再花 1 粮调兵进入。清空后该格仍是无主；无主守军不参与孤立崩塌判定。</li>
@@ -695,7 +695,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
     <ul>
       <li>四档 AI：<b>简单 / 普通 / 困难 / 地狱</b>。每个座位可独立设置人类或电脑及难度；至少 1 名人类或全电脑观战均可。</li>
       <li>每名 AI 开局随机生成<b>九项风格权重</b>（进攻、扩张、经济、防守、冒险、外交、科技、协同、守信）与<b>仇恨权重</b>（共 10 项，0.40–1.90），并随机带有初始仇恨与对部分玩家的成见；同难度每局打法也不同。</li>
-      <li>AI 读取与人类相同的公开信息（领地、兵力、粮草、金银、建筑与等级、无主守军、外交关系、仇恨、首都位置），没有隐藏兵力或作弊视野。AI 会评估全图威胁，优先终结可占领/可打穿的敌首都，保护己方首都与关键连接格，把后方大军前送，集火、斩首、利用孤立崩塌与碉堡，并遵守每回合只能升级一个格子的限制。AI 还会<b>预测对手下回合可用的粮草、兵营与首都生产</b>：当对手凭现有兵力加下回合生产已经能攻破己方首都时，会立刻调兵回防，守不住则用迁都保存实力；当正面兵力明显不如对手时不硬拼，而是寻找薄弱的敌首都或高价值目标绕后、偷家。</li>
+      <li>AI 读取与人类相同的公开信息（领地、兵力、粮草、金银、建筑与等级、无主守军、外交关系、仇恨、首都位置），没有隐藏兵力或作弊视野。AI 会评估全图威胁，优先终结可占领/可打穿的敌首都，保护己方首都与关键连接格，把后方大军前送，集火、斩首、利用孤立崩塌与碉堡，并遵守每回合只能升级一个格子的限制。AI 还会<b>预测对手下回合可用的粮草、兵营与首都生产</b>：当对手凭现有兵力加下回合生产已经能攻破己方首都时，会立刻调兵回防，守不住则用迁都保存实力；当正面兵力明显不如对手时不硬拼，而是寻找薄弱的敌首都或高价值目标绕后、偷家。建造前还会预测对手下回合能否拿下该格：任何敌人能直接或先挪一步再吃掉的位置不建；农田/矿场远离前线，兵营不贴脸，碉堡必须有足够守军；已经在对手嘴边、下回合可能被拿走的己方建筑，会先调兵补到安全守军，再考虑进攻。</li>
       <li><b>简单</b>：更犹豫、进攻要求更高兵力差，扩张与升级较少，适合新手。<b>普通</b>：会评估建筑价值、斩首与基础升级、外交。<b>困难</b>：更少犹豫、更会储粮、集火、守关键格、升级和迁都（每局仅 1 次），会偷家与绕后。<b>地狱</b>：几乎不犹豫，更重视粮草储备、兵力集中、全图终结与高价值目标，最擅长抓住 0 兵首都、薄弱首都与孤立机会；首都危急时会果断迁都。AI 对AI 混战的胜负受座位、随机风格与地形局面影响很大，地狱不保证每局获胜。</li>
       <li><b>AI 针对性</b>：设置页“AI 针对玩家”默认关闭。开启后 AI 在目标选择上会更倾向人类玩家（地狱等难度也一样）；关闭时不会特意针对人类，只按局势、仇恨与随机权重行动。此开关只改变目标偏好，不改变规则或资源。</li>
       <li><b>仇恨</b>：AI 会记住被攻击、被占领建筑/首都等事件并累积仇恨；被攻击的目标会获得仇恨加成，首都与高等级建筑损失会加重仇恨；仇恨每回合缓慢衰减。高仇恨会提高对该玩家的攻击优先级，甚至让 AI 打破互不侵犯/合作约定；玩家可通过外交暂时缓和。</li>
@@ -733,7 +733,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
       <li><b>碉堡</b>：50 金、不可升级、不生产；只在被攻击时提供防守倍率 2（守方等效兵力 = 兵力×2），不提供进攻加成；无主格不会生成碉堡；被占领后碉堡随格转移。</li>
       <li><b>迁都</b>：70 金银；目标为己方任意非首都领地；旧首都建筑移除、格子保留归属与兵力；新首都原建筑被替换且不返还；失败条件跟随新首都；每名玩家每局仅 1 次迁都机会（用完即不可再用，人类与 AI 相同）。</li>
       <li><b>无主守军</b>：不移动、不生产、不主动攻击，只按战斗规则反击；不能直接调遣进入；清空后仍无主，需再调兵进入。</li>
-      <li><b>地图与离散度</b>：矩形宽高 5–15；不规则格子数 20–200，轮廓始终 4 连通；离散度 0–100% 决定紧凑或分散程度，不会破坏连通性。首都尽量分散，不再四角。</li>
+      <li><b>地图与离散度</b>：矩形宽高 5–15；不规则格子数 20–200，轮廓始终 4 连通；离散度 0–100% 决定紧凑或分散程度，不会破坏连通性。不规则地图每局随机形状、尺寸（最大 15×15）和四边留白（每边 0–3 格），不强制贴边：可能贴着边缘，也可能悬在地图中部；格子数接近上限时留白变小，可能必然贴边。首都尽量分散，不再四角。</li>
       <li><b>开局资源</b>：3 粮/40 金 × 每座位倍率（1–3 倍）；先手开局立即生产一次；AI 与人类完全同规则、同信息。</li>
       <li><b>回合与资源</b>：行动无上限、无维护费、无资源上限、无撤销；天灾在回合开始生产后结算。</li>
       <li><b>AI 与随机性</b>：AI 风格与仇恨权重开局随机（每项 0.40–1.90，共 10 项）；AI 每回合最多发一条外交；外交仅 AI 参与；AI 全部使用公开信息，不获得额外资源或隐藏信息；其临场判断（例如预测对手下回合可投入的兵力）只基于当前公开盘面与规则推演，不读取未公开数据。天灾、地图、无主设施、首都位置、AI 权重与外交判定带来随机性，战斗与生产没有随机数。</li>
@@ -780,7 +780,7 @@ var GameCore = (function () {
   'use strict';
 
   var CONFIG = {
-    version: '1.9.0',
+    version: '1.9.2',
     sizes: [7, 9, 11],
     defaultSize: 9,
     defaultWidth: 9,
@@ -1034,43 +1034,44 @@ var GameCore = (function () {
     if (!isFinite(n)) return CONFIG.irregular.defaultDispersion;
     return Math.max(CONFIG.irregular.minDispersion, Math.min(CONFIG.irregular.maxDispersion, n));
   }
+  /* 兼容接口：不规则地图最终尺寸由每局的形状与随机留白决定，最大为 CONFIG.maxDim。 */
   function irregularDims(n, dispersion) {
-    var d = normalizeDispersion(dispersion) / 100;
-    var side = Math.ceil(Math.sqrt(n * (1.15 + 0.60 * d)));
-    side = Math.max(CONFIG.minDim, Math.min(CONFIG.maxDim, side));
-    return { width: side, height: side };
+    return { width: CONFIG.maxDim, height: CONFIG.maxDim };
   }
-  /* 用 4 邻接随机生长出 n 个连通格，其余格标记为 blocked（地图外）。
-     dispersion 0–100：越低越紧凑成团，越高越分散、枝杈越多；无论高低都保持 4 邻接连通。 */
-  function makeIrregularShape(state, rng, n, dispersion) {
-    var w = state.width, h = state.height, total = w * h;
+  function irregularGenSide(n, dispersion) {
+    var d2 = normalizeDispersion(dispersion) / 100;
+    var side = Math.max(Math.ceil(Math.sqrt(n)), Math.ceil(Math.sqrt(n * (0.95 + 0.70 * d2))));
+    return Math.max(CONFIG.minDim, Math.min(CONFIG.maxDim, side));
+  }
+  /* 在 gw×gh 的虚拟画布上随机生长 n 个 4 连通格，再裁出实际包围盒。 */
+  function growIrregularShape(gw, gh, n, d, rng) {
+    var total = gw * gh;
     n = Math.max(4, Math.min(total, n));
-    var d = normalizeDispersion(dispersion) / 100;
     var start = randInt(rng, total);
     var inShape = new Uint8Array(total);
     var inFrontier = new Uint8Array(total);
     var frontier = [];
     function addFrontier(id) {
-      var r = Math.floor(id / w), c = id % w;
+      var r = Math.floor(id / gw), c = id % gw;
       for (var k = 0; k < CONFIG.dirs.length; k++) {
         if (Math.abs(CONFIG.dirs[k][0]) + Math.abs(CONFIG.dirs[k][1]) !== 1) continue;
         var nr = r + CONFIG.dirs[k][0], nc = c + CONFIG.dirs[k][1];
-        if (!inBounds(w, h, nr, nc)) continue;
-        var nid = nr * w + nc;
+        if (!inBounds(gw, gh, nr, nc)) continue;
+        var nid = nr * gw + nc;
         if (!inShape[nid] && !inFrontier[nid]) { inFrontier[nid] = 1; frontier.push(nid); }
       }
     }
     inShape[start] = 1; addFrontier(start);
-    var count = 1, sumR = Math.floor(start / w), sumC = start % w;
+    var count = 1, sumR = Math.floor(start / gw), sumC = start % gw;
     while (count < n && frontier.length) {
       var cr = sumR / count, cc = sumC / count;
       var pickPos = -1, bestScore = -1e9;
       for (var f = 0; f < frontier.length; f++) {
-        var fid = frontier[f], fr = Math.floor(fid / w), fc = fid % w, adj = 0;
+        var fid = frontier[f], fr = Math.floor(fid / gw), fc = fid % gw, adj = 0;
         for (var k4 = 0; k4 < 4; k4++) {
           var dr = k4 === 0 ? -1 : (k4 === 1 ? 1 : 0), dc = k4 === 2 ? -1 : (k4 === 3 ? 1 : 0);
           var ar = fr + dr, ac = fc + dc;
-          if (inBounds(w, h, ar, ac) && inShape[ar * w + ac]) adj++;
+          if (inBounds(gw, gh, ar, ac) && inShape[ar * gw + ac]) adj++;
         }
         var distC = Math.sqrt((fr - cr) * (fr - cr) + (fc - cc) * (fc - cc));
         var compactScore = adj * 3.0 - distC * 0.45;
@@ -1079,17 +1080,59 @@ var GameCore = (function () {
         if (score > bestScore) { bestScore = score; pickPos = f; }
       }
       var id = frontier.splice(pickPos, 1)[0];
-      inFrontier[id] = 0;
-      inShape[id] = 1; addFrontier(id); count++;
-      sumR += Math.floor(id / w); sumC += id % w;
+      inFrontier[id] = 0; inShape[id] = 1; addFrontier(id); count++;
+      sumR += Math.floor(id / gw); sumC += id % gw;
     }
+    var r0 = gh, r1 = -1, c0 = gw, c1 = -1;
     for (var i = 0; i < total; i++) {
+      if (!inShape[i]) continue;
+      var rr = Math.floor(i / gw), cc2 = i % gw;
+      if (rr < r0) r0 = rr; if (rr > r1) r1 = rr; if (cc2 < c0) c0 = cc2; if (cc2 > c1) c1 = cc2;
+    }
+    return { gw: gw, gh: gh, inShape: inShape, r0: r0, c0: c0, bw: c1 - c0 + 1, bh: r1 - r0 + 1 };
+  }
+  /* 每局随机生成形状、包围盒和四边留白：
+     - 形状始终 4 邻接连通且恰好 n 格；
+     - 四边留白各自在 0~3 格之间随机，因此地图可能贴边，也可能悬在地图中部；
+     - 地图最大 15×15，超过时从留白中扣回。 */
+  function planIrregularShape(n, dispersion, rng) {
+    n = Math.max(4, Math.min(n, CONFIG.maxDim * CONFIG.maxDim));
+    var d = normalizeDispersion(dispersion) / 100;
+    var base = irregularGenSide(n, dispersion);
+    var gw = base, gh = base;
+    if (rng() < 0.55) {
+      var sh = Math.max(1, Math.floor(base * 0.18));
+      var k = randInt(rng, sh + 1);
+      if (rng() < 0.5) { if ((base - k) * base >= n) gh = base - k; }
+      else { if (base * (base - k) >= n) gw = base - k; }
+    }
+    var g = growIrregularShape(gw, gh, n, d, rng);
+    var ml = randInt(rng, 4), mr = randInt(rng, 4), mt = randInt(rng, 4), mb = randInt(rng, 4);
+    while (g.bw + ml + mr > CONFIG.maxDim) { if (mr > 0) mr--; else if (ml > 0) ml--; else break; }
+    while (g.bh + mt + mb > CONFIG.maxDim) { if (mb > 0) mb--; else if (mt > 0) mt--; else break; }
+    var w = g.bw + ml + mr, h = g.bh + mt + mb;
+    while (w < CONFIG.minDim) { if (rng() < 0.5) ml++; else mr++; w++; }
+    while (h < CONFIG.minDim) { if (rng() < 0.5) mt++; else mb++; h++; }
+    var mask = new Uint8Array(w * h);
+    for (var rr = 0; rr < g.bh; rr++) {
+      for (var cc = 0; cc < g.bw; cc++) {
+        if (g.inShape[(g.r0 + rr) * gw + (g.c0 + cc)]) mask[(rr + mt) * w + (cc + ml)] = 1;
+      }
+    }
+    return { width: w, height: h, mask: mask, landCount: n, margins: { left: ml, right: mr, top: mt, bottom: mb }, bbox: { width: g.bw, height: g.bh } };
+  }
+  function applyIrregularPlan(state, plan) {
+    for (var i = 0; i < state.cells.length; i++) {
       var cell = state.cells[i];
-      cell.blocked = !inShape[i];
+      cell.blocked = !plan.mask[i];
       if (cell.blocked) { cell.owner = null; cell.troops = 0; cell.building = null; cell.level = 0; }
     }
-    state.landCount = count;
-    state.cellTarget = n;
+    state.landCount = plan.landCount;
+    state.cellTarget = plan.landCount;
+  }
+  /* 兼容旧调用：直接按当前 state 尺寸生成（不再被 createGame 使用）。 */
+  function makeIrregularShape(state, rng, n, dispersion) {
+    applyIrregularPlan(state, planIrregularShape(n, dispersion, rng));
   }
   /* 多源/单源 BFS（8 邻接，只经过非 blocked 的格子），返回距离数组；-1 表示不可达。 */
   function bfsDistances(state, starts) {
@@ -1143,9 +1186,12 @@ var GameCore = (function () {
     return minD === 1e9 ? 0 : minD;
   }
 
-  function generateMap(state, rng) {
+  function generateMap(state, rng, plan) {
     var w = state.width, h = state.height;
-    if (state.shape === 'irregular') makeIrregularShape(state, rng, state.cellTarget || CONFIG.irregular.defaultCells, state.dispersion);
+    if (state.shape === 'irregular') {
+      if (plan) applyIrregularPlan(state, plan);
+      else makeIrregularShape(state, rng, state.cellTarget || CONFIG.irregular.defaultCells, state.dispersion);
+    }
     var caps = pickCapitals(state, rng);
     for (var s = 0; s < 4; s++) {
       var ci = caps[s];
@@ -1202,16 +1248,20 @@ var GameCore = (function () {
     var shape = opts.shape === 'irregular' ? 'irregular' : 'rect';
     var cellTarget = shape === 'irregular' ? normalizeCellCount(opts.cellCount) : 0;
     var dispersion = normalizeDispersion(opts.dispersion);
-    if (shape === 'irregular') { var idims = irregularDims(cellTarget, dispersion); width = idims.width; height = idims.height; }
     var seed = (opts.seed == null ? (Date.now() & 0xffffffff) : opts.seed) >>> 0;
     var rng = makeRng(seed);
+    var shapePlan = null;
+    if (shape === 'irregular') {
+      shapePlan = planIrregularShape(cellTarget, dispersion, rng);
+      width = shapePlan.width; height = shapePlan.height;
+    }
     var state = makeBaseState(width, height, opts.seats, seed);
     state.shape = shape;
     state.cellTarget = cellTarget;
     state.dispersion = dispersion;
     state.landCount = width * height;
     state.targetHuman = !!opts.targetHuman;
-    generateMap(state, rng);
+    generateMap(state, rng, shapePlan);
     initAiStyles(state, rng);
     var first = randInt(rng, 4);
     state.currentSeat = first;
@@ -1959,10 +2009,10 @@ var GameCore = (function () {
 
   /* ---------- AI ---------- */
   var AI_CFG = {
-    easy:   { skip: 0.12, attackMargin: 0, buildRandom: 0.30, expandPcts: [50, 67], annexPct: 50, targetCapital: true, defend: true, combo: false, marchPct: 50, marchMin: 5, marchMinBig: 12, reinforcePct: 50, capGuard: 0, capDanger: 1, noise: 0.80, upgradeChance: 0.03, upgradeMax: 1, saveFood: 0, targetWeakest: false, diploChance: 0.04, diploRespect: 10, support: false, focusFire: false, betrayal: 0.22, keyDefense: false, bridgeDefense: false, preferHuman: 0, grudgeMult: 0.25, supportWeight: 1.2, reinforceMax: 60, reinforceDonorMin: 5, staging: false, grudgeBreak: 999, isoWeight: 0.3, relocate: false },
-    normal: { skip: 0.035, attackMargin: 0, buildRandom: 0.12, expandPcts: [50, 67], annexPct: 67, targetCapital: true, defend: true, combo: true, marchPct: 50, marchMin: 5, marchMinBig: 10, reinforcePct: 50, capGuard: 0, capDanger: 2, noise: 0.55, upgradeChance: 0.22, upgradeMax: 1, diploChance: 0.12, diploRespect: 8, support: false, focusFire: false, betrayal: 0.10, keyDefense: false, bridgeDefense: false, preferHuman: 0, grudgeMult: 0.35, supportWeight: 1.4, reinforceMax: 65, reinforceDonorMin: 5, staging: false, grudgeBreak: 999, isoWeight: 0.8, relocate: false },
-    hard:   { attackFood: 2, skip: 0, attackMargin: 0, buildRandom: 0, expandPcts: [50, 75], annexPct: 67, targetCapital: true, defend: true, combo: true, marchPct: 60, marchMin: 4, marchMinBig: 8, reinforcePct: 50, capGuard: 3, capDanger: 2, noise: 0.12, upgradeChance: 0.55, upgradeMax: 2, saveFood: 1, targetWeakest: true, diploChance: 0.22, diploRespect: 6, support: true, focusFire: true, capRush: true, betrayal: 0.0, annexFirst: true, demolishEconomy: true, keyDefense: true, bridgeDefense: false, preferHuman: 0, grudgeMult: 0.5, supportWeight: 1.6, reinforceMax: 75, reinforceDonorMin: 5, staging: false, grudgeBreak: 14, isoWeight: 1.2, relocate: true },
-    hell:   { skip: 0, attackMargin: 0, buildRandom: 0, expandPcts: [50, 75], annexPct: 67, targetCapital: true, defend: true, combo: true, marchPct: 75, marchMin: 4, reinforcePct: 50, capGuard: 3, capDanger: 2, noise: 0.04, upgradeChance: 0.55, upgradeMax: 2, saveFood: 2, targetWeakest: true, diploChance: 0.18, diploRespect: 4, support: true, focusFire: true, capRush: true, betrayal: 0.0, annexFirst: true, demolishEconomy: true, keyDefense: false, bridgeDefense: true, preferHuman: 0, grudgeMult: 0.65, supportWeight: 2.0, reinforceMax: 75, reinforceDonorMin: 5, staging: false, grudgeBreak: 10, attackFood: 2, isoWeight: 1.6, rearPush: 12, marchMinBig: 10, relocate: true }
+    easy:   { skip: 0.12, attackMargin: 0, buildRandom: 0.30, expandPcts: [50, 67], annexPct: 50, targetCapital: true, defend: true, combo: false, marchPct: 50, marchMin: 5, marchMinBig: 12, reinforcePct: 50, capGuard: 0, capDanger: 1, noise: 0.80, upgradeChance: 0.03, upgradeMax: 1, saveFood: 0, targetWeakest: false, diploChance: 0.04, diploRespect: 10, support: false, focusFire: false, betrayal: 0.22, keyDefense: false, bridgeDefense: false, preferHuman: 0, grudgeMult: 0.25, supportWeight: 1.2, reinforceMax: 60, reinforceDonorMin: 5, staging: false, grudgeBreak: 999, isoWeight: 0.3, relocate: false, buildingGuard: false },
+    normal: { skip: 0.035, attackMargin: 0, buildRandom: 0.12, expandPcts: [50, 67], annexPct: 67, targetCapital: true, defend: true, combo: true, marchPct: 50, marchMin: 5, marchMinBig: 10, reinforcePct: 50, capGuard: 0, capDanger: 2, noise: 0.55, upgradeChance: 0.22, upgradeMax: 1, diploChance: 0.12, diploRespect: 8, support: false, focusFire: false, betrayal: 0.10, keyDefense: false, bridgeDefense: false, preferHuman: 0, grudgeMult: 0.35, supportWeight: 1.4, reinforceMax: 65, reinforceDonorMin: 5, staging: false, grudgeBreak: 999, isoWeight: 0.8, relocate: false, buildingGuard: true },
+    hard:   { attackFood: 2, skip: 0, attackMargin: 0, buildRandom: 0, expandPcts: [50, 75], annexPct: 67, targetCapital: true, defend: true, combo: true, marchPct: 60, marchMin: 4, marchMinBig: 8, reinforcePct: 50, capGuard: 3, capDanger: 2, noise: 0.12, upgradeChance: 0.55, upgradeMax: 2, saveFood: 1, targetWeakest: true, diploChance: 0.22, diploRespect: 6, support: true, focusFire: true, capRush: true, betrayal: 0.0, annexFirst: true, demolishEconomy: true, keyDefense: true, bridgeDefense: false, preferHuman: 0, grudgeMult: 0.5, supportWeight: 1.6, reinforceMax: 75, reinforceDonorMin: 5, staging: false, grudgeBreak: 14, isoWeight: 1.2, relocate: true, buildingGuard: true },
+    hell:   { skip: 0, attackMargin: 0, buildRandom: 0, expandPcts: [50, 75], annexPct: 67, targetCapital: true, defend: true, combo: true, marchPct: 75, marchMin: 4, reinforcePct: 50, capGuard: 3, capDanger: 2, noise: 0.04, upgradeChance: 0.55, upgradeMax: 2, saveFood: 2, targetWeakest: true, diploChance: 0.18, diploRespect: 4, support: true, focusFire: true, capRush: true, betrayal: 0.0, annexFirst: true, demolishEconomy: true, keyDefense: false, bridgeDefense: true, preferHuman: 0, grudgeMult: 0.65, supportWeight: 2.0, reinforceMax: 75, reinforceDonorMin: 5, staging: false, grudgeBreak: 10, attackFood: 2, isoWeight: 1.6, rearPush: 12, marchMinBig: 10, relocate: true, buildingGuard: true }
   };
 
   function computeDistTo(state, target) {
@@ -2181,13 +2231,13 @@ var GameCore = (function () {
       for (var i = 0; i < take; i++) sum += arr[i];
       return sum;
     }
-    function enemyCaptureInfo(idx, o, excluded) {
+    function enemyCaptureInfo(idx, o, excluded, defOverride) {
       var target = state.cells[idx];
       if (!target || target.owner !== me) return { can: false, force: 0 };
       var f = nextFoodOf(o);
       if (f < 1) return { can: false, force: 0 };
       var T = target.troops || 0;
-      var dm = target.building === 'bunker' ? 2 : 1;
+      var dm = defOverride != null ? defOverride : (target.building === 'bunker' ? 2 : 1);
       var nb = neighbors(state, idx), maxForce = 0;
       for (var q = 0; q < nb.length; q++) {
         var n = nb[q];
@@ -2212,6 +2262,38 @@ var GameCore = (function () {
       }
       var can = T === 0 ? maxForce >= 1 : maxForce > T * dm;
       return { can: can, force: maxForce };
+    }
+    /* 对手下回合能否先挪一步、再拿下目标格：
+       目标旁的空无主格 / 己方 0 兵格都可被花 1 粮进入或占领，随后再攻击/占领目标。
+       只在目标当前没有相邻敌人能直接拿下时补充这种两步威胁。 */
+    function enemyCaptureSoon(idx, o, defOverride) {
+      if (enemyCaptureInfo(idx, o, -1, defOverride).can) return true;
+      var target = state.cells[idx];
+      var T = target.troops || 0;
+      var F = nextFoodOf(o);
+      var dm = defOverride != null ? defOverride : (target.building === 'bunker' ? 2 : 1);
+      var nb = neighbors(state, idx);
+      for (var q = 0; q < nb.length; q++) {
+        var m = nb[q];
+        if (m === idx) continue;
+        var mc = state.cells[m];
+        /* 空无主格可调兵进入；己方 0 兵格可花 1 粮占领。有守军的格子需要先打下来，不计入一步中转。 */
+        if (mc.owner !== null && mc.owner !== me) continue;
+        if (mc.troops > 0) continue;
+        if (T === 0) {
+          if (F >= 2 && donorForceInto(m, o, -1, 1, idx) >= 1) return true;
+        } else {
+          if (F >= 3 && donorForceInto(m, o, -1, F - 2, idx) > T * dm) return true;
+        }
+      }
+      return false;
+    }
+    function buildSiteUnsafe(idx, defOverride) {
+      for (var bo = 0; bo < 4; bo++) {
+        if (bo === me || !state.players[bo] || !state.players[bo].alive) continue;
+        if (enemyCaptureSoon(idx, bo, defOverride)) return true;
+      }
+      return false;
     }
     function capitalLethalInfo(excluded) {
       if (capIdx < 0 || !state.cells[capIdx] || state.cells[capIdx].owner !== me) return null;
@@ -2377,6 +2459,46 @@ var GameCore = (function () {
       }
       var emerMove = choose(emer);
       if (emerMove) return emerMove;
+    }
+
+    /* 0a2. 建筑保卫：下个回合就会被对手拿走的己方建筑，先调兵补到安全守军，再考虑进攻。
+       只针对已能打穿的建筑（含对手下回合生产与先调兵再攻击的推演），不抢首都危急与终结敌首都的优先级。 */
+    if (cfg.buildingGuard && food >= 1) {
+      var guards = [];
+      for (var g1 = 0; g1 < own.length; g1++) {
+        var gi = own[g1];
+        if (gi === capIdx) continue;
+        var gc = state.cells[gi];
+        if (!gc.building) continue;
+        if (enemyDist[gi] > 1) continue;
+        var gMax = 0, gCan = false;
+        for (var g2 = 0; g2 < 4; g2++) {
+          if (g2 === me || !state.players[g2] || !state.players[g2].alive) continue;
+          var gInfo = enemyCaptureInfo(gi, g2, -1);
+          if (gInfo.can) { gCan = true; if (gInfo.force > gMax) gMax = gInfo.force; }
+        }
+        if (!gCan) continue;
+        var gDm = gc.building === 'bunker' ? 2 : 1;
+        var gDesired = Math.max(6, Math.ceil((gMax + 2) / gDm));
+        if (gc.troops >= gDesired) continue;
+        var gNeed = gDesired - gc.troops;
+        var gNb = neighbors(state, gi);
+        for (var g3 = 0; g3 < gNb.length; g3++) {
+          var gf = gNb[g3];
+          if (gf === capIdx || gf === gi) continue;
+          var gs = state.cells[gf];
+          if (gs.owner !== me || gs.troops < (cfg.reinforceDonorMin || 5)) continue;
+          if (enemyDist[gf] <= 1 && gs.troops < 15) continue;
+          var gp = Math.min(100, Math.max(1, Math.ceil(gNeed * 100 / gs.troops)));
+          var gMoved = Math.floor(gs.troops * gp / 100);
+          if (gMoved < 1) continue;
+          if (gp >= 100 && gs.troops > 2 && enemyDist[gf] <= 1 && gMax < 3) continue;
+          var gScore = 900 + buildingValue(gi) * 6 + style.defense * 3 - gp * 0.05;
+          guards.push({ type: 'dispatch', seat: me, from: gf, to: gi, pct: gp, score: gScore });
+        }
+      }
+      var guardMove = choose(guards);
+      if (guardMove) return guardMove;
     }
 
     /* 0b. 外交：只在电脑之间进行，每回合最多一条；消息只对收发双方可见，人类看不到也发不了。 */
@@ -2701,7 +2823,7 @@ var GameCore = (function () {
     }
 
     /* 4b. 关键格防守：进攻与占领之后，用剩余粮草补给受威胁的建筑与空的前线格；不抢进攻的粮草 */
-    var kdMode = cfg.keyDefense || cfg.bridgeDefense;
+    var kdMode = cfg.keyDefense || cfg.bridgeDefense || cfg.buildingGuard;
     if (kdMode && food >= 1) {
       var keyDefs = [];
       for (var kd1 = 0; kd1 < own.length; kd1++) {
@@ -2716,6 +2838,9 @@ var GameCore = (function () {
         var kdBridge = bridgeOf(kdIdx);
         if (cfg.keyDefense) {
           if (!kdCell.building && !kdBridge && (kdCell.troops > 0 || !kdFront)) continue;
+        } else if (cfg.buildingGuard && kdCell.building) {
+          /* 建筑保卫：只补己方建筑，且只在有相邻敌军威胁时；补兵量在下文按预测威胁计算。 */
+          if (!kdFront) continue;
         } else {
           /* 只守 0 兵的桥接格：1 粮就能避免一座桥塌掉并连带丢格。 */
           if (!kdBridge || kdCell.troops > 0) continue;
@@ -2832,20 +2957,29 @@ var GameCore = (function () {
         var costBarracks = buildCost(state, ci, 'barracks');
         var costBunker = buildCost(state, ci, 'bunker');
         var safety = enemyDist[ci];
-        var nearEnemy = safety <= 2;
-        var safeBonus = safety >= 3 ? 5 : 0;
-        if (gold >= costMine && counts.mine < 3 && safety >= 2) {
-          builds.push({ type: 'build', seat: me, cell: ci, building: 'mine', score: 8 + safeBonus + style.economy * 4 + (gold < 100 ? 3 : 0) - counts.mine * 2 - (costMine > CONFIG.buildings.mine.cost ? 1.5 : 0) });
+        var garrison = cellB.troops || 0;
+        /* 建前先推演：任何敌人下回合（含生产、先调一步再攻击/占领）能拿下此格，就不在这里建。
+           碉堡按建后的防守倍率 2 计算；其它建筑不会提高守军战力，按倍率 1 计算。 */
+        var siteUnsafe = buildSiteUnsafe(ci, 1);
+        var bunkerUnsafe = buildSiteUnsafe(ci, 2);
+        var safeBonus = safety >= 4 ? 8 : (safety >= 3 ? 5 : 0);
+        var garrisonBonus = Math.min(6, garrison * 0.5);
+        /* 经济建筑不放前线：距敌至少 3 格；距敌 2 格时必须是已有足够守军且确认下回合守得住的格子。 */
+        var econAllowed = !siteUnsafe && (safety >= 3 || (safety === 2 && garrison >= 6));
+        if (gold >= costMine && counts.mine < 3 && econAllowed) {
+          builds.push({ type: 'build', seat: me, cell: ci, building: 'mine', score: 8 + safeBonus + garrisonBonus + style.economy * 4 + (gold < 100 ? 3 : 0) - counts.mine * 2 - (costMine > CONFIG.buildings.mine.cost ? 1.5 : 0) });
         }
-        if (gold >= costFarm && safety >= 2) {
+        if (gold >= costFarm && econAllowed) {
           var farmUrgency = income.food < 3 ? 10 : (income.food < 6 ? 4 : 0);
-          builds.push({ type: 'build', seat: me, cell: ci, building: 'farm', score: 7 + safeBonus + style.economy * 3 + farmUrgency - counts.farm * 1.0 - (costFarm > CONFIG.buildings.farm.cost ? 1.5 : 0) });
+          builds.push({ type: 'build', seat: me, cell: ci, building: 'farm', score: 7 + safeBonus + garrisonBonus + style.economy * 3 + farmUrgency - counts.farm * 1.0 - (costFarm > CONFIG.buildings.farm.cost ? 1.5 : 0) });
         }
-        if (gold >= costBarracks && counts.barracks < maxBarracks && (nearEnemy || safety <= 3) && (income.food >= 2 || counts.farm >= 3)) {
-          builds.push({ type: 'build', seat: me, cell: ci, building: 'barracks', score: 7 + (nearEnemy ? 4 : 0) + style.aggression * 2 - counts.barracks * 1.2 - (costBarracks > CONFIG.buildings.barracks.cost ? 1.5 : 0) });
+        /* 兵营也不贴脸：距敌 1 格不建；距敌 2 格需要至少 5 名守军且确认守得住；更后方可安心生产。 */
+        if (gold >= costBarracks && counts.barracks < maxBarracks && !siteUnsafe && safety >= 2 && (safety >= 3 || garrison >= 5) && (income.food >= 2 || counts.farm >= 3)) {
+          builds.push({ type: 'build', seat: me, cell: ci, building: 'barracks', score: 7 + safeBonus + garrisonBonus + (safety === 2 ? 2 : 0) + style.aggression * 2 - counts.barracks * 1.2 - (costBarracks > CONFIG.buildings.barracks.cost ? 1.5 : 0) });
         }
-        if (gold >= costBunker && counts.bunker < maxBunkers && safety <= 1) {
-          builds.push({ type: 'build', seat: me, cell: ci, building: 'bunker', score: 8 + style.defense * 3 + (style.aggression >= 1 ? 1 : 0) + (enemyDist[ci] <= 0 ? 4 : 0) - counts.bunker * 1.5 });
+        /* 碉堡可以建在最前线，但必须有守军、且建后仍不能被对手下回合白吃。 */
+        if (gold >= costBunker && counts.bunker < maxBunkers && safety <= 1 && garrison >= 4 && !bunkerUnsafe) {
+          builds.push({ type: 'build', seat: me, cell: ci, building: 'bunker', score: 8 + style.defense * 3 + garrisonBonus + (style.aggression >= 1 ? 1 : 0) - counts.bunker * 1.5 });
         }
       }
       if (builds.length) {
@@ -3381,9 +3515,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
         '<div class="size-desc">' + desc + '</div></div>';
     }).join('');
     if (irr) {
-      el.sizeHint.innerHTML = '当前：<b>不规则地图 · ' + cellsN + ' 格</b>（' + bd.width + '×' + bd.height + ' 包围盒，内部有 ' + (bd.width * bd.height - cellsN) + ' 个空格）<br>' +
-        mapTimeForCells(cellsN) + ' · 无主设施 ' + Core.neutralCountFor(cellsN) + ' 个 · 形状每局真随机且保证连通，不会断开。<br>' +
-        '离散程度 ' + dispN + '%（越高越分散、枝杈越多；0% 最紧凑）；首都尽量分散，随机分配座位；先手随机。';
+      el.sizeHint.innerHTML = '当前：<b>不规则地图 · ' + cellsN + ' 格</b>（每局随机尺寸，最大 15×15；形状、位置和留白都重新生成）<br>' +
+        mapTimeForCells(cellsN) + ' · 无主设施 ' + Core.neutralCountFor(cellsN) + ' 个 · 保证 4 邻接连通，不会断开。<br>' +
+        '不强制贴边：可能部分贴着边缘，也可能整块悬在地图中间。离散程度 ' + dispN + '%（越高越分散、枝杈越多；0% 最紧凑）；首都尽量分散，随机分配座位；先手随机。';
     } else {
       el.sizeHint.innerHTML = '当前：<b>' + mapName(selW, selH) + '</b> · ' + mapTime(selW, selH) + ' · 无主设施 ' + neutralFor(selW, selH) + ' 个。<br>' +
         '四个首都尽量分散，随机分配座位；先手随机。';
