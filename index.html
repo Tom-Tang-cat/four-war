@@ -148,7 +148,9 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
 .editor-status.ok{color:#9fe6b0}
 .editor-status.bad{color:#ff9a9a}
 .editor-grid{display:grid;gap:2px;width:min(100%,620px);margin:12px auto;padding:4px;background:#070a12;border:3px solid #000;user-select:none;touch-action:none}
-.editor-cell{aspect-ratio:1/1;min-width:0;min-height:0;background:#131a2e;border:1px solid #28324e;cursor:pointer}
+.editor-cell{position:relative;aspect-ratio:1/1;min-width:0;min-height:0;background:#131a2e;border:1px solid #28324e;cursor:pointer}
+  .editor-cell.cap{box-shadow:inset 0 0 0 2px #ffe9a8}
+  .editor-cell.cap::after{content:"★";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(9px,2.2vw,16px);line-height:1;color:#ffe9a8;text-shadow:1px 1px 0 #000,-1px 1px 0 #000,1px -1px 0 #000,-1px -1px 0 #000;pointer-events:none}
 .editor-cell.on{background:#3d6fb8;border-color:#8fb8ff;box-shadow:inset 0 0 0 2px #1d3a68}
 .editor-cell:hover{filter:brightness(1.25)}
 .editor-legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:11px;color:var(--muted)}
@@ -394,12 +396,12 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
   .pbtn:hover{transform:none}
 }
 
-@media (max-width:980px){
+@media (max-width:1100px){
   #screen-game{overflow:auto;min-height:0}
   .spectator{position:static;transform:none;margin:8px 14px 0;text-align:center;font-size:11px;padding:5px 8px;border-width:2px;box-shadow:none}
   .game-main{grid-template-columns:1fr;flex:none}
   .board-col{min-height:auto}
-  #board-wrap{min-height:300px;flex:none}
+  #board-wrap{min-height:0;flex:none}
   .side-panel{display:grid;grid-template-columns:1fr 1fr;overflow:visible;align-items:start}
   .log-panel{min-height:160px}
   #cell-panel{grid-row:span 2}
@@ -478,7 +480,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
         <button class="pbtn big" id="btn-manual-menu">游戏说明书</button>
       </div>
       <div class="menu-tiles" aria-hidden="true"><i style="background:#4c86e0"></i><i style="background:#e05d55"></i><i style="background:#58b06a"></i><i style="background:#d9ab3f"></i><i style="background:#9b6fe0"></i><i style="background:#3fb8b0"></i><i style="background:#e08a3c"></i><i style="background:#d966a6"></i><i style="background:#555f78"></i></div>
-      <div class="menu-foot">全程公开 · 单文件离线 · 约 20–30 分钟一局 · v1.11.0</div>
+      <div class="menu-foot">全程公开 · 单文件离线 · 约 20–30 分钟一局 · v1.12.0</div>
     </div>
   </section>
 
@@ -531,12 +533,8 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
         </select></label><span class="hint small">2–8 人同机；每种座位有专属颜色，预设按钮随人数变化</span></div>
         <div class="quick-row" id="setup-presets"></div>
         <div class="seat-list" id="setup-seats"></div>
-        <label class="ai-hunt"><input type="checkbox" id="chk-target-human"><span><b>AI 针对玩家</b>（默认关闭）<br><span class="tiny">开启后，AI 在选目标、斩首与外交上会更倾向针对人类；关闭时地狱 AI 也不会特意针对玩家，只按局势、仇恨与随机权重行动。</span></span></label>
-        <div class="hidden" id="target-strength-row">
-          <div class="target-row"><span class="tiny">针对强度</span><input type="range" id="setup-target-strength" min="50" max="100" step="5" value="50" aria-label="AI 针对人类强度"><b class="disp-val" id="setup-target-strength-val">50%</b></div>
-          <div class="hint small" id="target-strength-hint" style="margin-top:5px">50%：维持现在的倾向（同等条件下略偏向人类）；100%：电脑只攻击和占领人类玩家，不再主动进攻其他电脑，但仍会防守、向无主之地扩张、建造、升级与迁都；人类全部出局后恢复普通混战。</div>
-        </div>
-        <div class="hint" style="margin-top:10px">每名玩家/电脑都可改名并单独设置开局物资倍率（×1 标准；×2 / ×3 只放大开局的粮草与金银，不改变首都兵力、生产与规则）。<br>AI 四档：简单、普通、困难、地狱；每名 AI 开局随机生成九项风格权重与仇恨权重（0.40–1.90），还会随机产生初始仇恨与对部分玩家的成见，同难度打法也会不同。地狱几乎不犹豫，会集火、斩首、保护关键格并把后方大军压到前线；困难与地狱在没有现成启发式动作时还会用有限深度搜索推演双方下一步，比较兵力、建筑、资源与首都安全；也都会预测对手下回合的进攻、在首都危急时回防或迁都、绕后偷家；勾选“AI 针对玩家”后，AI 会更倾向针对人类。<br>首都由算法随机分散放置（尽量远离，不再固定四角）；每格随机无主设施带等级与无主守军；可花 70 金银迁都（每局每人仅 1 次）；可建碉堡（防守 1 兵换 2 兵，不可升级）；每回合最多选一个格子升级，但同格可连续升级。<br>外交只存在于电脑之间：人类不能发送或接收；每名 AI 每回合最多向另一名 AI 发 1 条，对方可接受、拒绝或无视。天灾至少每 3 大轮一次，地图越大越频繁，每次 1–3 场。</div>
+        <label class="ai-hunt"><input type="checkbox" id="chk-target-human"><span><b>AI 针对玩家</b>（默认关闭）<br><span class="tiny">开启后，AI 按固定 75% 强度在选目标与斩首上更倾向针对人类（不提供强度滑条）；关闭时地狱 AI 也不会特意针对玩家，只按局势、仇恨与随机权重行动。</span></span></label>
+        <div class="hint" style="margin-top:10px">每名玩家/电脑都可改名并单独设置开局物资倍率（×1 标准；×2 / ×3 只放大开局的粮草与金银，不改变首都兵力、生产与规则）。<br>AI 四档：简单、普通、困难、地狱；每名 AI 开局随机生成九项风格权重与仇恨权重（0.40–1.90），还会随机产生初始仇恨与对部分玩家的成见，同难度打法也会不同。地狱几乎不犹豫，会集火、斩首、保护关键格并把后方大军压到前线；困难与地狱在没有现成启发式动作时还会用有限深度搜索推演双方下一步，比较兵力、建筑、资源与首都安全；也都会预测对手下回合的进攻、在首都危急时回防或迁都、绕后偷家；勾选“AI 针对玩家”后，AI 按固定 75% 强度更倾向针对人类（不再提供强度滑条）。<br>首都由算法随机分散放置（尽量远离，不再固定四角）；每格随机无主设施带等级与无主守军；可花 70 金银迁都（每局每人仅 1 次）；可建碉堡（防守 1 兵换 2 兵，不可升级）；每回合最多选一个格子升级，但同格可连续升级。<br>外交只存在于电脑之间：人类不能发送或接收；每名 AI 每回合最多向另一名 AI 发 1 条，对方可接受、拒绝或无视。天灾至少每 3 大轮一次，地图越大越频繁，每次 1–3 场。</div>
       </div>
       <div class="setup-card setup-start">
         <div class="hint">同屏 2–8 名玩家共享这一块屏幕，所有资源、兵力与建筑公开。开始后随机决定先手。</div>
@@ -560,11 +558,12 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
           <label class="map-field">高 <input class="map-input" id="editor-height" type="number" min="5" max="15" step="1" value="9" inputmode="numeric"></label>
           <button type="button" class="pbtn small" id="btn-editor-fill">全部填满</button>
           <button type="button" class="pbtn small" id="btn-editor-clear">全部清空</button>
+          <button type="button" class="pbtn small" id="btn-editor-caps">首都标记：关</button>
           <button type="button" class="pbtn small" id="btn-editor-reset">重新载入已保存</button>
           <button type="button" class="pbtn small primary" id="btn-editor-save">使用此地图 →</button>
         </div>
         <div class="editor-grid" id="editor-grid"></div>
-        <div class="editor-legend"><span><i style="background:#3d6fb8;border-color:#8fb8ff"></i>可通行格</span><span><i style="background:#131a2e;border-color:#28324e"></i>空白 / 不可通行</span><span>左键点击切换；按住拖动连续涂格；改宽高会保留左上角重叠部分。</span></div>
+        <div class="editor-legend"><span><i style="background:#3d6fb8;border-color:#8fb8ff"></i>可通行格</span><span><i style="background:#131a2e;border-color:#28324e"></i>空白 / 不可通行</span><span><b style="color:#ffe9a8">★</b> 首都（最多 8 个）</span><span>左键点击切换；按住拖动连续涂格；打开“首都标记”后点击可通行格放置/移除首都；改宽高会保留左上角重叠部分。</span></div>
         <div class="editor-status" id="editor-status"></div>
       </div>
     </div>
@@ -620,11 +619,11 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
 <div class="overlay" id="modal-root"><div class="overlay-box" id="modal-box"></div></div>
 <div class="overlay" id="manual-overlay">
   <div class="overlay-box manual-box">
-    <div class="manual-head"><h2>纸上谈兵 · 说明书</h2><span class="tiny">v1.11.0 · 单文件离线版</span><button class="pbtn small" id="btn-manual-close">关闭</button></div>
+    <div class="manual-head"><h2>纸上谈兵 · 说明书</h2><span class="tiny">v1.12.0 · 单文件离线版</span><button class="pbtn small" id="btn-manual-close">关闭</button></div>
     <div class="manual-toc">
       <a href="#m-goal">目标</a><a href="#m-start">开局</a><a href="#m-editor">编辑器</a><a href="#m-turn">回合</a><a href="#m-troops">调兵</a><a href="#m-combat">攻击</a><a href="#m-annex">占领</a><a href="#m-isolate">孤立</a><a href="#m-res">资源</a><a href="#m-build">建筑</a><a href="#m-upgrade">升级</a><a href="#m-relocate">迁都</a><a href="#m-death">淘汰</a><a href="#m-control">操作</a><a href="#m-ai">难度</a><a href="#m-diplo">外交</a><a href="#m-disaster">天灾</a><a href="#m-design">自定规则</a><a href="#m-faq">问答</a>
     </div>
-    <div class="manual-note">这是一款 2–8 人同机、全程公开的回合制领土战。所有玩家共享同一块屏幕与同一份公开情报；没有隐藏手牌、迷雾或随机战斗。每局约 20–30 分钟（地图、难度与打法会改变时长）。<b>v1.11</b>：玩家数量可在设置中选择 <b>2–8 人</b>（蓝、红、绿、黄、紫、青、橙、粉 8 种座位颜色），游戏更名为《纸上谈兵》；困难与地狱 AI 在原有决策没有可选动作时，会用<b>有限深度搜索</b>比较后续攻防（只读公开信息、不改动真实盘面、不消耗随机数、不越过规则）。v1.10：新增<b>地图编辑器</b>（手动绘制任意 5–15 格宽高、至少 20 格且四邻接连通的地图）；<b>观战暂停</b>（AI 回合顶栏出现“暂停观战”，暂停时不弹遮罩、棋盘保持可见）；<b>天灾画面特效</b>（命中格高亮、准星、标签与洪水范围框，天灾信息改为顶部横条）；<b>AI 针对强度滑条</b>（勾选“AI 针对玩家”后显示 50%–100%，50% 为原有倾向，100% 时只攻占人类目标）。v1.9.2：AI 建造前会先推演对手下回合能否拿下该格，拿得下的格不建；经济建筑不放在前线，兵营不贴脸，碉堡也必须有人守；已有的受威胁建筑会优先补兵保护。v1.9.1：不规则地图改为每局随机尺寸、位置与留白，不再强制贴边（可能贴着边缘，也可能悬在地图中部），形状与连通性仍保证。v1.9：AI 专项强化——会预测对手下回合的生产与可调动兵力，首都危急时优先回防或迁都，会绕后、偷家、寻找薄弱突破口，并在正面打不过时保存实力。v1.8.1：不规则地图可调<b>离散度 0%–100%</b>；<b>地形机制已移除</b>（调遣/攻击/占领各 1 粮、建造按原价）；新增<b>迁都</b>（70 金银，每名玩家每局仅 1 次）与<b>碉堡</b>（防守 1 兵换 2 兵，不可升级）；无主设施按等级可能带<b>无主守军</b>；<b>孤立崩塌</b>继续生效；每回合最多选择<b>一个格子</b>升级、同格不限次数；外交仍为<b>电脑专属</b>；首都随机分散，不再固定四角。</div>
+    <div class="manual-note">这是一款 2–8 人同机、全程公开的回合制领土战。所有玩家共享同一块屏幕与同一份公开情报；没有隐藏手牌、迷雾或随机战斗。每局约 20–30 分钟（地图、难度与打法会改变时长）。<b>v1.12</b>：优化小屏布局——窄屏时信息栏自动移到棋盘下方，不再挤占/遮挡棋盘，格子上的兵力数字、座位字母与建筑图标会随格子大小一起缩放；自定义地图可用“首都标记”手动指定最多 8 个固定首都；取消“AI 针对强度”滑条，勾选“AI 针对玩家”后固定按 <b>75%</b> 强度生效。<b>v1.11</b>：玩家数量可在设置中选择 <b>2–8 人</b>（蓝、红、绿、黄、紫、青、橙、粉 8 种座位颜色），游戏更名为《纸上谈兵》；困难与地狱 AI 在原有决策没有可选动作时，会用<b>有限深度搜索</b>比较后续攻防（只读公开信息、不改动真实盘面、不消耗随机数、不越过规则）。v1.10：新增<b>地图编辑器</b>（手动绘制任意 5–15 格宽高、至少 20 格且四邻接连通的地图）；<b>观战暂停</b>（AI 回合顶栏出现“暂停观战”，暂停时不弹遮罩、棋盘保持可见）；<b>天灾画面特效</b>（命中格高亮、准星、标签与洪水范围框，天灾信息改为顶部横条）；<b>AI 针对玩家</b>（全局开关；v1.12 起强度固定为 75%，不再提供滑条）。v1.9.2：AI 建造前会先推演对手下回合能否拿下该格，拿得下的格不建；经济建筑不放在前线，兵营不贴脸，碉堡也必须有人守；已有的受威胁建筑会优先补兵保护。v1.9.1：不规则地图改为每局随机尺寸、位置与留白，不再强制贴边（可能贴着边缘，也可能悬在地图中部），形状与连通性仍保证。v1.9：AI 专项强化——会预测对手下回合的生产与可调动兵力，首都危急时优先回防或迁都，会绕后、偷家、寻找薄弱突破口，并在正面打不过时保存实力。v1.8.1：不规则地图可调<b>离散度 0%–100%</b>；<b>地形机制已移除</b>（调遣/攻击/占领各 1 粮、建造按原价）；新增<b>迁都</b>（70 金银，每名玩家每局仅 1 次）与<b>碉堡</b>（防守 1 兵换 2 兵，不可升级）；无主设施按等级可能带<b>无主守军</b>；<b>孤立崩塌</b>继续生效；每回合最多选择<b>一个格子</b>升级、同格不限次数；外交仍为<b>电脑专属</b>；首都随机分散，不再固定四角。</div>
 
     <h3 id="m-goal">1. 目标与胜负</h3>
     <p>每位玩家开局只有一座<b>首都</b>和 30 点兵力。目标是<b>占领其他所有玩家的首都</b>。</p>
@@ -640,22 +639,23 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
       <li><b>初始物资增强</b>：每个座位可单独设 ×1（标准）、×2、×3（最高）。倍率只乘开局库存：<b>3×倍率 粮草、40×倍率 金银</b>；不改变首都 30 兵、生产、造价或规则。</li>
       <li><b>矩形地图</b>：宽、高均可自定义，每边 5–15 格，默认 9×9。快捷预设：7×7（快速，约 12–18 分钟）、9×9（标准，约 20–30 分钟）、11×11（大战，约 30–40 分钟）；长条地图也可。</li>
       <li><b>不规则地图</b>：选择“不规则地图（随机连通）”，指定格子数（20–200，默认 80）与<b>离散度 0%–100%</b>（默认 50%）。系统从随机一格出发，在更大的虚拟画布上生长出指定数量的 4 连通格子，再裁出形状并随机决定它在最终地图中的位置与四边留白（每边 0–3 格）：因此每局的地图尺寸、轮廓和摆放位置都不同，可能贴着边缘，也可能整块悬在地图中部。离散度低则更紧凑、接近方形；离散度高则更分散、拉长、枝杈更多。无论离散度多少，有效格始终四方向连通，不会断开；地图最大 15×15，格子数接近上限时留白会变小、可能贴边。轮廓外的空白格不属于任何玩家，不能通行、攻击、建造，也不会显示建筑。</li>
-      <li><b>自定义地图</b>：设置页选择“自定义地图（手动编辑）”，再点“打开地图编辑器”。在编辑器里用鼠标/触摸点击或按住拖动切换格子为“可通行”或“空白/不可通行”。自定义地图宽高各 5–15、至少 20 格可通行、全部可通行格必须上下左右连成一片；不满足时不能保存。保存后设置页会显示摘要，可直接用该地图开局。空白/不可通行格不属于任何玩家，不能通行、攻击、建造；首都、无主设施、无主守军与其他随机要素仍按规则在该地图的可通行格上生成（无主设施数量约每 40 个可通行格 1 个）。自定义地图每局固定使用你保存的形状，直到你再次编辑保存。</li>
-      <li><b>首都</b>：首都不再固定四角。系统随机选第一座，之后尽量选取离最近首都最远的可通行格，使四座首都尽量互相远离且每局位置不同；随机分配给所有座位（2–8 人，每名玩家按座位顺序获得蓝、红、绿、黄、紫、青、橙、粉之一）。首都初始 30 兵。</li>
+      <li><b>自定义地图</b>：设置页选择“自定义地图（手动编辑）”，再点“打开地图编辑器”。在编辑器里用鼠标/触摸点击或按住拖动切换格子为“可通行”或“空白/不可通行”。自定义地图宽高各 5–15、至少 20 格可通行、全部可通行格必须上下左右连成一片；不满足时不能保存。保存后设置页会显示摘要，可直接用该地图开局。空白/不可通行格不属于任何玩家，不能通行、攻击、建造；首都、无主设施、无主守军与其他随机要素仍按规则在该地图的可通行格上生成（无主设施数量约每 40 个可通行格 1 个）。你可以用编辑器的“首都标记”手动指定<b>最多 8 个固定首都</b>：未指定时首都完全自动分散；指定不足当前玩家数时自动补足，指定多于当前人数时从指定格中随机选若干座。自定义地图每局固定使用你保存的形状与首都标记，直到你再次编辑保存。</li>
+      <li><b>首都</b>：首都不再固定四角。系统随机选第一座，之后尽量选取离最近首都最远的可通行格，使四座首都尽量互相远离且每局位置不同；随机分配给所有座位（2–8 人，每名玩家按座位顺序获得蓝、红、绿、黄、紫、青、橙、粉之一）。首都初始 30 兵。自定义地图若指定了固定首都，则优先使用你指定的位置（随机分配给各座位），不足时再按上述规则自动分散补足。</li>
       <li><b>无主设施</b>：地图开局随机生成无主建筑，数量约每 40 个有效格 1 个，最多 8 个（面积不足 40 格时为 0；7×7 为 1 个，9×9 为 2 个，11×11 为 3 个）。类型在田地、兵营、矿场中随机；初始等级 Lv.1 40%、Lv.2 35%、Lv.3 25%。无主设施不生产，必须先派兵进入占领，之后归你所有；也可以先攻破无主守军再派兵进入。</li>
       <li><b>无主守军</b>：Lv.1 无主设施没有守军；Lv.2 有 45% 概率带 6–10 名无主守军；Lv.3 有 75% 概率带 12–20 名。无主守军不会移动、不会生产、也不会主动攻击，但被攻击时会按战斗规则<b>反击</b>。不能直接对有守军的无主格调遣；必须先花 1 粮攻击清空，再花 1 粮调兵进入。清空后该格仍是无主；无主守军不参与孤立崩塌判定。</li>
-      <li>先手随机。座位颜色固定：蓝方、红方、绿方、黄方，对应玩家 1–4。</li>
+      <li>先手随机。座位颜色固定：蓝方、红方、绿方、黄方、紫方、青方、橙方、粉方，对应玩家 1–8。</li>
       <li>开局库存为 3×倍率 粮草、40×倍率 金银；每个玩家在自己回合开始时获得建筑生产。先手在开局时立即获得一次生产（所以标准倍率下，先手第一次行动时实际是 <b>4 粮、60 金、首都 35 兵</b>）。</li>
-      <li><b>随机性</b>：地图形状与离散度、无主设施及守军、首都分散位置、先手、AI 风格/仇恨与成见、AI 外交判定、天灾的目标与场次。战斗、生产、建造、升级本身没有随机数。</li>
+      <li><b>随机性</b>：地图形状与离散度、无主设施及守军、首都位置（自定义地图中由玩家指定的固定首都除外）、先手、AI 风格/仇恨与成见、AI 外交判定、天灾的目标与场次。战斗、生产、建造、升级本身没有随机数。</li>
     </ul>
 
     <h3 id="m-editor">2.5 地图编辑器</h3>
     <ul>
       <li><b>进入</b>：设置页“地图尺寸与形状”选择“自定义地图（手动编辑）”，点击“打开地图编辑器”。若之前保存过自定义地图，会恢复显示；没有则先载入一张 9×9 全可通行草图。</li>
-      <li><b>画笔</b>：点击格子切换可通行/空白；按住拖动可连续涂同一状态。蓝色=可通行，深色=空白/不可通行。</li>
+      <li><b>画笔</b>：默认模式下点击格子切换可通行/空白；按住拖动可连续涂同一状态。蓝色=可通行，深色=空白/不可通行。</li>
+      <li><b>首都标记</b>：点击“首都标记”按钮（变为“首都标记：开”）后，左键点击蓝色可通行格放置或移除一个金色 ★ 首都，最多 8 个；空白格不能放首都。再次点击按钮回到涂格模式。关闭首都标记时，把带首都的格子涂成空白会同时移除该首都；改变画布尺寸会保留仍在新画布内的首都；全部清空会清除所有首都。</li>
       <li><b>画布尺寸</b>：可设置宽、高各 5–15；改变尺寸时保留左上角重叠部分。也可“全部填满”“全部清空”“重新载入已保存”。</li>
       <li><b>校验</b>：底部实时显示可通行格数与连通性。至少 20 格可通行且四方向连通才能“使用此地图”；不满足时按钮禁用并说明原因。</li>
-      <li><b>开局规则</b>：首都仍尽量分散、随机分配座位；无主设施与无主守军仍按可通行格数量与概率生成；先手仍随机。可通行格数量不足 40 时没有无主设施。</li>
+      <li><b>开局规则</b>：若你标了固定首都，优先使用这些格子并随机分配给座位；未标或标得比玩家数少时，其余首都仍按“尽量远离已有首都”的规则自动补足；标得比玩家数多时，从固定首都中随机选若干座。无主设施与无主守军仍按可通行格数量与概率生成并避开首都；先手仍随机。可通行格数量不足 40 时没有无主设施。</li>
     </ul>
 
     <h3 id="m-turn">3. 回合流程</h3>
@@ -780,7 +780,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
       <li>v1.11：困难与地狱 AI 在原有决策之外，会在旧启发式没有可选动作时用<b>有限深度搜索</b>推演“若我这样做、对手下回合如何反击”，在克隆的盘面上试走攻击、占领、调遣、建造、升级、拆除与迁都，比较领土、兵力、建筑、资源、首都安全与对手威胁后再落子；搜索不改动真实盘面、不消耗真实随机数、不触发天灾，也不能越过粮草/金银/单格升级/每局一次迁都等规则。AI 仍只读公开信息，不读取隐藏数据。</li>
       <li>AI 读取与人类相同的公开信息（领地、兵力、粮草、金银、建筑与等级、无主守军、外交关系、仇恨、首都位置），没有隐藏兵力或作弊视野。AI 会评估全图威胁，优先终结可占领/可打穿的敌首都，保护己方首都与关键连接格，把后方大军前送，集火、斩首、利用孤立崩塌与碉堡，并遵守每回合只能升级一个格子的限制。AI 还会<b>预测对手下回合可用的粮草、兵营与首都生产</b>：当对手凭现有兵力加下回合生产已经能攻破己方首都时，会立刻调兵回防，守不住则用迁都保存实力；当正面兵力明显不如对手时不硬拼，而是寻找薄弱的敌首都或高价值目标绕后、偷家。建造前还会预测对手下回合能否拿下该格：任何敌人能直接或先挪一步再吃掉的位置不建；农田/矿场远离前线，兵营不贴脸，碉堡必须有足够守军；已经在对手嘴边、下回合可能被拿走的己方建筑，会先调兵补到安全守军，再考虑进攻。</li>
       <li><b>简单</b>：更犹豫、进攻要求更高兵力差，扩张与升级较少，适合新手。<b>普通</b>：会评估建筑价值、斩首与基础升级、外交。<b>困难</b>：更少犹豫、更会储粮、集火、守关键格、升级和迁都（每局仅 1 次），会偷家与绕后。<b>地狱</b>：几乎不犹豫，更重视粮草储备、兵力集中、全图终结与高价值目标，最擅长抓住 0 兵首都、薄弱首都与孤立机会；首都危急时会果断迁都。AI 对AI 混战的胜负受座位、随机风格与地形局面影响很大，地狱不保证每局获胜。</li>
-      <li><b>AI 针对玩家</b>：设置页的全局开关，默认关闭。勾选后下方会出现“针对强度”滑条（50%–100%，步长 5，默认 50%）：<b>50%</b> 保持原有倾向（人类与其他玩家同等评估，只在同等条件下略偏向人类）；强度越高，AI 在选目标、斩首与外交时越倾向把人类放在前面；<b>100%</b> 时，只要仍有存活人类，AI 不再主动攻击或占领其他电脑的目标，而是把进攻/占领/斩首集中到存活人类身上。即使 100%，AI 仍会正常防守电脑的进攻、向无主地扩张、建造、升级、迁都与使用外交；所有人类出局后自动恢复普通混战。关闭开关则不针对人类，地狱等难度也一样，只按局势、仇恨与随机权重行动。此开关只改变目标偏好，不改变规则或资源，也不读取隐藏信息。</li>
+      <li><b>AI 针对玩家</b>：设置页的全局开关，默认关闭。开启后<b>强度固定为 75%</b>，不再提供强度滑条：与关闭时相比，AI 在选目标与斩首时对人类目标的偏好明显更高，会优先寻找人类首都和薄弱点，但不会只打人类，也不会放弃攻击其他电脑；关闭时地狱等难度同样不特意针对人类，只按局势、仇恨与随机权重行动。此开关只改变目标偏好，不改变规则或资源，也不读取隐藏信息。</li>
       <li><b>仇恨</b>：AI 会记住被攻击、被占领建筑/首都等事件并累积仇恨；被攻击的目标会获得仇恨加成，首都与高等级建筑损失会加重仇恨；仇恨每回合缓慢衰减。高仇恨会提高对该玩家的攻击优先级，甚至让 AI 打破互不侵犯/合作约定；玩家可通过外交暂时缓和。</li>
       <li><b>随机性</b>：地图形状与离散度、无主设施（类型、等级、守军）、首都位置、先手、AI 风格/仇恨/成见、AI 外交是否被接受、天灾的类型/目标/时点/场次。战斗、生产、建造、升级本身没有随机数。</li>
       <li>标准 9×9 局通常约 20–40 个完整回合；难度、打法、天灾与地图尺寸都会明显改变时长。不规则地图与 15×15 大地图通常更长。</li>
@@ -821,10 +821,10 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
       <li><b>开局资源</b>：3 粮/40 金 × 每座位倍率（1–3 倍）；先手开局立即生产一次；AI 与人类完全同规则、同信息。</li>
       <li><b>回合与资源</b>：行动无上限、无维护费、无资源上限、无撤销；天灾在回合开始生产后结算。</li>
       <li><b>AI 与随机性</b>：AI 风格与仇恨权重开局随机（每项 0.40–1.90，共 10 项）；AI 每回合最多发一条外交；外交仅 AI 参与；AI 全部使用公开信息，不获得额外资源或隐藏信息；其临场判断（例如预测对手下回合可投入的兵力）只基于当前公开盘面与规则推演，不读取未公开数据。天灾、地图、无主设施、首都位置、AI 权重与外交判定带来随机性，战斗与生产没有随机数。</li>
-      <li><b>地图编辑器</b>：自定义地图宽高各 5–15，至少 20 格可通行，全部可通行格四邻接连通；空白格为不可通行。保存后只保存在当前页面（刷新后重置），设置页会显示尺寸与可通行格数；首都、无主设施与无主守军等仍按原有随机规则在可通行格上生成，无主设施数量约每 40 个可通行格 1 个（不足 40 格为 0）。自定义地图本身的形状、位置不再随机。</li>
+      <li><b>地图编辑器</b>：自定义地图宽高各 5–15，至少 20 格可通行，全部可通行格四邻接连通；空白格为不可通行。保存后只保存在当前页面（刷新后重置），设置页会显示尺寸、可通行格数与固定首都数；可用“首都标记”手动指定最多 8 个固定首都（必须放在可通行格上），否则仍按“尽量互相远离”的规则在可通行格上自动生成；无主设施与无主守军数量约每 40 个可通行格 1 个（不足 40 格为 0）。自定义地图本身的形状、位置不再随机。</li>
       <li><b>观战暂停</b>：只有电脑行动回合可以暂停；点击后立即冻结 AI 行动与回合推进，不弹遮罩、不自动选中、不改变任何状态，棋盘与情报保持可见；再次点击从原处继续。人类回合没有暂停按钮。</li>
       <li><b>天灾特效</b>：命中格高亮、准星、标签与洪水 2×2 范围框只是显示，持续约 3.6 秒，不影响结算；天灾信息显示在屏幕顶部横条，避免遮挡命中格。点击“知道了”或继续对局后特效立即结束。</li>
-      <li><b>AI 针对强度</b>：仅在“AI 针对玩家”开启时生效的滑条（50%–100%，默认 50%）。50% 等于原有倾向；100% 时只要还有存活人类，AI 不主动攻击/占领其他电脑，但仍会防守电脑、向无主地扩张、建造、升级、迁都与使用外交；所有人类出局后恢复混战。人类玩家无法窥见 AI 的隐藏信息，开关也不改变规则与资源。</li>
+      <li><b>AI 针对玩家</b>：设置页全局开关，默认关闭；开启后按固定 <b>75%</b> 强度生效，不提供强度滑条。相比关闭时，AI 在选目标与斩首时对人类首都和薄弱点的偏好明显更高，但仍会与电脑交战、防守、扩张、建造、升级与迁都，并非只打人类。关闭时地狱等难度也不特意针对人类。该开关只改变目标偏好，不改变规则或资源。</li>
     </ul>
 
     <h3 id="m-faq">17. 常见问题</h3>
@@ -847,7 +847,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
     <h4>天灾多久一次？</h4>
     <p>至少每 3 个大轮（4 个玩家回合为一大轮）一次，地图最大边越大越频繁；每次 1–3 场。详细间隔与概率见第 15 节。天灾不会直接淘汰你，也不会毁掉首都建筑。</p>
     <h4>“AI 针对玩家”是什么？</h4>
-    <p>设置页的全局开关，默认关闭。开启后会出现 50%–100% 的“针对强度”滑条：50% 是原来的倾向（同等条件下略偏向人类），数值越高 AI 越把人类放在进攻/斩首/外交的前面，100% 时只要有存活人类，AI 只主动攻击与占领人类目标，不再主动打其他电脑（仍会防守电脑、扩张、建造、升级与迁都）；所有人类出局后恢复混战。关闭时地狱等难度也不会特意针对人类。它只改变目标偏好，不改变规则或资源。</p>
+    <p>设置页的全局开关，默认关闭。开启后 AI 按固定 <b>75%</b> 强度行动：在选目标与斩首时更优先人类的首都和薄弱点，但不会只打人类，仍会正常与电脑交战、防守、扩张、建造、升级与迁都。设置页不再提供强度滑条。关闭时地狱等难度也不会特意针对人类。它只改变目标偏好，不改变规则或资源。</p>
     <h4>人类能发外交吗？</h4>
     <p>不能。v1.7 起外交为电脑专属；人类不能发送、接收或查看 AI 之间的外交消息。人类通过战斗、迁都、升级、碉堡、建造与天灾应对来博弈。</p>
     <h4>开局物资倍率影响什么？</h4>
@@ -857,11 +857,11 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
     <h4>天灾和随机性是不是太多？</h4>
     <p>战斗、生产、建造、升级都没有随机数；随机只影响开局布置、AI 风格/外交与天灾。天灾间隔至少 3 大轮，且不会直接淘汰玩家。</p>
     <h4>怎么自定义地图形状？</h4>
-    <p>设置页“地图尺寸与形状”里选择“自定义地图（手动编辑）”，点“打开地图编辑器”。点击或按住拖动切换蓝色可通行格与深色空白格；宽高可设 5–15，改变尺寸会保留左上角重叠部分。至少留 20 格可通行且四邻接连成一片，才能点“使用此地图”。保存后回到设置页直接开始；空白格不能通行、攻击或建造。自定义地图刷新页面后重置，可用“重新载入已保存”恢复本次保存。</p>
+    <p>设置页“地图尺寸与形状”里选择“自定义地图（手动编辑）”，点“打开地图编辑器”。点击或按住拖动切换蓝色可通行格与深色空白格；宽高可设 5–15，改变尺寸会保留左上角重叠部分。至少留 20 格可通行且四邻接连成一片，才能点“使用此地图”。要固定首都位置时，点“首都标记”后在可通行格上点选最多 8 个金色 ★ 首都，再点一次回到涂格。保存后回到设置页直接开始；未标首都或标得不够时会自动补足，标得比玩家多时随机选用。空白格不能通行、攻击或建造。自定义地图刷新页面后重置，可用“重新载入已保存”恢复本次保存。</p>
     <h4>观战暂停怎么用？会改变结果吗？</h4>
     <p>电脑回合时点右上角“暂停观战”即可冻结 AI 行动与回合推进，再点“继续观战”恢复。暂停只冻结进度，不弹遮罩、不自动选中、不改变任何状态或随机数，棋盘始终完整可见；人类回合没有暂停按钮。</p>
-    <h4>针对强度 100% 是什么？</h4>
-    <p>勾选“AI 针对玩家”后出现滑条（50%–100%）。100% 时只要还有存活人类，AI 不主动攻击/占领其他电脑，只把进攻和占领集中在人类身上；但仍会防守电脑的进攻、向无主地扩张、建造、升级、迁都，也与 AI 互发外交。人类全部出局后恢复普通混战。50% 是原有倾向（同等条件下略偏向人类）。</p>
+    <h4>“AI 针对玩家”的强度能调吗？</h4>
+    <p>不能。v1.12 起取消了强度滑条，勾选后固定按 75% 强度生效；它提高 AI 对人类目标的偏好，但不会让 AI 只打人类，关闭开关则不针对人类。</p>
     <h4>天灾特效怎么看？</h4>
     <p>天灾发生时，棋盘上实际受影响的格子会高亮并显示类型标签约 3.6 秒：黄色准星=雷暴，绿色脉冲框=蝗灾，蓝色 2×2 范围框与准星=洪水。天灾信息显示在顶部横条，不再遮住命中格；点“知道了”后横条关闭、特效停止。特效只是提示，不改变结算。</p>
     <div class="manual-close-row"><button class="pbtn" id="btn-manual-close2">关闭说明书</button></div>
@@ -876,7 +876,7 @@ var GameCore = (function () {
   'use strict';
 
   var CONFIG = {
-    version: '1.11.0',
+    version: '1.12.0',
     minPlayers: 2,
     maxPlayers: 8,
     sizes: [7, 9, 11],
@@ -1084,7 +1084,7 @@ var GameCore = (function () {
       dispersion: CONFIG.irregular.defaultDispersion,
       landCount: width * height,
       targetHuman: false,
-      targetHumanStrength: 50,
+      targetHumanStrength: 75,
       phase: 'playing',
       winner: null,
       log: [],
@@ -1249,15 +1249,26 @@ var GameCore = (function () {
     }
     return out;
   }
-  /* 首都：先随机一格，之后每一步都从“到最近已选首都的图距离尽可能远”的格子里随机挑选。 */
-  function pickCapitals(state, rng) {
-    var land = [];
-    for (var i = 0; i < state.cells.length; i++) if (!state.cells[i].blocked) land.push(i);
+  /* 首都：自定义地图可指定最多 8 个固定首都，座位分配顺序随机；
+     固定首都少于玩家数时按“到最近已选首都的图距离尽可能远”自动补足；未指定时全部自动生成。 */
+  function pickCapitals(state, rng, fixed) {
+    var land = [], landSet = new Uint8Array(state.cells.length);
+    for (var i = 0; i < state.cells.length; i++) if (!state.cells[i].blocked) { land.push(i); landSet[i] = 1; }
     land = shuffle(rng, land);
     var chosen = [];
     if (!land.length) return chosen;
-    chosen.push(land[0]);
-    var dists = [bfsDistances(state, [land[0]])];
+    if (fixed && fixed.length) {
+      var fpool = [];
+      for (var fi = 0; fi < fixed.length; fi++) {
+        var fid = Math.floor(Number(fixed[fi]));
+        if (fid >= 0 && fid < landSet.length && landSet[fid]) fpool.push(fid);
+      }
+      fpool = shuffle(rng, fpool);
+      for (var fj = 0; fj < fpool.length && chosen.length < state.players.length; fj++) chosen.push(fpool[fj]);
+    }
+    if (!chosen.length) chosen.push(land[0]);
+    var dists = [];
+    for (var cd0 = 0; cd0 < chosen.length; cd0++) dists.push(bfsDistances(state, [chosen[cd0]]));
     while (chosen.length < state.players.length && chosen.length < land.length) {
       var best = -1, pool = [];
       for (var j = 0; j < land.length; j++) {
@@ -1323,7 +1334,24 @@ var GameCore = (function () {
       }
     }
     if (queue.length !== land) return { ok: false, reason: '地图必须上下左右连成一片（当前有 ' + (land - queue.length) + ' 格不连通）' };
-    return { ok: true, width: width, height: height, mask: mask, landCount: land };
+    // 可选的自定义首都：最多 CONFIG.maxPlayers 个，必须是可通行格，重复的序号自动合并。
+    var capitals = [];
+    if (raw.capitals != null) {
+      if (!Array.isArray(raw.capitals)) return { ok: false, reason: '首都位置数据无效' };
+      if (raw.capitals.length > CONFIG.maxPlayers) return { ok: false, reason: '最多只能指定 ' + CONFIG.maxPlayers + ' 个首都' };
+      var usedCap = {};
+      for (var ci = 0; ci < raw.capitals.length; ci++) {
+        var rawIdx = raw.capitals[ci];
+        var capIdx = Number(rawIdx);
+        if (rawIdx === '' || rawIdx == null || !isFinite(capIdx) || Math.floor(capIdx) !== capIdx || capIdx < 0 || capIdx >= total) {
+          return { ok: false, reason: '首都位置超出地图范围' };
+        }
+        if (!mask[capIdx]) return { ok: false, reason: '首都必须放在可通行格上' };
+        if (!usedCap[capIdx]) { usedCap[capIdx] = 1; capitals.push(capIdx); }
+      }
+      capitals.sort(function (a, b) { return a - b; });
+    }
+    return { ok: true, width: width, height: height, mask: mask, landCount: land, capitals: capitals };
   }
 
   function generateMap(state, rng, plan) {
@@ -1332,7 +1360,7 @@ var GameCore = (function () {
       if (plan) applyIrregularPlan(state, plan);
       else makeIrregularShape(state, rng, state.cellTarget || CONFIG.irregular.defaultCells, state.dispersion);
     }
-    var caps = pickCapitals(state, rng);
+    var caps = pickCapitals(state, rng, plan && plan.capitals);
     for (var s = 0; s < state.players.length; s++) {
       var ci = caps[s];
       if (ci === undefined) continue;
@@ -1400,7 +1428,7 @@ var GameCore = (function () {
       width = custom.width; height = custom.height;
       cellTarget = custom.landCount;
       dispersion = 0;
-      shapePlan = { width: width, height: height, mask: custom.mask, landCount: custom.landCount };
+      shapePlan = { width: width, height: height, mask: custom.mask, landCount: custom.landCount, capitals: custom.capitals };
     }
     var state = makeBaseState(width, height, opts.seats, seed);
     state.shape = shape;
@@ -1408,7 +1436,7 @@ var GameCore = (function () {
     state.dispersion = dispersion;
     state.landCount = shapePlan && shape === 'custom' ? shapePlan.landCount : width * height;
     state.targetHuman = !!opts.targetHuman;
-    state.targetHumanStrength = Math.max(50, Math.min(100, Math.round(Number(opts.targetHumanStrength) || 50)));
+    state.targetHumanStrength = Math.max(50, Math.min(100, Math.round(Number(opts.targetHumanStrength) || 75)));
     generateMap(state, rng, shapePlan);
     initAiStyles(state, rng);
     var first = randInt(rng, state.players.length);
@@ -2150,7 +2178,7 @@ var GameCore = (function () {
     state.turnSeq = 0; state.upgradedTurn = -1;
     state.upgradedCell = -1;
     state.dispersion = CONFIG.irregular.defaultDispersion;
-  state.shape = 'rect'; state.cellTarget = 0; state.landCount = n * n; state.targetHuman = false; state.targetHumanStrength = 50;
+  state.shape = 'rect'; state.cellTarget = 0; state.landCount = n * n; state.targetHuman = false; state.targetHumanStrength = 75;
     state.diplo = { messages: [], stance: {}, sentTurn: emptySeatArray(state.players.length, -1), nextId: 1 };
     state.disaster = { nextTurn: 999999, lastTurn: -1, count: 0 };
     return state;
@@ -2159,7 +2187,7 @@ var GameCore = (function () {
   /* ---------- AI ---------- */
   var AI_CFG = {
     easy:   { skip: 0.12, attackMargin: 0, buildRandom: 0.30, expandPcts: [50, 67], annexPct: 50, targetCapital: true, defend: true, combo: false, marchPct: 50, marchMin: 5, marchMinBig: 12, reinforcePct: 50, capGuard: 0, capDanger: 1, noise: 0.80, upgradeChance: 0.03, upgradeMax: 1, saveFood: 0, targetWeakest: false, diploChance: 0.04, diploRespect: 10, support: false, focusFire: false, betrayal: 0.22, keyDefense: false, bridgeDefense: false, preferHuman: 0, grudgeMult: 0.25, supportWeight: 1.2, reinforceMax: 60, reinforceDonorMin: 5, staging: false, grudgeBreak: 999, isoWeight: 0.3, relocate: false, buildingGuard: false },
-    normal: { skip: 0.035, attackMargin: 0, buildRandom: 0.12, expandPcts: [50, 67], annexPct: 67, targetCapital: true, defend: true, combo: true, marchPct: 50, marchMin: 5, marchMinBig: 10, reinforcePct: 50, capGuard: 0, capDanger: 2, noise: 0.55, upgradeChance: 0.22, upgradeMax: 1, diploChance: 0.12, diploRespect: 8, support: false, focusFire: false, betrayal: 0.10, keyDefense: false, bridgeDefense: false, preferHuman: 0, grudgeMult: 0.35, supportWeight: 1.4, reinforceMax: 65, reinforceDonorMin: 5, staging: false, grudgeBreak: 999, isoWeight: 0.8, relocate: false, buildingGuard: true },
+    normal: { skip: 0.035, attackMargin: 0, buildRandom: 0.12, expandPcts: [50, 67], annexPct: 67, targetCapital: true, defend: true, combo: true, marchPct: 50, marchMin: 5, marchMinBig: 10, reinforcePct: 50, capGuard: 0, capDanger: 2, noise: 0.55, upgradeChance: 0.22, upgradeMax: 1, diploChance: 0.12, diploRespect: 8, support: false, focusFire: false, betrayal: 0.10, keyDefense: false, bridgeDefense: false, preferHuman: 0, grudgeMult: 0.35, supportWeight: 1.4, reinforceMax: 65, reinforceDonorMin: 5, staging: false, grudgeBreak: 999, isoWeight: 0.8, relocate: false, buildingGuard: true, demolishEconomy: true },
     hard:   { attackFood: 2, skip: 0, attackMargin: 0, buildRandom: 0, expandPcts: [50, 75], annexPct: 67, targetCapital: true, defend: true, combo: true, marchPct: 60, marchMin: 4, marchMinBig: 8, reinforcePct: 50, capGuard: 3, capDanger: 2, noise: 0.12, upgradeChance: 0.55, upgradeMax: 2, saveFood: 1, targetWeakest: true, diploChance: 0.22, diploRespect: 6, support: true, focusFire: true, capRush: true, betrayal: 0.0, annexFirst: true, demolishEconomy: true, keyDefense: true, bridgeDefense: false, preferHuman: 0, grudgeMult: 0.5, supportWeight: 1.6, reinforceMax: 75, reinforceDonorMin: 5, staging: false, grudgeBreak: 14, isoWeight: 1.2, relocate: true, buildingGuard: false },
     hell:   { skip: 0, attackMargin: 0, buildRandom: 0, expandPcts: [50, 75], annexPct: 67, targetCapital: true, defend: true, combo: true, marchPct: 75, marchMin: 4, reinforcePct: 50, capGuard: 3, capDanger: 2, noise: 0.04, upgradeChance: 0.55, upgradeMax: 2, saveFood: 5, annexPct: 50, targetWeakest: true, diploChance: 0.18, diploRespect: 4, support: true, focusFire: true, capRush: true, betrayal: 0.0, annexFirst: true, demolishEconomy: true, keyDefense: false, bridgeDefense: true, preferHuman: 0, grudgeMult: 0.65, supportWeight: 2.0, reinforceMax: 75, reinforceDonorMin: 5, staging: false, grudgeBreak: 10, attackFood: 2, isoWeight: 1.6, rearPush: 12, marchMinBig: 10, relocate: true, buildingGuard: false }
   };
@@ -2193,7 +2221,7 @@ var GameCore = (function () {
     var random = rng || Math.random;
     /* 地狱默认不针对玩家；只有在设置里开启“AI 针对玩家”时，才给所有电脑一个按难度递增的偏置。 */
     var humanHunt = { easy: 0, normal: 3, hard: 6, hell: 12 };
-    var huntStrength = state.targetHuman ? Math.max(50, Math.min(100, Number(state.targetHumanStrength) || 50)) : 50;
+    var huntStrength = state.targetHuman ? Math.max(50, Math.min(100, Number(state.targetHumanStrength) || 75)) : 50;
     var huntT = (huntStrength - 50) / 50;
     var humanBias = state.targetHuman ? (humanHunt[level] || 0) * (1 + 2 * huntT) : (cfg.preferHuman || 0);
     /* 针对强度 100% 时，在仍有存活人类玩家的对局里，电脑只把人类玩家当作攻击/占领目标；
@@ -3078,26 +3106,45 @@ var GameCore = (function () {
       if (up) return up;
     }
 
-    /* 5b. 困难：后期兵营过多、粮草不足时，拆掉后方兵营换田地 */
-    if (cfg.demolishEconomy && gold >= CONFIG.buildings.farm.cost && state.round >= 8 && food < 12) {
-      var emptyOwn = 0, barCount = 0, mineCount = 0;
-      for (var de1 = 0; de1 < own.length; de1++) {
-        var dc = state.cells[own[de1]];
-        if (!dc.building) emptyOwn++;
-        else if (dc.building === 'barracks') barCount++;
-        else if (dc.building === 'mine') mineCount++;
-      }
+    /* 5b. 拆除用不到或守不住的建筑：被吃前拆掉保本；后方多余的兵营与用不到的碉堡及时变现 */
+    if (cfg.demolishEconomy) {
+      var demos = [];
       var dIncome = incomeInfo(state, me);
-      if (emptyOwn === 0 && barCount >= 12 && mineCount >= 2 && dIncome.food < 12) {
-        var demos = [];
-        for (var de2 = 0; de2 < own.length; de2++) {
-          var dci = own[de2], dcell = state.cells[dci];
-          if (dci === capIdx || dcell.building !== 'barracks' || enemyDist[dci] < 4) continue;
-          demos.push({ type: 'demolish', seat: me, cell: dci, score: 10 + enemyDist[dci] * 0.2 });
-        }
-        var demo = choose(demos);
-        if (demo) return demo;
+      var dBars = 0;
+      for (var db0 = 0; db0 < own.length; db0++) {
+        if (state.cells[own[db0]].building === 'barracks') dBars++;
       }
+      var maxBarsNow = Math.max(4, Math.ceil(own.length * 0.18));
+      for (var de2 = 0; de2 < own.length; de2++) {
+        var dci = own[de2], dcell = state.cells[dci];
+        if (!dcell.building || dcell.building === 'capital' || dci === capIdx) continue;
+        var dRefund = demolishRefund(dcell.building, dcell.level || 1);
+        var dDoomed = false, dThreat = 0;
+        if (enemyDist[dci] <= 2) {
+          for (var de3 = 0; de3 < state.players.length; de3++) {
+            if (de3 === me || !state.players[de3] || !state.players[de3].alive) continue;
+            var dInfo = enemyCaptureInfo(dci, de3, -1);
+            if (dInfo.can) { dDoomed = true; if (dInfo.force > dThreat) dThreat = dInfo.force; }
+          }
+        }
+        var dScore = 0;
+        if (dDoomed) {
+          /* 对手下回合能拿走：先拆掉，拿回一半投入，并把空地带给对方。 */
+          dScore = 60 + dRefund * 0.2 + dThreat * 0.15;
+        } else if (dcell.building === 'bunker' && enemyDist[dci] >= 3) {
+          /* 碉堡只在被攻击时有用；周围两格内没有敌人就是闲置防御。 */
+          dScore = 14 + dRefund * 0.18;
+        } else if (dcell.building === 'barracks' && enemyDist[dci] >= 3 && dBars > maxBarsNow) {
+          /* 兵营数量超过领地所需，优先拆最靠后的。 */
+          dScore = 10 + dRefund * 0.18 + (dBars - maxBarsNow) * 1.5;
+        } else if (dcell.building === 'barracks' && enemyDist[dci] >= 3 && dBars >= 4 && dIncome.food < 4 && food < 10) {
+          /* 粮草紧张时，后方兵营既送不上前线也换不回粮，拆掉换启动资金。 */
+          dScore = 8 + dRefund * 0.15;
+        }
+        if (dScore > 0) demos.push({ type: 'demolish', seat: me, cell: dci, score: dScore + random() * 0.2 });
+      }
+      var demo = choose(demos);
+      if (demo) return demo;
     }
 
     /* 6. 建造：按风格补经济、前线兵营 */
@@ -3448,7 +3495,7 @@ var GameCore = (function () {
     for (var ha = 0; ha < state.players.length; ha++) if (ha !== me && state.players[ha].alive) otherAlive++;
     var anyHumanAlive = false;
     for (var hc = 0; hc < state.players.length; hc++) if (hc !== me && state.players[hc].alive && state.players[hc].kind === 'human') anyHumanAlive = true;
-    var huntStrength = state.targetHuman ? Math.max(50, Math.min(100, Number(state.targetHumanStrength) || 50)) : 50;
+    var huntStrength = state.targetHuman ? Math.max(50, Math.min(100, Number(state.targetHumanStrength) || 75)) : 50;
     var humanHunt = { easy: 0, normal: 3, hard: 6, hell: 12 };
     var humanBias = state.targetHuman ? (humanHunt[cfg.levelName] || 0) * (1 + 2 * (huntStrength - 50) / 50) : (cfg.preferHuman || 0);
     var humanOnly = state.targetHuman && huntStrength >= 100 && anyHumanAlive;
@@ -4132,7 +4179,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       cellCount: CONFIG.irregular.defaultCells,
       dispersion: CONFIG.irregular.defaultDispersion,
       targetHuman: false,
-      targetHumanStrength: 50,
+      targetHumanStrength: 75,
       customMap: null,
       seats: [
         { kind: 'human', level: 'normal', name: '蓝方', boost: 1 },
@@ -4195,9 +4242,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     el.customSummary = $('custom-summary');
     el.btnOpenEditor = $('btn-open-editor');
     el.chkTargetHuman = $('chk-target-human');
-    el.targetStrengthRow = $('target-strength-row');
-    el.setupTargetStrength = $('setup-target-strength');
-    el.setupTargetStrengthVal = $('setup-target-strength-val');
     el.btnPauseAi = $('btn-pause-ai');
     el.editorGrid = $('editor-grid');
     el.editorWidth = $('editor-width');
@@ -4207,6 +4251,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     el.btnEditorFill = $('btn-editor-fill');
     el.btnEditorClear = $('btn-editor-clear');
     el.btnEditorReset = $('btn-editor-reset');
+    el.btnEditorCaps = $('btn-editor-caps');
     el.btnEditorSave = $('btn-editor-save');
     el.setupSeats = $('setup-seats');
     el.setupPlayerCount = $('setup-player-count');
@@ -4303,14 +4348,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     if (el.shapeIrr) el.shapeIrr.classList.toggle('on', irr);
     if (el.shapeCustom) el.shapeCustom.classList.toggle('on', cus);
     if (el.chkTargetHuman) el.chkTargetHuman.checked = !!app.settings.targetHuman;
-    var ts = clamp(Math.round(Number(app.settings.targetHumanStrength) || 50), 50, 100);
-    app.settings.targetHumanStrength = ts;
-    if (el.setupTargetStrength) el.setupTargetStrength.value = ts;
-    if (el.setupTargetStrengthVal) el.setupTargetStrengthVal.textContent = ts + '%';
-    if (el.targetStrengthRow) el.targetStrengthRow.classList.toggle('hidden', !app.settings.targetHuman);
+    app.settings.targetHumanStrength = 75;
     if (el.customSummary) {
       var cm = app.settings.customMap;
-      el.customSummary.textContent = cm ? ('已保存：' + cm.width + '×' + cm.height + '，可通行 ' + (cm.landCount != null ? cm.landCount : cm.mask.filter(function (v) { return v; }).length) + ' 格') : '尚未编辑自定义地图';
+      el.customSummary.textContent = cm ? ('已保存：' + cm.width + '×' + cm.height + '，可通行 ' + (cm.landCount != null ? cm.landCount : cm.mask.filter(function (v) { return v; }).length) + ' 格' + ((cm.capitals && cm.capitals.length) ? ('，固定首都 ' + cm.capitals.length + ' 个') : '，首都自动分散')) : '尚未编辑自定义地图';
     }
     el.setupSizes.innerHTML = SIZES.map(function (n) {
       var i = S[n];
@@ -4425,14 +4466,20 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     if (app.settings.shape !== 'custom') app.editorPrevShape = app.settings.shape;
     else if (!app.editorPrevShape) app.editorPrevShape = 'rect';
     var saved = app.settings.customMap;
-    var w = 9, h = 9, mask = [];
+    var w = 9, h = 9, mask = [], caps = [];
     if (saved && saved.width >= 5 && saved.width <= 15 && saved.height >= 5 && saved.height <= 15 && saved.mask) {
       w = saved.width; h = saved.height;
       for (var i = 0; i < w * h; i++) mask.push(saved.mask[i] ? 1 : 0);
+      if (saved.capitals && saved.capitals.length) {
+        for (var si = 0; si < saved.capitals.length; si++) {
+          var sv = saved.capitals[si];
+          if (typeof sv === 'number' && sv >= 0 && sv < w * h && mask[sv] && caps.indexOf(sv) < 0 && caps.length < (CONFIG.maxPlayers || 8)) caps.push(sv);
+        }
+      }
     } else {
       for (var j = 0; j < w * h; j++) mask.push(1);
     }
-    app.editor = { width: w, height: h, mask: mask };
+    app.editor = { width: w, height: h, mask: mask, capitals: caps, capMode: false };
     app.editorPaint = false;
     renderEditor();
     showScreen('editor');
@@ -4445,7 +4492,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     if (el.editorHeight) el.editorHeight.value = ed.height;
     var cells = [];
     for (var i = 0; i < ed.width * ed.height; i++) {
-      cells.push('<div class="editor-cell' + (ed.mask[i] ? ' on' : '') + '" data-ec="' + i + '"></div>');
+      cells.push('<div class="editor-cell' + (ed.mask[i] ? ' on' : '') + ((ed.capitals || []).indexOf(i) >= 0 ? ' cap' : '') + '" data-ec="' + i + '" title="' + ((ed.capitals || []).indexOf(i) >= 0 ? '首都' : '') + '"></div>');
     }
     el.editorGrid.style.gridTemplateColumns = 'repeat(' + ed.width + ', minmax(0, 1fr))';
     el.editorGrid.innerHTML = cells.join('');
@@ -4456,10 +4503,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     var ed = app.editor;
     if (!ed || !el.editorStatus) return;
     var st = editorStats(ed.width, ed.height, ed.mask);
+    var capN = (ed.capitals || []).length;
     var txt, bad = false;
     if (st.count < 20) { txt = '可通行 ' + st.count + ' 格：至少需要 20 格。'; bad = true; }
     else if (!st.connected) { txt = '可通行 ' + st.count + ' 格，但未连通：有 ' + st.stray + ' 格没有与主区域上下左右相连。'; bad = true; }
     else { txt = '可通行 ' + st.count + ' 格，四邻接连通 ✓ 可以使用。'; }
+    txt += ' 固定首都 ' + capN + ' / ' + (CONFIG.maxPlayers || 8) + ' 个' + (capN ? '（其余首都自动分散补足）' : '（不指定时首都自动分散）') + '。';
+    if (el.btnEditorCaps) {
+      el.btnEditorCaps.textContent = ed.capMode ? '首都标记：开' : '首都标记：关';
+      el.btnEditorCaps.classList.toggle('primary', !!ed.capMode);
+    }
     el.editorStatus.textContent = txt;
     el.editorStatus.className = 'editor-status ' + (bad ? 'bad' : 'ok');
     if (el.btnEditorSave) el.btnEditorSave.disabled = bad;
@@ -4470,9 +4523,22 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     if (!ed || idx < 0 || idx >= ed.width * ed.height) return;
     if (!!ed.mask[idx] === !!val) return;
     ed.mask[idx] = val ? 1 : 0;
-    var node = el.editorGrid.querySelector('[data-ec="' + idx + '"]');
-    if (node) node.classList.toggle('on', !!val);
-    updateEditorStatus();
+    if (!val) { var cp = (ed.capitals || []).indexOf(idx); if (cp >= 0) ed.capitals.splice(cp, 1); }
+    renderEditor();
+  }
+
+  function toggleEditorCapital(idx) {
+    var ed = app.editor;
+    if (!ed || idx < 0 || idx >= ed.width * ed.height) return;
+    ed.capitals = ed.capitals || [];
+    if (!ed.mask[idx]) { toast('首都必须放在可通行格上，请先把它涂成可通行格。', true); return; }
+    var pos = ed.capitals.indexOf(idx);
+    if (pos >= 0) { ed.capitals.splice(pos, 1); }
+    else {
+      if (ed.capitals.length >= (CONFIG.maxPlayers || 8)) { toast('最多只能指定 8 个首都。', true); return; }
+      ed.capitals.push(idx);
+    }
+    renderEditor();
   }
 
   function resizeEditor(w, h) {
@@ -4484,7 +4550,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     for (var r = 0; r < h; r++) for (var c = 0; c < w; c++) {
       next.push((r < ed.height && c < ed.width) ? ed.mask[r * ed.width + c] : 0);
     }
-    ed.width = w; ed.height = h; ed.mask = next;
+    var nextCaps = [];
+    var oldCaps = ed.capitals || [];
+    for (var ci = 0; ci < oldCaps.length; ci++) {
+      var cr = Math.floor(oldCaps[ci] / ed.width), cc = oldCaps[ci] % ed.width;
+      if (cr < h && cc < w && next[cr * w + cc]) nextCaps.push(cr * w + cc);
+    }
+    ed.width = w; ed.height = h; ed.mask = next; ed.capitals = nextCaps;
     renderEditor();
   }
 
@@ -4492,21 +4564,22 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     var ed = app.editor;
     if (!ed) return;
     for (var i = 0; i < ed.mask.length; i++) ed.mask[i] = val ? 1 : 0;
+    if (!val) ed.capitals = [];
     renderEditor();
   }
 
   function saveEditorMap() {
     var ed = app.editor;
     if (!ed) return;
-    var chk = Core.validateCustomMap({ width: ed.width, height: ed.height, mask: ed.mask });
+    var chk = Core.validateCustomMap({ width: ed.width, height: ed.height, mask: ed.mask, capitals: (ed.capitals || []).slice() });
     if (!chk.ok) { toast(chk.reason, true); return; }
-    app.settings.customMap = { width: chk.width, height: chk.height, mask: Array.prototype.slice.call(chk.mask), landCount: chk.landCount };
+    app.settings.customMap = { width: chk.width, height: chk.height, mask: Array.prototype.slice.call(chk.mask), landCount: chk.landCount, capitals: (chk.capitals || []).slice() };
     app.settings.shape = 'custom';
     app.settings.width = chk.width;
     app.settings.height = chk.height;
     showScreen('setup');
     renderSetup();
-    toast('自定义地图已保存：' + chk.width + '×' + chk.height + '，可通行 ' + chk.landCount + ' 格。');
+    toast('自定义地图已保存：' + chk.width + '×' + chk.height + '，可通行 ' + chk.landCount + ' 格' + ((chk.capitals && chk.capitals.length) ? ('，固定首都 ' + chk.capitals.length + ' 个') : '，首都自动分散') + '。');
   }
 
   /* ---------- 天灾画面特效 ---------- */
@@ -4609,9 +4682,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     if (shape === 'custom') {
       var cv = Core.validateCustomMap(opts.customMap);
       if (!cv.ok) { throw new Error(cv.reason); }
-      customMap = { width: cv.width, height: cv.height, mask: Array.prototype.slice.call(cv.mask), landCount: cv.landCount };
+      customMap = { width: cv.width, height: cv.height, mask: Array.prototype.slice.call(cv.mask), landCount: cv.landCount, capitals: (cv.capitals || []).slice() };
     }
-    var targetStrength = clamp(Math.round(Number(opts.targetHumanStrength) || 50), 50, 100);
+    var targetStrength = 75;
     var cellCount = Core.normalizeCellCount(opts.cellCount != null ? opts.cellCount : CONFIG.irregular.defaultCells);
     var dispersion = Core.normalizeDispersion(opts.dispersion != null ? opts.dispersion : CONFIG.irregular.defaultDispersion);
     var targetHuman = !!opts.targetHuman;
@@ -5079,7 +5152,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     if (!app.state || !el.boardWrap) return;
     var w = app.state.width, h = app.state.height;
     var maxW = el.boardWrap.clientWidth - 10;
-    var maxH = el.boardWrap.clientHeight - 10;
+    var singleCol = (typeof window.matchMedia === 'function') && window.matchMedia('(max-width:1100px)').matches;
+    var maxH = singleCol ? Math.min(window.innerHeight * 0.62, 660) - 10 : el.boardWrap.clientHeight - 10;
     if (maxW <= 0) maxW = 480;
     if (maxH <= 0) maxH = 480;
     var px = Math.floor(Math.min(maxW / w, maxH / h));
@@ -5144,7 +5218,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
         if (cell.building) {
           var spr = getSprite(cell.building, cell.owner === null ? '#767d92' : COLORS[cell.owner], cell.owner === null);
           if (spr) {
-            var sprSize = Math.max(16, Math.round(px * 0.68));
+            var sprSize = Math.max(8, Math.round(px * 0.68));
             var dx = x + Math.floor((px - sprSize) / 2);
             var dy = y + Math.floor((px - sprSize) / 2) - Math.max(1, Math.floor(px * 0.03));
             ctx.drawImage(spr, dx, dy, sprSize, sprSize);
@@ -5157,34 +5231,39 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
         }
         if (cell.owner !== null || cell.troops > 0) {
           var txt = String(cell.troops);
-          var fs = Math.max(9, Math.round(px * 0.28));
-          if (txt.length >= 4) fs = Math.max(8, Math.round(px * 0.22));
+          var fs = Math.max(5, Math.round(px * 0.28));
+          if (txt.length >= 4) fs = Math.max(5, Math.round(px * 0.18));
+          if (txt.length >= 5) fs = Math.max(5, Math.round(px * 0.15));
+          var numPad = Math.max(1, Math.round(px * 0.045));
+          var numStroke = Math.max(1.5, Math.min(3, Math.round(px * 0.045 * 10) / 10));
           ctx.font = '700 ' + fs + 'px Consolas, "Courier New", monospace';
           ctx.textAlign = 'right';
           ctx.textBaseline = 'bottom';
-          ctx.lineWidth = 3;
+          ctx.lineWidth = numStroke;
           ctx.strokeStyle = 'rgba(0,0,0,.85)';
-          ctx.strokeText(txt, x + px - 3, y + px - 2);
+          ctx.strokeText(txt, x + px - numPad, y + px - Math.max(1, numPad - 1));
           ctx.fillStyle = cell.troops === 0 ? '#8a93aa' : '#ffffff';
-          ctx.fillText(txt, x + px - 3, y + px - 2);
+          ctx.fillText(txt, x + px - numPad, y + px - Math.max(1, numPad - 1));
         }
         if (cell.owner !== null) {
-          var lf = Math.max(7, Math.round(px * 0.17));
+          var lf = Math.max(5, Math.round(px * 0.17));
+          var letterPad = Math.max(1, Math.round(px * 0.035));
+          var letterStroke = Math.max(1.5, Math.min(3, Math.round(px * 0.045 * 10) / 10));
           var letter = CONFIG.colorLetters[cell.owner];
           ctx.font = '700 ' + lf + 'px Consolas, monospace';
           ctx.textAlign = 'left';
           ctx.textBaseline = 'top';
           ctx.globalAlpha = 1;
-          ctx.lineWidth = 3;
+          ctx.lineWidth = letterStroke;
           ctx.strokeStyle = 'rgba(0,0,0,.9)';
-          ctx.strokeText(letter, x + 3, y + 2);
+          ctx.strokeText(letter, x + letterPad, y + letterPad);
           ctx.fillStyle = shade(COLORS[cell.owner], 0.42);
-          ctx.fillText(letter, x + 3, y + 2);
+          ctx.fillText(letter, x + letterPad, y + letterPad);
           if (cell.building && levelOf(cell) > 1) {
             var lv = levelOf(cell);
             var pip = Math.max(2, Math.round(px * 0.075));
             var gap = Math.max(1, Math.round(px * 0.035));
-            var px0 = x + 4 + Math.round(lf * 0.95);
+            var px0 = x + letterPad + 1 + Math.round(lf * 0.95);
             ctx.fillStyle = '#ffe9a8';
             ctx.strokeStyle = '#05070e';
             ctx.lineWidth = 1;
@@ -6449,7 +6528,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     if (app.settings.shape === 'irregular' && el.setupCells) app.settings.cellCount = Core.normalizeCellCount(el.setupCells.value);
     if (app.settings.shape === 'irregular' && el.setupDispersion) app.settings.dispersion = Core.normalizeDispersion(el.setupDispersion.value);
     if (el.chkTargetHuman) app.settings.targetHuman = !!el.chkTargetHuman.checked;
-    if (el.setupTargetStrength) app.settings.targetHumanStrength = clamp(Math.round(Number(el.setupTargetStrength.value) || 50), 50, 100);
+    app.settings.targetHumanStrength = 75;
     if (app.settings.shape === 'custom' && !app.settings.customMap) { toast('请先打开地图编辑器并保存自定义地图。', true); return; }
     var seats = app.settings.seats.map(function (s) { return { kind: s.kind, level: s.level, name: s.name, boost: s.boost }; });
     try {
@@ -6534,14 +6613,20 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     };
     if (el.btnEditorFill) el.btnEditorFill.onclick = function () { editorFill(1); };
     if (el.btnEditorClear) el.btnEditorClear.onclick = function () { editorFill(0); };
+    if (el.btnEditorCaps) el.btnEditorCaps.onclick = function () {
+      if (!app.editor) return;
+      app.editor.capMode = !app.editor.capMode;
+      app.editorPaint = false;
+      updateEditorStatus();
+    };
     if (el.btnEditorReset) el.btnEditorReset.onclick = function () {
       var saved = app.settings.customMap;
       if (saved) {
         var ed = app.editor, nm = [];
         for (var ri = 0; ri < saved.width * saved.height; ri++) nm.push(saved.mask[ri] ? 1 : 0);
-        app.editor = { width: saved.width, height: saved.height, mask: nm };
+        app.editor = { width: saved.width, height: saved.height, mask: nm, capitals: (saved.capitals || []).slice(), capMode: false };
       } else {
-        app.editor = { width: 9, height: 9, mask: (function () { var m = []; for (var z = 0; z < 81; z++) m.push(1); return m; })() };
+        app.editor = { width: 9, height: 9, mask: (function () { var m = []; for (var z = 0; z < 81; z++) m.push(1); return m; })(), capitals: [], capMode: false };
       }
       renderEditor();
     };
@@ -6555,6 +6640,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
         if (!cell || !app.editor) return;
         ev.preventDefault();
         var idx = parseInt(cell.getAttribute('data-ec'), 10);
+        if (app.editor.capMode) { toggleEditorCapital(idx); return; }
         app.editorPaint = true;
         app.editorPaintVal = app.editor.mask[idx] ? 0 : 1;
         paintEditorCell(idx, app.editorPaintVal);
@@ -6589,17 +6675,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     }
     if (el.chkTargetHuman) {
       el.chkTargetHuman.addEventListener('change', function () { app.settings.targetHuman = !!el.chkTargetHuman.checked; renderSetup(); });
-    }
-    if (el.setupTargetStrength) {
-      el.setupTargetStrength.addEventListener('input', function () {
-        app.settings.targetHumanStrength = clamp(Math.round(Number(el.setupTargetStrength.value) || 50), 50, 100);
-        if (el.setupTargetStrengthVal) el.setupTargetStrengthVal.textContent = app.settings.targetHumanStrength + '%';
-      });
-      el.setupTargetStrength.addEventListener('change', function () {
-        app.settings.targetHumanStrength = clamp(Math.round(Number(el.setupTargetStrength.value) || 50), 50, 100);
-        el.setupTargetStrength.value = app.settings.targetHumanStrength;
-        if (el.setupTargetStrengthVal) el.setupTargetStrengthVal.textContent = app.settings.targetHumanStrength + '%';
-      });
     }
     if (el.setupWidth && el.setupHeight) {
       var onDimChange = function () { syncDimsFromInputs(); renderSetup(); };
