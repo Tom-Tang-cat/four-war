@@ -86,6 +86,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
 .pbtn.danger-btn{background:#5a2528;color:#ffd6d6}
 .pbtn.danger-btn:hover{background:#743034}
 .pbtn.small{padding:5px 10px;font-size:12px;box-shadow:3px 3px 0 rgba(0,0,0,.65)}
+.pbtn.on{background:#3b3216;color:#ffe9a8;border-color:#000}
 .pbtn.big{padding:14px 22px;font-size:18px;box-shadow:5px 5px 0 rgba(0,0,0,.7);letter-spacing:2px}
 .pbtn.wide{width:100%}
 
@@ -124,6 +125,9 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
 .shape-switch button{flex:1 1 30%;background:#0e1322;border:2px solid var(--line);color:var(--muted);padding:7px 4px;font:inherit;font-size:11px;cursor:pointer;line-height:1.35}
 .shape-switch button:hover{background:#1c2440;color:var(--ink)}
 .shape-switch button.on{background:#2a2410;border-color:var(--gold);color:var(--gold);box-shadow:0 0 0 2px #5a4a1c inset}
+ .template-preview{display:grid;gap:0;width:min(100%,300px);aspect-ratio:1/1;margin:10px auto 0;padding:4px;background:#0a0e1a;border:2px solid var(--line)}
+ .template-preview i{display:block;background:#0c1222;min-width:0;min-height:0}
+ .template-preview i.on{background:#4a7fbf;box-shadow:0 0 0 1px rgba(0,0,0,.35) inset}
 .ai-hunt{display:flex;align-items:flex-start;gap:8px;margin-top:10px;background:var(--panel3);border:2px solid #2c3553;padding:8px 10px;font-size:12px;color:#c4c9dd;line-height:1.55;cursor:pointer}
 .ai-hunt input{margin-top:3px;accent-color:#e8c14a;width:15px;height:15px;flex:0 0 auto}
 .ai-hunt b{color:var(--gold)}
@@ -158,6 +162,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
 /* 天灾画面特效画在棋盘 canvas 上；暂停按钮在顶栏 */
 #btn-pause-ai{background:#3c2e10;color:#ffe9a8;border-color:#000}
 #btn-pause-ai.paused{background:#4a1c1c;color:#ffd6d6}
+ #btn-ai-speed{background:#123244;color:#bfe9ff;border-color:#000}
 .preset-label{font-size:10px;color:var(--muted);letter-spacing:2px;margin:2px 0 6px}
 .size-card{background:var(--panel3);border:3px solid var(--line);padding:10px 6px;cursor:pointer;text-align:center;transition:background .08s,border-color .08s}
 .size-card:hover{background:#1c2440}
@@ -427,6 +432,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
 .lobby-seat .tag.danger{color:var(--danger);border-color:#5a2c35}
 .lobby-seat .sp{margin-left:auto;font-size:10px;color:var(--muted)}
 .lobby-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.lobby-viewers{font-size:11px;color:#cfe2ff;line-height:1.8;margin:6px 0}
 .lobby-help{font-size:11px;color:var(--muted);line-height:1.8;margin-top:8px}
 @media (max-width:760px){
   .mode-body{grid-template-columns:1fr;padding:14px 12px}
@@ -504,6 +510,56 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
   .seat-boost{grid-column:2;grid-row:2}
   .seat-level{grid-column:3;grid-row:2}
 }
+ /* ---------- 历史还原模式 ---------- */
+ #screen-history,#screen-history-setup{overflow:auto}
+ .mode-card.history{grid-column:1/-1}
+ .history-body{width:min(1040px,100%);margin:0 auto;padding:22px 18px;display:flex;flex-direction:column;gap:14px}
+ .history-card{background:var(--panel);border:3px solid var(--line);box-shadow:4px 4px 0 rgba(0,0,0,.55);padding:16px 18px}
+ .history-card h3{margin:0 0 8px;color:var(--gold);font-size:17px;letter-spacing:2px}
+ .history-kicker{font-size:11px;letter-spacing:2px;color:var(--muted);margin-bottom:6px}
+ .history-card p{margin:0 0 10px;color:#c7cce0;font-size:12.5px;line-height:1.85}
+ .history-hero{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-start}
+ .history-hero-main{flex:1;min-width:260px}
+ .history-hero h3{font-size:22px;letter-spacing:4px;margin-bottom:6px}
+ .history-stat{font-size:12px;color:#cfe2ff;line-height:1.8}
+ .history-sources{font-size:11px;color:var(--muted);line-height:1.8;margin-top:8px;word-break:break-all}
+ .history-sources a{color:#9cc4ff;text-decoration:underline}
+ .history-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+ .history-actions .hint{flex:1;min-width:220px}
+ .history-table-wrap{overflow-x:auto;border:2px solid #2a3455;background:#0b1120}
+ .history-table{width:100%;border-collapse:collapse;font-size:12px;min-width:680px}
+ .history-table th,.history-table td{padding:5px 7px;border-bottom:1px solid #232c45;text-align:left;white-space:nowrap}
+ .history-table th{color:var(--gold);font-size:11px;letter-spacing:1px;background:#121a2c}
+ .history-table tr:last-child td{border-bottom:0}
+ .history-map{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:2px;max-width:620px;background:#0b1120;border:2px solid #2a3455;padding:5px}
+ .history-map i{display:flex;align-items:center;justify-content:center;aspect-ratio:1;font-style:normal;font-size:10px;line-height:1;color:#fff;text-shadow:1px 1px 0 #000;border:1px solid rgba(0,0,0,.45)}
+ .history-map i.blk{background:#0b1120;border-color:#0b1120}
+ .history-map i.cap{font-size:12px;font-weight:700;outline:1px solid #ffe9a8}
+ .history-setup-body{width:min(900px,100%);margin:0 auto;padding:22px 18px}
+ .hseat{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:var(--panel2);border:2px solid #2a3455;padding:8px 10px;margin-bottom:8px}
+ .hseat.host{border-color:#6b5620;background:#221d10}
+ .hseat .sw{width:14px;height:14px;border:2px solid var(--black);flex:none}
+ .hseat-name{min-width:88px;font-weight:700}
+ .hseat-name small{display:block;color:var(--muted);font-weight:400;font-size:10px;margin-top:2px}
+ .hseat-nick{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--muted)}
+ .hseat-nick input{width:96px;background:#0b1120;color:var(--ink);border:2px solid var(--line);padding:3px 6px;font-family:inherit;font-size:12px}
+ .hseat-nick input:disabled{opacity:.35}
+ .hseat .seg{display:flex;gap:4px}
+ .hseat .seg button{padding:3px 8px;font-size:11px}
+ .hseat .seg button.on{background:var(--blue);border-color:#8fb6ff;color:#fff}
+ .hseat .seg button.host-btn.on{background:#8a6a25;border-color:#ffe9a8}
+ .hseat select{background:#0b1120;color:var(--ink);border:2px solid var(--line);font-family:inherit;font-size:12px;padding:3px 4px}
+ .hseat-stats{font-size:10.5px;color:var(--muted);line-height:1.6;width:100%}
+ .hsetup-note{font-size:11.5px;color:#cfe2ff;line-height:1.8;margin-top:8px}
+ @media (max-width:760px){
+   .history-body,.history-setup-body{padding:12px}
+   .history-card{padding:12px}
+   .history-hero h3{font-size:18px;letter-spacing:2px}
+   .history-map{max-width:100%}
+   .hseat{gap:6px 8px;padding:7px 8px}
+   .hseat-name{min-width:70px}
+   .hseat-nick input{width:86px}
+ }
 </style>
 </head>
 <body>
@@ -518,13 +574,14 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
       <div class="kicker">2–8 人 · 同机 / 联机 · 像素领土战争</div>
       <h1 class="game-title">纸上<br><span>谈兵</span></h1>
       <div class="menu-sub">调兵 · 抢地 · 建城 · 夺首都</div>
-      <div class="menu-buttons">
+<div class="menu-buttons">
         <button class="pbtn big primary" id="btn-start">开始游戏</button>
+        <button class="pbtn big" id="btn-history-menu">历史还原 · 战国七雄</button>
         <button class="pbtn big" id="btn-tutorial">新手教程</button>
         <button class="pbtn big" id="btn-manual-menu">游戏说明书</button>
       </div>
       <div class="menu-tiles" aria-hidden="true"><i style="background:#4c86e0"></i><i style="background:#e05d55"></i><i style="background:#58b06a"></i><i style="background:#d9ab3f"></i><i style="background:#9b6fe0"></i><i style="background:#3fb8b0"></i><i style="background:#e08a3c"></i><i style="background:#d966a6"></i><i style="background:#555f78"></i></div>
-<div class="menu-foot">全程公开 · 单文件离线 · 约 20–30 分钟一局 · v1.26.0</div>
+<div class="menu-foot">全程公开 · 单文件离线 · 约 20–30 分钟一局 · v1.29.1</div>
     </div>
   </section>
 
@@ -545,6 +602,11 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
         <p>每名玩家用自己的设备加入同一个房间（同一 Wi-Fi 或互联网均可）。房主端运行全部规则、AI 与随机结果，并实时同步给所有人。</p>
         <button class="pbtn big" id="mode-online">进入联机模式 →</button>
       </div>
+      <div class="mode-card history">
+        <h3>历史还原模式</h3>
+        <p>战国七雄 · 公元前 260 年（长平之战前后）。每局开局固定：七国疆域、城池、兵力与粮草金银各不相同；可同机或联机，后续天灾与 AI 随机照常。</p>
+        <button class="pbtn big" id="mode-history">进入历史还原 →</button>
+      </div>
       <div class="online-note" style="grid-column:1/-1">联机模式通过免费的公共 MQTT 中继（broker.emqx.io）转发对局数据：无需安装软件或自建服务器，但必须联网，且依赖该公共中继可用。对局规则与随机仍只在房主端运行。游戏本身仍是单个离线 HTML 文件，同机模式不会发起任何网络请求。</div>
     </div>
   </section>
@@ -562,6 +624,11 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
         <button class="pbtn big primary" id="btn-online-host">创建房间 →</button>
       </div>
       <div class="online-card">
+        <h3>8 AI 观战房（房主）</h3>
+        <p>由房主一键创建：15×15 地图、8 名电脑（普通难度）自动对战。房主和好友都只观战、不能操作；只有房主运行游戏和随机、可以暂停/继续。好友输入 6 位房间码即可加入观战，房主开始后加入也能直接进入观战；最多 16 位观众，观众不能操作棋盘。</p>
+        <button class="pbtn big" id="btn-online-spectate">创建 8 AI 观战房 →</button>
+      </div>
+      <div class="online-card">
         <h3>加入房间（客户端）</h3>
         <div class="online-form">
           <label class="online-field">房间码<input id="online-join-code" maxlength="6" autocomplete="off" spellcheck="false" placeholder="如 A7K2QF"></label>
@@ -571,15 +638,16 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
         <div class="online-status" id="online-entry-status"></div>
       </div>
       <div class="online-note">
-        <div class="online-version" id="online-version-tag">当前页面版本：v1.26.0 · 房主与客户端必须使用同一个最新版 HTML 文件；版本不一致会直接提示，无法加入。</div>
+        <div class="online-version" id="online-version-tag">当前页面版本：v1.29.1 · 房主与客户端必须使用同一个最新版 HTML 文件；版本不一致会直接提示，无法加入。</div>
         联机补充说明：<br>
         1. 双方设备都需能访问互联网（公共 MQTT 中继 broker.emqx.io，WebSocket），不需要安装软件或自建服务器；消息经第三方公共服务器转发，不在浏览器之间点对点直连，也没有额外的端到端加密，请不要输入隐私信息；公共中继不可用时无法联机，离线同机模式不受影响。<br>
         2. 对局状态、先手、天灾与 AI 行动全部在房主浏览器内生成，客户端只发送“操作意图”并显示房主同步来的公开状态；房主和客户端都看得到同一份公开信息。<br>
         3. 大厅里可查看座位：房主、已加入、等待加入、空位（开局后自动交给普通电脑）。昵称由加入者自己填写。联机房间至少要有房主和 1 位好友共 2 个联机座位。<br>
         4. 房主先点“开始游戏”后，空着的好友座位会先由电脑·普通托管；好友随后输入房间码加入时，会直接接过这个电脑座位、从当前盘面继续对局（不会重置也不进大厅）。如果轮到该座位行动，接手后立即可以操作。好友座位都已有人、已被淘汰或本局已结束时无法再加入。<br>
-        5. 对局中网络中断会自动重连（约每 1.2–3.5 秒一次，最多约 5 分钟）；轮到你时若 20 秒仍未连回，房主会把你的座位交给电脑托管。房主跑 AI 时可能短暂卡顿，客户端会等待而不是立刻误判断线；轮到自己行动、回到前台或点“重新同步”时恢复最快。刷新或关闭页面无法保留原座位；房主关闭房间或离开会结束整间房间。<br>
+        5. 对局中网络中断会自动重连（约每 1.2–3.5 秒一次，最多约 18 次、约 40 秒）；仍失败会自动返回联机入口并提示，可用同一房间码重新加入；轮到你时若 20 秒仍未连回，房主会把你的座位交给电脑托管。房主跑 AI 时可能短暂卡顿，客户端会等待而不是立刻误判断线；轮到自己行动、回到前台或点“重新同步”时恢复最快。刷新或关闭页面无法保留原座位；房主关闭房间或离开会结束整间房间并通知客户端。<br>
         6. 客户端在大厅或对局中约每 2.2 秒向房主同步一次自身状态，切后台再回来、点亮屏幕或重新聚焦页面时也会立即同步。若房主已经开始而你还停在“等待房主开始”，或轮到你却没收到行动权，房主会自动补发对局/状态/行动权；也可点大厅里的“重新同步”。双方页面版本必须一致（见上方版本号）。页面切后台、锁屏或在微信里切走再回来后，若连接已经失效（看似仍打开但消息不通），会自动检测并重连回原座位；对局中请尽量保持页面在前台。<br>
-        7. 手机浏览器也可以玩；请保持页面在前台并确保网络稳定。
+        7. 手机浏览器也可以玩；请保持页面在前台并确保网络稳定。<br>
+        8. 8 AI 观战房：房主在联机入口一键创建，固定 15×15 地图、8 名电脑·普通自动对战；房主与好友都只观战、不能操作，只有房主可暂停/继续。好友输入房间码加入大厅或直接进入已开始的观战，最多 16 位观众；观战不消耗玩家座位。结算后房主可“再来一局”“返回联机大厅”或“关闭房间”，流程与玩家联机相同。
       </div>
     </div>
   </section>
@@ -591,6 +659,61 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
       <div class="setup-head-right" id="lobby-role">联机</div>
     </header>
     <div class="online-body" id="lobby-body"></div>
+  </section>
+
+  <section class="screen" id="screen-history">
+    <header class="setup-head">
+      <button class="pbtn small" id="btn-history-back">← 返回</button>
+      <h2>历史还原模式</h2>
+      <div class="setup-head-right">战国七雄 · 公元前 260 年</div>
+    </header>
+    <div class="history-body">
+      <div class="history-card history-hero">
+        <div class="history-hero-main">
+          <div class="history-kicker">剧本 01 · 战国七雄 · 长平之战前后 · 固定开局</div>
+          <h3>战国七雄 · 前 260 年</h3>
+          <p id="history-summary"></p>
+          <div class="history-stat" id="history-estimation"></div>
+          <div class="history-sources" id="history-sources"></div>
+        </div>
+        <div style="min-width:220px;flex:0 0 230px">
+          <button class="pbtn big primary" id="btn-history-local" style="width:100%">同机开局 →</button>
+          <button class="pbtn big" id="btn-history-online" style="width:100%;margin-top:8px">联机房间（我当房主）→</button>
+          <div class="hint" style="margin-top:8px;font-size:11px;line-height:1.7">每局初始疆域、建筑、兵力与粮金完全一致；联机客户端加入方式不变（输入 6 位房间码）。</div>
+        </div>
+      </div>
+      <div class="history-card">
+        <h3>七国初值表（固定）</h3>
+        <div class="history-table-wrap"><table class="history-table" id="history-table"></table></div>
+        <div class="hint" id="history-table-note" style="margin-top:8px;font-size:11px;line-height:1.8"></div>
+      </div>
+      <div class="history-card">
+        <h3>固定版图 <span class="tiny" id="history-map-title"></span></h3>
+        <div class="history-map" id="history-map" aria-label="战国七雄固定版图预览"></div>
+        <div class="hint" id="history-map-note" style="margin-top:8px;font-size:11px;line-height:1.8"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-history-setup">
+    <header class="setup-head">
+      <button class="pbtn small" id="btn-hsetup-back">← 返回</button>
+      <h2 id="hsetup-title">历史还原 · 战国七雄</h2>
+      <div class="setup-head-right" id="hsetup-head-right">固定开局 · 前 260 年</div>
+    </header>
+    <div class="history-setup-body">
+      <div class="history-card">
+        <div class="history-kicker" id="hsetup-kicker"></div>
+        <h3 id="hsetup-heading">七国座位</h3>
+        <p id="hsetup-help"></p>
+        <div id="hsetup-seats"></div>
+        <div class="history-actions">
+          <button id="btn-hsetup-start" class="pbtn big primary">开始游戏 →</button>
+          <button id="btn-hsetup-back2" class="pbtn">返回历史概览</button>
+        </div>
+        <div class="hsetup-note" id="hsetup-note"></div>
+      </div>
+    </div>
   </section>
 
   <section class="screen" id="screen-setup">
@@ -606,21 +729,22 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
           <button type="button" id="shape-rect" class="on">矩形地图</button>
           <button type="button" id="shape-irregular">不规则地图（随机连通）</button>
           <button type="button" id="shape-custom">自定义地图（手动编辑）</button>
+          <button type="button" id="shape-template">地图模板（中国）</button>
         </div>
         <div id="setup-rects">
           <div class="map-custom">
-            <label class="map-field">宽 <input class="map-input" id="setup-width" type="number" min="5" max="15" step="1" value="9" inputmode="numeric"></label>
+            <label class="map-field">宽 <input class="map-input" id="setup-width" type="number" min="5" max="20" step="1" value="9" inputmode="numeric"></label>
             <span class="map-x">×</span>
-            <label class="map-field">高 <input class="map-input" id="setup-height" type="number" min="5" max="15" step="1" value="9" inputmode="numeric"></label>
-            <span class="hint small">每边 5–15 格</span>
+            <label class="map-field">高 <input class="map-input" id="setup-height" type="number" min="5" max="20" step="1" value="9" inputmode="numeric"></label>
+            <span class="hint small">每边 5–20 格</span>
           </div>
           <div class="preset-label">快捷预设</div>
           <div class="size-grid" id="setup-sizes"></div>
         </div>
         <div id="setup-irregular" class="hidden">
           <div class="map-custom">
-            <label class="map-field">格子数 <input class="map-input" id="setup-cells" type="number" min="20" max="200" step="1" value="80" inputmode="numeric"></label>
-            <span class="hint small">可自定义 20–200 格</span>
+            <label class="map-field">格子数 <input class="map-input" id="setup-cells" type="number" min="20" max="400" step="1" value="80" inputmode="numeric"></label>
+            <span class="hint small">可自定义 20–400 格</span>
           </div>
           <div class="hint small" style="margin-top:8px">每局都重新生成一个 4 邻接连通的不规则形状：不会断开；尺寸、位置和留白都随机，不强制贴边（可能挨着边缘，也可能悬在地图中部）；格子数越大越可能有复杂轮廓。</div>
           <div class="disp-row"><span class="tiny">离散度</span><input type="range" id="setup-dispersion" min="0" max="100" step="5" value="50" aria-label="不规则地图离散度"><b class="disp-val" id="setup-dispersion-val">50%</b></div>
@@ -632,6 +756,12 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
             <button type="button" class="pbtn small" id="btn-open-editor">打开地图编辑器</button>
             <span class="hint small" id="custom-summary">尚未编辑自定义地图</span>
           </div>
+        </div>
+        <div id="setup-templates" class="hidden">
+          <div class="preset-label">选择地图模板</div>
+          <div class="quick-row" id="setup-template-btns"></div>
+          <div class="template-preview" id="template-preview" aria-label="地图模板预览"></div>
+          <div class="hint small" id="template-note" style="margin-top:8px"></div>
         </div>
         <div class="hint" id="size-hint" style="margin-top:10px"></div>
       </div>
@@ -657,14 +787,14 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
     <header class="setup-head">
       <button class="pbtn small" id="btn-editor-back">← 返回设置</button>
       <h2>地图编辑器</h2>
-      <div class="setup-head-right">宽高 5–15 · 至少 20 格 · 四邻接连通</div>
+      <div class="setup-head-right">宽高 5–20 · 至少 20 格 · 四邻接连通</div>
     </header>
     <div class="editor-body">
       <div class="editor-card">
         <div class="editor-controls">
-          <label class="map-field">宽 <input class="map-input" id="editor-width" type="number" min="5" max="15" step="1" value="9" inputmode="numeric"></label>
+          <label class="map-field">宽 <input class="map-input" id="editor-width" type="number" min="5" max="20" step="1" value="9" inputmode="numeric"></label>
           <span class="map-x">×</span>
-          <label class="map-field">高 <input class="map-input" id="editor-height" type="number" min="5" max="15" step="1" value="9" inputmode="numeric"></label>
+          <label class="map-field">高 <input class="map-input" id="editor-height" type="number" min="5" max="20" step="1" value="9" inputmode="numeric"></label>
           <button type="button" class="pbtn small" id="btn-editor-fill">全部填满</button>
           <button type="button" class="pbtn small" id="btn-editor-clear">全部清空</button>
           <button type="button" class="pbtn small" id="btn-editor-caps">首都标记：关</button>
@@ -683,6 +813,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
       <div class="game-brand">纸上谈兵 <span class="tiny">像素战争</span></div>
       <div class="head-status"><span id="game-round">第 1 回合</span><span class="dot">·</span><span id="game-current">蓝方行动中</span></div>
       <div class="head-btns">
+        <button class="pbtn small hidden" id="btn-ai-speed" title="房主可切换观战倍速">倍速 1×</button>
         <button class="pbtn small hidden" id="btn-pause-ai">暂停观战</button>
         <button class="pbtn small" id="btn-manual-game">说明书</button>
         <button class="pbtn small" id="btn-menu-game">退出</button>
@@ -728,11 +859,11 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
 <div class="overlay" id="modal-root"><div class="overlay-box" id="modal-box"></div></div>
 <div class="overlay" id="manual-overlay">
   <div class="overlay-box manual-box">
-<div class="manual-head"><h2>纸上谈兵 · 说明书</h2><span class="tiny">v1.26.0 · 单文件离线 / 可联机版</span><button class="pbtn small" id="btn-manual-close">关闭</button></div>
+<div class="manual-head"><h2>纸上谈兵 · 说明书</h2><span class="tiny">v1.29.1 · 单文件离线 / 可联机版</span><button class="pbtn small" id="btn-manual-close">关闭</button></div>
     <div class="manual-toc">
-      <a href="#m-goal">目标</a><a href="#m-start">开局</a><a href="#m-editor">编辑器</a><a href="#m-turn">回合</a><a href="#m-troops">调兵</a><a href="#m-combat">攻击</a><a href="#m-annex">占领</a><a href="#m-isolate">孤立</a><a href="#m-res">资源</a><a href="#m-build">建筑</a><a href="#m-upgrade">升级</a><a href="#m-relocate">迁都</a><a href="#m-death">淘汰</a><a href="#m-control">操作</a><a href="#m-ai">难度</a><a href="#m-diplo">外交</a><a href="#m-disaster">天灾</a><a href="#m-design">自定规则</a><a href="#m-online">联机</a><a href="#m-faq">问答</a>
+      <a href="#m-goal">目标</a><a href="#m-start">开局</a><a href="#m-editor">编辑器</a><a href="#m-turn">回合</a><a href="#m-troops">调兵</a><a href="#m-combat">攻击</a><a href="#m-annex">占领</a><a href="#m-isolate">孤立</a><a href="#m-res">资源</a><a href="#m-build">建筑</a><a href="#m-upgrade">升级</a><a href="#m-relocate">迁都</a><a href="#m-death">淘汰</a><a href="#m-control">操作</a><a href="#m-ai">难度</a><a href="#m-diplo">外交</a><a href="#m-disaster">天灾</a><a href="#m-design">自定规则</a><a href="#m-online">联机</a><a href="#m-history">历史还原</a><a href="#m-faq">问答</a>
     </div>
-    <div class="manual-note">这是一款 2–8 人、全程公开的回合制领土战。支持<b>同机模式</b>（共用一块屏幕轮流操作）与<b>联机模式</b>（各自设备通过公共 MQTT 中继连接，房主端运行规则与随机并同步客户端）；没有隐藏手牌、迷雾或随机战斗。每局约 20–30 分钟（地图、难度与打法会改变时长）。<b>v1.26.0</b>：联机传输改为<b>公共 MQTT 中继</b>（EMQX：broker.emqx.io 的 WebSocket 8084/8083）。旧版用 WebRTC 点对点/PeerJS，其默认 TURN 中继已失效，很多手机网络与对称 NAT 下根本建不起点对点连接；现在改由公共消息中继转发房间与对局消息：仍只需单个 HTML 文件、无需安装软件或自建服务器，但<b>联机必须联网，且依赖第三方公共中继可用</b>；消息不在浏览器之间直连、无额外端到端加密，除昵称外不要输入隐私信息。房主权威、随机只在房主端、房间码加入、晚加入接管电脑座位、断线重连/托管、天灾同步、重赛与结算全部保持不变；规则与 AI 无改动；离线同机模式仍不联网。<b>v1.25.0</b>：针对“房主一开局客户端就显示连接中断、而且重连不上”继续加固联机连接（纯稳定性修复，不改规则与 AI）——①不再把房主短暂卡顿误判为断线：客户端在大厅约 6 秒没有任何消息才主动探测（再等 3 秒无回应才重连）；对局中等待房主/电脑行动时容忍约 36 秒；只有轮到自己行动（房主此时不运行 AI）才约 12 秒无消息就探测、6.5 秒无回应即重连；切回前台/点亮屏幕时，轮到自己行动会立即探测。②建立连接本身也有超时：连接公共信令服务器 9 秒、客户端首次连接房主 15 秒（重连 8 秒），超时会明确提示并自动进入下一次重连，不再无限挂起。③房主每 3 秒检查客户端心跳，约 26 秒没有消息才判定连接失效；房主刚从主线程卡顿恢复时会给客户端 9 秒宽限。④自动重连改为每 1.2–3.5 秒一次、最多 120 次（约 5 分钟），期间显示“重连中…”，成功后可继续原座位操作，无需刷新；⑤大厅“重新同步”保留，房主开局后客户端若仍停在等待，回到前台或用按钮可更快恢复。小样本本机对拍覆盖房主卡顿 16 秒/50 秒、大厅入站半开、信令/点对点建连挂起、重连阶段挂起；真实手机与微信环境仍需实际设备验证。<b>v1.24.0</b>：针对“版本号相同，卡在等待房主开始（微信内置浏览器）”补充连接看门狗——微信等内置浏览器把页面切后台、锁屏或切去聊天后，WebRTC 连接可能变成“看起来仍打开、但消息已不再送达”的半开状态，旧版只在连接 close/error 时才重连。现在：①客户端约 7 秒收不到房主任何消息（或回到前台/点亮屏幕 3.2 秒内房主没有回应）就主动断开并自动重连，房主按同一 clientId 把原座位与当前盘面重新发回（房主已开局则直接进入对局）；②房主约 9 秒收不到某客户端任何消息就判定该连接已死并主动断开：大厅显示“重连中…”并在 15 秒后释放座位，对局轮到该座位时进入 20 秒托管倒计时；③大厅手动“重新同步”保留。纯稳定性修复，不改规则与 AI。<b>v1.23.0</b>：继续修复“房主已开始、另一方没进对局”——①<b>版本握手</b>：联机入口与大厅显示当前页面版本，加入时房主与客户端互相校验版本，不一致直接提示双方换成同一份最新 HTML，不再静默卡住；②<b>客户端周期同步</b>：客户端在大厅/对局中约每 2.2 秒向房主报告自己的屏幕、回合、日志长度与待确认状态；切后台回来、重新聚焦/点亮屏幕、网络恢复时立即同步；③<b>房主按状态补发</b>：若客户端还停在大厅而房主已开局，自动补发 start 进入对局；若轮次/状态落后或动作待确认丢包，自动补发 state 与行动权（yourTurn）；对局中一致时只回 pong，不打断当前操作；④联机大厅客户端新增“重新同步”按钮。纯可靠性修复，不改规则与 AI。<b>v1.22.0</b>：修复联机加入——联机房间至少保留 2 个联机座位（房主 + 至少 1 位好友）；房主先开局后，空着的好友座位先由电脑·普通托管，好友随后用房间码加入会直接接过该电脑座位、从当前盘面继续；房主开局时会给每个在线客户端自动确认并重发初始化消息，避免短暂丢包导致进不了对局。<b>v1.21.0</b>：新增同机 / 联机模式选择。点击“开始游戏”后先选模式；同机模式保留原有全部设置与玩法；联机模式为房主创建 6 位房间码、好友输入房间码加入的大厅制。对局状态、先手、天灾与 AI 行动全部在房主浏览器内生成，客户端只发送操作意图；房主和客户端看到同一份公开信息。支持 2–8 人，空闲的人类座位开局自动交给普通电脑，玩家掉线可自动重连，轮到其行动 20 秒未回则由电脑托管。离线同机模式不发起网络请求；联机模式需要双方联网并使用公共 MQTT 中继 broker.emqx.io（中继代码已内联，无额外文件；v1.26 起取代旧 WebRTC 方案）。详见第 18 节。<b>v1.20.0</b>：根据用户七点反馈综合调整 AI（随机只做小幅扰动，不再用大随机改变行动）——① <b>斩首更主动</b>：普通/困难/地狱都会评估可投送范围内最薄弱的敌首都，沿最短路线先合并/占格/打穿阻挡，再攻占首都（下称“偷家”）；② <b>占格再建</b>：金银富余但己方无空建筑格时，先占一格相邻安全无主空地，下一步立刻在其上建造；③ <b>腾格再开发</b>：后方冗余矿场/农田（金银或粮食收入明显过剩）、兵营不足时，每回合最多拆一格腾出位置建兵营，不拆本回合新建或刚拆过的格；④ <b>不再错误回防/迁都</b>：只有对手当前确实能拿下首都时才计为压力，只有首都危急且迁都不会更差时才迁都，并禁止把首都/后方兵力抽到会被偷袭的程度；⑤ <b>随机收敛</b>：普通不再随机跳过进攻或均匀乱选建筑，各难度行动噪声降到 0.05–0.15，只用来打破相近评分；风格权重与初始外交/仇恨仍随机。仅行为修正；小样本 1v1 对照未能证明强度提升，AI 仍非不可战胜。<b>v1.19.0</b>：根据用户反馈与手工第 4 局复盘继续修补 AI 与小屏画面——①<b>存粮爆发</b>：普通/困难/地狱若判定“3 格内可投入兵力已略高于敌首都守军（≥105%）、但当前粮草还差 1–2 点、下一回合收入就能凑齐攻击与占领所需”，本回合只做不耗粮的建造或直接结束回合，把粮草留到下一回合集中爆发；②<b>斩首</b>：终结搜索下放到普通（粮草≥2 即可用），困难/地狱保留更长时限；③<b>碉堡</b>：AI 只拆“距敌 4 格以上、无守军、不是桥接格、不与己方首都相邻”的闲置空碉堡，不再拆前线或有守军的关键碉堡；④<b>选目标</b>：攻击评分与规划器候选加入“交换比、余兵是否充裕、对手强弱”动态权重，对更强且只能惨胜的目标降权、对弱敌加权，减少无意义死磕；⑤<b>兵营</b>：建造/升级权重随粮食收入、已有兵营数、兵力是否落后与前线位置动态变化，缺兵营或兵源落后时优先补营；⑥<b>小屏画面</b>：棋盘画布按设备像素比（最高 3×）渲染，再以 CSS 缩回逻辑尺寸，手机高分屏数字与图标不再发糊；小格数字字号下限从 5px 提到 8–10px 并加大常规数字比例。<b>v1.18.0</b>：根据纯手工第 3 局（我方落败）复盘修补 AI——困难/地狱在每次行动前先做一次“终结搜索”：若粮草足够（至少 3），会在克隆盘面上验证一整条同回合斩首链，包括先调兵合并到首都邻格、或先攻击/占领首都相邻的阻挡格，再攻击并占领首都；每一步都用实际规则验证，只读公开信息、不改动真实盘面、不消耗随机数；找不到可行链时不改变原决策。小样本 1v1 对照 20 局新地狱对 v1.17 地狱 11 胜（55%），0 错误 0 僵局；AI 仍非不可战胜，强度需更多对局验证。<b>v1.17.0</b>：根据纯手工第 2 局（我方险胜）复盘继续修补 AI——困难/地狱在预测己方首都危险时，不再只看首都相邻格，而会推演对手下回合凭生产后的粮草与兵力，经过多步移动/合并后能否拿下首都（含借空格、0 兵格与 0 兵敌格转进）；一旦判定首都被下回合奔袭锁定，会在整回合规划前优先执行紧急回防/迁都（能立刻反杀敌首都时仍优先斩首），并在找不到绝对安全去处时退而求其次迁都拖延；同时禁止从首都调兵后把守军抽到低于对手下回合奔袭所需。小样本 1v1 对照 16 局 8 胜（50%），0 错误 0 僵局；AI 仍非不可战胜，强度需更多对局验证。<b>v1.16.0</b>：AI 行为改为<b>需求驱动</b>——先判断自己缺什么：粮食收入低（每回合不足 3）且金银够时优先建田/矿，金银收入低（不足 40）且够钱时优先建矿，还没有兵营且有粮余时补兵营；粮草见底（≤1，打不起“攻击 1 粮＋占领 1 粮”）时优先向离敌至少 2 格的安全无主空地扩张，而不是把最后一粮砸进占不下来的正面消耗；普通难度也要求攻击至少留 2 粮。斩首、解围、守家与保护受威胁建筑仍优先于发育。困难/地狱的规划器建造候选同样先判断该格下回合会不会被夺走；小样本对照中 0 错误 0 僵局，强度仍需更多对局验证。<b>v1.15.0</b>：根据纯手工第 1 局与地狱 AI 的实战复盘修补 AI——困难/地狱的回合规划引擎此前在生成进攻候选时完全跳过带无主守军的无主设施（战斗页与说明书写明可打，旧版单步启发式也会打，但规划器不会），现在普通/困难/地狱都会在能直接打穿、留有余兵且备足 2 粮时评估攻取 Lv.2/Lv.3 无主农田、兵营与矿场并跟进占领；简单 AI 保持原样。小样本基准：新地狱对旧地狱 1v1 7/12（58.3%），4 人混战 5/12（41.7%），0 错误 0 僵局。<b>v1.14.2</b>：根据与地狱 AI 的十局 1v1 实战复盘（AI 4 胜 / 6 负）继续修补 AI——整回合计划与追加规划共享“本回合已建格”记录，同一回合不再出现先建后拆或先拆再原地重建的自我损耗；地狱的回合规划预算提高到约 600ms / 3000 次模拟、6 个替代首步、12 个战术首步、比较 5 条应手计划、应手推演 12 步；在新 1v1 基准中对旧版地狱胜率 70.0%。<b>v1.14.1</b>：根据与地狱 AI 的五局 1v1 实战复盘继续修补 AI——整回合计划用尽后会依据实时盘面追加规划，不再拿着金银提前结束回合；经济建筑不再一律躲在距敌三格之外，只要对手下回合确实拿不下，隔一格或贴脸有守军都允许建；同一回合不会刚建好又拆掉。<b>v1.13</b>：根据一场与地狱 AI 的 1v1 实战复盘强化 AI——困难/地狱攻击非首都碉堡前会评估交换比，打穿后若剩不下足够余兵就不强攻；从己方非首都建筑调兵或经建筑执行占领时至少留 1 兵，避免建筑被 1 粮占领链白吃；保留 0 兵格连续占领链、碉堡前置、集火与拆除等强项。<b>v1.12</b>：优化小屏布局——窄屏时信息栏自动移到棋盘下方，不再挤占/遮挡棋盘，格子上的兵力数字、座位字母与建筑图标会随格子大小一起缩放；自定义地图可用“首都标记”手动指定最多 8 个固定首都；取消“AI 针对强度”滑条，勾选“AI 针对玩家”后固定按 <b>75%</b> 强度生效。<b>v1.11</b>：玩家数量可在设置中选择 <b>2–8 人</b>（蓝、红、绿、黄、紫、青、橙、粉 8 种座位颜色），游戏更名为《纸上谈兵》；困难与地狱 AI 在原有决策没有可选动作时，会用<b>有限深度搜索</b>比较后续攻防（只读公开信息、不改动真实盘面、不消耗随机数、不越过规则）。v1.10：新增<b>地图编辑器</b>（手动绘制任意 5–15 格宽高、至少 20 格且四邻接连通的地图）；<b>观战暂停</b>（AI 回合顶栏出现“暂停观战”，暂停时不弹遮罩、棋盘保持可见）；<b>天灾画面特效</b>（命中格高亮、准星、标签与洪水范围框，天灾信息改为顶部横条）；<b>AI 针对玩家</b>（全局开关；v1.12 起强度固定为 75%，不再提供滑条）。v1.9.2：AI 建造前会先推演对手下回合能否拿下该格，拿得下的格不建；经济建筑不放在前线，兵营不贴脸，碉堡也必须有人守；已有的受威胁建筑会优先补兵保护。v1.9.1：不规则地图改为每局随机尺寸、位置与留白，不再强制贴边（可能贴着边缘，也可能悬在地图中部），形状与连通性仍保证。v1.9：AI 专项强化——会预测对手下回合的生产与可调动兵力，首都危急时优先回防或迁都，会绕后、偷家、寻找薄弱突破口，并在正面打不过时保存实力。v1.8.1：不规则地图可调<b>离散度 0%–100%</b>；<b>地形机制已移除</b>（调遣/攻击/占领各 1 粮、建造按原价）；新增<b>迁都</b>（70 金银，每名玩家每局仅 1 次）与<b>碉堡</b>（防守 1 兵换 2 兵，不可升级）；无主设施按等级可能带<b>无主守军</b>；<b>孤立崩塌</b>继续生效；每回合最多选择<b>一个格子</b>升级、同格不限次数；外交仍为<b>电脑专属</b>；首都随机分散，不再固定四角。<b> v1.14</b>：困难与地狱改为<b>回合级规划</b>——在克隆盘面试走整回合的多种首步方案，并模拟对手下一回合的生产与应手，比较后选择全局得分最高的计划；地狱拥有更深的模拟预算，不只是单步贪心。</div>
+    <div class="manual-note"><b>v1.29.1</b>：优化中国地图模板轮廓——按公开国界数据重新栅格化中国大陆轮廓，保留东北、新疆、西藏、东南沿海等形状特征；20×20 模板为 158 个可通行格、15×15 简化模板为 90 个可通行格；仍不含台湾、海南及南海诸岛等岛屿，四邻接连通，非精确国界。下方为 v1.29.0 条目。<b>v1.29.0</b>：三项新增——①<b>地图模板</b>：设置页“地图尺寸与形状”新增“地图模板（中国）”，内置 <b>20×20 中国地图</b>（158 个可通行格）与 <b>15×15 简化中国地图</b>（90 个可通行格），均为中国大陆轮廓示意，不含台湾、海南及南海诸岛等岛屿，非精确国界；四邻接连通，首都与设施仍自动分散，模板开局等同于保存好的自定义地图，同机与联机均可用。②<b>观战倍速</b>：仅 8 AI 观战房可用，房主在观战界面头部点“倍速 1×”在 1×/2×/4× 间循环切换，只改变电脑行动与回合节奏，不改变规则、AI 判断和随机结果；倍速随房主消息同步给所有观众、重连后恢复，观众只读。③<b>天灾弹窗</b>：普通对局中天灾弹窗必须手动点“知道了”关闭，不会再自动消失；只有观战模式（本地全 AI 观战、联机 8 AI 观战房）继续自动关闭。下方为历史版本条目。：继续扩充地图与联机玩法——①地图宽高上限从 15 提高到 <b>20×20</b>（矩形、自定义地图与编辑器均可 5–20；不规则地图格子数上限 20–400，最大 20×20）。②联机模式新增<b>8 AI 观战房</b>：房主在联机入口一键创建，固定 15×15 地图、8 名电脑·普通自动对战；房主与好友都只观战、不能操作棋盘，只有房主可暂停/继续，随机与 AI 全在房主端运行；好友输入房间码可在大厅等待或直接加入已开始的观战，最多 16 位观众，重赛/回大厅/关房沿用玩家联机规则。③历史还原·战国七雄盘面等比放大为 <b>17×17</b>（186 格可通行、103 格空白），七国领土、建筑、守军、初始兵力/粮草/金银均按旧版 ×2（首轮整备不生产、首轮所有都城防守×4 不变）。④AI 拆除按地图大小调整：小图（约 7×7）更保守、不乱拆；大图（约 15×15 以上）更愿意拆掉守不住或冗余的建筑，并结合对手多步奔袭威胁判断；同一回合刚建好的建筑任何尺寸都不会拆，每回合同类腾格拆除仍有限制以免拆建循环。完整说明见说明书第 2、18、19、20 节。<b>v1.27.0</b>：新增<b>历史还原模式 · 战国七雄（公元前 260 年与长平之战前后）</b>——菜单“历史还原 · 战国七雄”或“开始游戏 → 历史还原模式”进入。17×17 固定地图与七国固定开局：每国领土、都城、建筑、兵力、粮草、金银与 AI 风格都不同，每一局完全相同；首轮为整备回合，所有国家不生产、所有都城坚守（防守×4，无法被攻克），第 2 回合恢复生产与常规攻城；秦国固定先手；随机种子只用于天灾、AI 决策等过程，不影响开局，也不显示在历史模式的开局/结算中。支持本地（0–7 名人类）与联机（2–7 名人类，房主可选任意一国）。完整说明见第 19 节。这是一款 2–8 人、全程公开的回合制领土战。支持<b>同机模式</b>（共用一块屏幕轮流操作）与<b>联机模式</b>（各自设备通过公共 MQTT 中继连接，房主端运行规则与随机并同步客户端）；没有隐藏手牌、迷雾或随机战斗。每局约 20–30 分钟（地图、难度与打法会改变时长）。<b>v1.26.0</b>：联机传输改为<b>公共 MQTT 中继</b>（EMQX：broker.emqx.io 的 WebSocket 8084/8083）。旧版用 WebRTC 点对点/PeerJS，其默认 TURN 中继已失效，很多手机网络与对称 NAT 下根本建不起点对点连接；现在改由公共消息中继转发房间与对局消息：仍只需单个 HTML 文件、无需安装软件或自建服务器，但<b>联机必须联网，且依赖第三方公共中继可用</b>；消息不在浏览器之间直连、无额外端到端加密，除昵称外不要输入隐私信息。房主权威、随机只在房主端、房间码加入、晚加入接管电脑座位、断线重连/托管、天灾同步、重赛与结算全部保持不变；规则与 AI 无改动；离线同机模式仍不联网。<b>v1.25.0</b>：针对“房主一开局客户端就显示连接中断、而且重连不上”继续加固联机连接（纯稳定性修复，不改规则与 AI）——①不再把房主短暂卡顿误判为断线：客户端在大厅约 6 秒没有任何消息才主动探测（再等 3 秒无回应才重连）；对局中等待房主/电脑行动时容忍约 36 秒；只有轮到自己行动（房主此时不运行 AI）才约 12 秒无消息就探测、6.5 秒无回应即重连；切回前台/点亮屏幕时，轮到自己行动会立即探测。②建立连接本身也有超时：连接公共信令服务器 9 秒、客户端首次连接房主 15 秒（重连 8 秒），超时会明确提示并自动进入下一次重连，不再无限挂起。③房主每 3 秒检查客户端心跳，约 26 秒没有消息才判定连接失效；房主刚从主线程卡顿恢复时会给客户端 9 秒宽限。④自动重连改为每 1.2–3.5 秒一次、最多 120 次（约 5 分钟），期间显示“重连中…”，成功后可继续原座位操作，无需刷新；⑤大厅“重新同步”保留，房主开局后客户端若仍停在等待，回到前台或用按钮可更快恢复。小样本本机对拍覆盖房主卡顿 16 秒/50 秒、大厅入站半开、信令/点对点建连挂起、重连阶段挂起；真实手机与微信环境仍需实际设备验证。<b>v1.24.0</b>：针对“版本号相同，卡在等待房主开始（微信内置浏览器）”补充连接看门狗——微信等内置浏览器把页面切后台、锁屏或切去聊天后，WebRTC 连接可能变成“看起来仍打开、但消息已不再送达”的半开状态，旧版只在连接 close/error 时才重连。现在：①客户端约 7 秒收不到房主任何消息（或回到前台/点亮屏幕 3.2 秒内房主没有回应）就主动断开并自动重连，房主按同一 clientId 把原座位与当前盘面重新发回（房主已开局则直接进入对局）；②房主约 9 秒收不到某客户端任何消息就判定该连接已死并主动断开：大厅显示“重连中…”并在 15 秒后释放座位，对局轮到该座位时进入 20 秒托管倒计时；③大厅手动“重新同步”保留。纯稳定性修复，不改规则与 AI。<b>v1.23.0</b>：继续修复“房主已开始、另一方没进对局”——①<b>版本握手</b>：联机入口与大厅显示当前页面版本，加入时房主与客户端互相校验版本，不一致直接提示双方换成同一份最新 HTML，不再静默卡住；②<b>客户端周期同步</b>：客户端在大厅/对局中约每 2.2 秒向房主报告自己的屏幕、回合、日志长度与待确认状态；切后台回来、重新聚焦/点亮屏幕、网络恢复时立即同步；③<b>房主按状态补发</b>：若客户端还停在大厅而房主已开局，自动补发 start 进入对局；若轮次/状态落后或动作待确认丢包，自动补发 state 与行动权（yourTurn）；对局中一致时只回 pong，不打断当前操作；④联机大厅客户端新增“重新同步”按钮。纯可靠性修复，不改规则与 AI。<b>v1.22.0</b>：修复联机加入——联机房间至少保留 2 个联机座位（房主 + 至少 1 位好友）；房主先开局后，空着的好友座位先由电脑·普通托管，好友随后用房间码加入会直接接过该电脑座位、从当前盘面继续；房主开局时会给每个在线客户端自动确认并重发初始化消息，避免短暂丢包导致进不了对局。<b>v1.21.0</b>：新增同机 / 联机模式选择。点击“开始游戏”后先选模式；同机模式保留原有全部设置与玩法；联机模式为房主创建 6 位房间码、好友输入房间码加入的大厅制。对局状态、先手、天灾与 AI 行动全部在房主浏览器内生成，客户端只发送操作意图；房主和客户端看到同一份公开信息。支持 2–8 人，空闲的人类座位开局自动交给普通电脑，玩家掉线可自动重连，轮到其行动 20 秒未回则由电脑托管。离线同机模式不发起网络请求；联机模式需要双方联网并使用公共 MQTT 中继 broker.emqx.io（中继代码已内联，无额外文件；v1.26 起取代旧 WebRTC 方案）。详见第 18 节。<b>v1.20.0</b>：根据用户七点反馈综合调整 AI（随机只做小幅扰动，不再用大随机改变行动）——① <b>斩首更主动</b>：普通/困难/地狱都会评估可投送范围内最薄弱的敌首都，沿最短路线先合并/占格/打穿阻挡，再攻占首都（下称“偷家”）；② <b>占格再建</b>：金银富余但己方无空建筑格时，先占一格相邻安全无主空地，下一步立刻在其上建造；③ <b>腾格再开发</b>：后方冗余矿场/农田（金银或粮食收入明显过剩）、兵营不足时，每回合最多拆一格腾出位置建兵营，不拆本回合新建或刚拆过的格；④ <b>不再错误回防/迁都</b>：只有对手当前确实能拿下首都时才计为压力，只有首都危急且迁都不会更差时才迁都，并禁止把首都/后方兵力抽到会被偷袭的程度；⑤ <b>随机收敛</b>：普通不再随机跳过进攻或均匀乱选建筑，各难度行动噪声降到 0.05–0.15，只用来打破相近评分；风格权重与初始外交/仇恨仍随机。仅行为修正；小样本 1v1 对照未能证明强度提升，AI 仍非不可战胜。<b>v1.19.0</b>：根据用户反馈与手工第 4 局复盘继续修补 AI 与小屏画面——①<b>存粮爆发</b>：普通/困难/地狱若判定“3 格内可投入兵力已略高于敌首都守军（≥105%）、但当前粮草还差 1–2 点、下一回合收入就能凑齐攻击与占领所需”，本回合只做不耗粮的建造或直接结束回合，把粮草留到下一回合集中爆发；②<b>斩首</b>：终结搜索下放到普通（粮草≥2 即可用），困难/地狱保留更长时限；③<b>碉堡</b>：AI 只拆“距敌 4 格以上、无守军、不是桥接格、不与己方首都相邻”的闲置空碉堡，不再拆前线或有守军的关键碉堡；④<b>选目标</b>：攻击评分与规划器候选加入“交换比、余兵是否充裕、对手强弱”动态权重，对更强且只能惨胜的目标降权、对弱敌加权，减少无意义死磕；⑤<b>兵营</b>：建造/升级权重随粮食收入、已有兵营数、兵力是否落后与前线位置动态变化，缺兵营或兵源落后时优先补营；⑥<b>小屏画面</b>：棋盘画布按设备像素比（最高 3×）渲染，再以 CSS 缩回逻辑尺寸，手机高分屏数字与图标不再发糊；小格数字字号下限从 5px 提到 8–10px 并加大常规数字比例。<b>v1.18.0</b>：根据纯手工第 3 局（我方落败）复盘修补 AI——困难/地狱在每次行动前先做一次“终结搜索”：若粮草足够（至少 3），会在克隆盘面上验证一整条同回合斩首链，包括先调兵合并到首都邻格、或先攻击/占领首都相邻的阻挡格，再攻击并占领首都；每一步都用实际规则验证，只读公开信息、不改动真实盘面、不消耗随机数；找不到可行链时不改变原决策。小样本 1v1 对照 20 局新地狱对 v1.17 地狱 11 胜（55%），0 错误 0 僵局；AI 仍非不可战胜，强度需更多对局验证。<b>v1.17.0</b>：根据纯手工第 2 局（我方险胜）复盘继续修补 AI——困难/地狱在预测己方首都危险时，不再只看首都相邻格，而会推演对手下回合凭生产后的粮草与兵力，经过多步移动/合并后能否拿下首都（含借空格、0 兵格与 0 兵敌格转进）；一旦判定首都被下回合奔袭锁定，会在整回合规划前优先执行紧急回防/迁都（能立刻反杀敌首都时仍优先斩首），并在找不到绝对安全去处时退而求其次迁都拖延；同时禁止从首都调兵后把守军抽到低于对手下回合奔袭所需。小样本 1v1 对照 16 局 8 胜（50%），0 错误 0 僵局；AI 仍非不可战胜，强度需更多对局验证。<b>v1.16.0</b>：AI 行为改为<b>需求驱动</b>——先判断自己缺什么：粮食收入低（每回合不足 3）且金银够时优先建田/矿，金银收入低（不足 40）且够钱时优先建矿，还没有兵营且有粮余时补兵营；粮草见底（≤1，打不起“攻击 1 粮＋占领 1 粮”）时优先向离敌至少 2 格的安全无主空地扩张，而不是把最后一粮砸进占不下来的正面消耗；普通难度也要求攻击至少留 2 粮。斩首、解围、守家与保护受威胁建筑仍优先于发育。困难/地狱的规划器建造候选同样先判断该格下回合会不会被夺走；小样本对照中 0 错误 0 僵局，强度仍需更多对局验证。<b>v1.15.0</b>：根据纯手工第 1 局与地狱 AI 的实战复盘修补 AI——困难/地狱的回合规划引擎此前在生成进攻候选时完全跳过带无主守军的无主设施（战斗页与说明书写明可打，旧版单步启发式也会打，但规划器不会），现在普通/困难/地狱都会在能直接打穿、留有余兵且备足 2 粮时评估攻取 Lv.2/Lv.3 无主农田、兵营与矿场并跟进占领；简单 AI 保持原样。小样本基准：新地狱对旧地狱 1v1 7/12（58.3%），4 人混战 5/12（41.7%），0 错误 0 僵局。<b>v1.14.2</b>：根据与地狱 AI 的十局 1v1 实战复盘（AI 4 胜 / 6 负）继续修补 AI——整回合计划与追加规划共享“本回合已建格”记录，同一回合不再出现先建后拆或先拆再原地重建的自我损耗；地狱的回合规划预算提高到约 600ms / 3000 次模拟、6 个替代首步、12 个战术首步、比较 5 条应手计划、应手推演 12 步；在新 1v1 基准中对旧版地狱胜率 70.0%。<b>v1.14.1</b>：根据与地狱 AI 的五局 1v1 实战复盘继续修补 AI——整回合计划用尽后会依据实时盘面追加规划，不再拿着金银提前结束回合；经济建筑不再一律躲在距敌三格之外，只要对手下回合确实拿不下，隔一格或贴脸有守军都允许建；同一回合不会刚建好又拆掉。<b>v1.13</b>：根据一场与地狱 AI 的 1v1 实战复盘强化 AI——困难/地狱攻击非首都碉堡前会评估交换比，打穿后若剩不下足够余兵就不强攻；从己方非首都建筑调兵或经建筑执行占领时至少留 1 兵，避免建筑被 1 粮占领链白吃；保留 0 兵格连续占领链、碉堡前置、集火与拆除等强项。<b>v1.12</b>：优化小屏布局——窄屏时信息栏自动移到棋盘下方，不再挤占/遮挡棋盘，格子上的兵力数字、座位字母与建筑图标会随格子大小一起缩放；自定义地图可用“首都标记”手动指定最多 8 个固定首都；取消“AI 针对强度”滑条，勾选“AI 针对玩家”后固定按 <b>75%</b> 强度生效。<b>v1.11</b>：玩家数量可在设置中选择 <b>2–8 人</b>（蓝、红、绿、黄、紫、青、橙、粉 8 种座位颜色），游戏更名为《纸上谈兵》；困难与地狱 AI 在原有决策没有可选动作时，会用<b>有限深度搜索</b>比较后续攻防（只读公开信息、不改动真实盘面、不消耗随机数、不越过规则）。v1.10：新增<b>地图编辑器</b>（手动绘制任意 5–15 格宽高、至少 20 格且四邻接连通的地图）；<b>观战暂停</b>（AI 回合顶栏出现“暂停观战”，暂停时不弹遮罩、棋盘保持可见）；<b>天灾画面特效</b>（命中格高亮、准星、标签与洪水范围框，天灾信息改为顶部横条）；<b>AI 针对玩家</b>（全局开关；v1.12 起强度固定为 75%，不再提供滑条）。v1.9.2：AI 建造前会先推演对手下回合能否拿下该格，拿得下的格不建；经济建筑不放在前线，兵营不贴脸，碉堡也必须有人守；已有的受威胁建筑会优先补兵保护。v1.9.1：不规则地图改为每局随机尺寸、位置与留白，不再强制贴边（可能贴着边缘，也可能悬在地图中部），形状与连通性仍保证。v1.9：AI 专项强化——会预测对手下回合的生产与可调动兵力，首都危急时优先回防或迁都，会绕后、偷家、寻找薄弱突破口，并在正面打不过时保存实力。v1.8.1：不规则地图可调<b>离散度 0%–100%</b>；<b>地形机制已移除</b>（调遣/攻击/占领各 1 粮、建造按原价）；新增<b>迁都</b>（70 金银，每名玩家每局仅 1 次）与<b>碉堡</b>（防守 1 兵换 2 兵，不可升级）；无主设施按等级可能带<b>无主守军</b>；<b>孤立崩塌</b>继续生效；每回合最多选择<b>一个格子</b>升级、同格不限次数；外交仍为<b>电脑专属</b>；首都随机分散，不再固定四角。<b> v1.14</b>：困难与地狱改为<b>回合级规划</b>——在克隆盘面试走整回合的多种首步方案，并模拟对手下一回合的生产与应手，比较后选择全局得分最高的计划；地狱拥有更深的模拟预算，不只是单步贪心。</div>
 
     <h3 id="m-goal">1. 目标与胜负</h3>
     <p>每位玩家开局只有一座<b>首都</b>和 30 点兵力。目标是<b>占领其他所有玩家的首都</b>。</p>
@@ -746,9 +877,10 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
     <ul>
       <li><b>改名</b>：设置页每个座位都有名称输入框，最多 8 个字符；留空恢复默认颜色名（蓝方/红方/绿方/黄方）。颜色与座位固定，名称只用于显示。</li>
       <li><b>初始物资增强</b>：每个座位可单独设 ×1（标准）、×2、×3（最高）。倍率只乘开局库存：<b>3×倍率 粮草、40×倍率 金银</b>；不改变首都 30 兵、生产、造价或规则。</li>
-      <li><b>矩形地图</b>：宽、高均可自定义，每边 5–15 格，默认 9×9。快捷预设：7×7（快速，约 12–18 分钟）、9×9（标准，约 20–30 分钟）、11×11（大战，约 30–40 分钟）；长条地图也可。</li>
-      <li><b>不规则地图</b>：选择“不规则地图（随机连通）”，指定格子数（20–200，默认 80）与<b>离散度 0%–100%</b>（默认 50%）。系统从随机一格出发，在更大的虚拟画布上生长出指定数量的 4 连通格子，再裁出形状并随机决定它在最终地图中的位置与四边留白（每边 0–3 格）：因此每局的地图尺寸、轮廓和摆放位置都不同，可能贴着边缘，也可能整块悬在地图中部。离散度低则更紧凑、接近方形；离散度高则更分散、拉长、枝杈更多。无论离散度多少，有效格始终四方向连通，不会断开；地图最大 15×15，格子数接近上限时留白会变小、可能贴边。轮廓外的空白格不属于任何玩家，不能通行、攻击、建造，也不会显示建筑。</li>
-      <li><b>自定义地图</b>：设置页选择“自定义地图（手动编辑）”，再点“打开地图编辑器”。在编辑器里用鼠标/触摸点击或按住拖动切换格子为“可通行”或“空白/不可通行”。自定义地图宽高各 5–15、至少 20 格可通行、全部可通行格必须上下左右连成一片；不满足时不能保存。保存后设置页会显示摘要，可直接用该地图开局。空白/不可通行格不属于任何玩家，不能通行、攻击、建造；首都、无主设施、无主守军与其他随机要素仍按规则在该地图的可通行格上生成（无主设施数量约每 40 个可通行格 1 个）。你可以用编辑器的“首都标记”手动指定<b>最多 8 个固定首都</b>：未指定时首都完全自动分散；指定不足当前玩家数时自动补足，指定多于当前人数时从指定格中随机选若干座。自定义地图每局固定使用你保存的形状与首都标记，直到你再次编辑保存。</li>
+      <li><b>矩形地图</b>：宽、高均可自定义，每边 5–20 格，默认 9×9。快捷预设：7×7（快速，约 12–18 分钟）、9×9（标准，约 20–30 分钟）、11×11（大战，约 30–40 分钟）；长条地图也可。</li>
+      <li><b>不规则地图</b>：选择“不规则地图（随机连通）”，指定格子数（20–400，默认 80）与<b>离散度 0%–100%</b>（默认 50%）。系统从随机一格出发，在更大的虚拟画布上生长出指定数量的 4 连通格子，再裁出形状并随机决定它在最终地图中的位置与四边留白（每边 0–3 格）：因此每局的地图尺寸、轮廓和摆放位置都不同，可能贴着边缘，也可能整块悬在地图中部。离散度低则更紧凑、接近方形；离散度高则更分散、拉长、枝杈更多。无论离散度多少，有效格始终四方向连通，不会断开；地图最大 20×20，格子数接近上限时留白会变小、可能贴边。轮廓外的空白格不属于任何玩家，不能通行、攻击、建造，也不会显示建筑。</li>
+      <li><b>地图模板</b>：设置页选择“地图模板（中国）”，可从 <b>20×20 中国地图</b>（158 个可通行格）与 <b>15×15 简化中国地图</b>（90 个可通行格）中选一张，设置页会显示轮廓预览。两张模板的轮廓按公开国界数据重新栅格化简化，保留东北、新疆、西藏、东南沿海等形状特征；<b>不含台湾、海南及南海诸岛等岛屿</b>，不是精确国界或历史疆域；全部可通行格四邻接连通，首都与无主设施按常规在该模板的可通行格上自动生成。模板开局等同于一张保存好的自定义地图，同机、联机与历史之外的所有模式均可使用。</li>
+      <li><b>自定义地图</b>：设置页选择“自定义地图（手动编辑）”，再点“打开地图编辑器”。在编辑器里用鼠标/触摸点击或按住拖动切换格子为“可通行”或“空白/不可通行”。自定义地图宽高各 5–20、至少 20 格可通行、全部可通行格必须上下左右连成一片；不满足时不能保存。保存后设置页会显示摘要，可直接用该地图开局。空白/不可通行格不属于任何玩家，不能通行、攻击、建造；首都、无主设施、无主守军与其他随机要素仍按规则在该地图的可通行格上生成（无主设施数量约每 40 个可通行格 1 个）。你可以用编辑器的“首都标记”手动指定<b>最多 8 个固定首都</b>：未指定时首都完全自动分散；指定不足当前玩家数时自动补足，指定多于当前人数时从指定格中随机选若干座。自定义地图每局固定使用你保存的形状与首都标记，直到你再次编辑保存。</li>
       <li><b>首都</b>：首都不再固定四角。系统随机选第一座，之后尽量选取离最近首都最远的可通行格，使四座首都尽量互相远离且每局位置不同；随机分配给所有座位（2–8 人，每名玩家按座位顺序获得蓝、红、绿、黄、紫、青、橙、粉之一）。首都初始 30 兵。自定义地图若指定了固定首都，则优先使用你指定的位置（随机分配给各座位），不足时再按上述规则自动分散补足。</li>
       <li><b>无主设施</b>：地图开局随机生成无主建筑，数量约每 40 个有效格 1 个，最多 8 个（面积不足 40 格时为 0；7×7 为 1 个，9×9 为 2 个，11×11 为 3 个）。类型在田地、兵营、矿场中随机；初始等级 Lv.1 40%、Lv.2 35%、Lv.3 25%。无主设施不生产，必须先派兵进入占领，之后归你所有；也可以先攻破无主守军再派兵进入。</li>
       <li><b>无主守军</b>：Lv.1 无主设施没有守军；Lv.2 有 45% 概率带 6–10 名无主守军；Lv.3 有 75% 概率带 12–20 名。无主守军不会移动、不会生产、也不会主动攻击，但被攻击时会按战斗规则<b>反击</b>。不能直接对有守军的无主格调遣；必须先花 1 粮攻击清空，再花 1 粮调兵进入。清空后该格仍是无主；无主守军不参与孤立崩塌判定。</li>
@@ -762,7 +894,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
       <li><b>进入</b>：设置页“地图尺寸与形状”选择“自定义地图（手动编辑）”，点击“打开地图编辑器”。若之前保存过自定义地图，会恢复显示；没有则先载入一张 9×9 全可通行草图。</li>
       <li><b>画笔</b>：默认模式下点击格子切换可通行/空白；按住拖动可连续涂同一状态。蓝色=可通行，深色=空白/不可通行。</li>
       <li><b>首都标记</b>：点击“首都标记”按钮（变为“首都标记：开”）后，左键点击蓝色可通行格放置或移除一个金色 ★ 首都，最多 8 个；空白格不能放首都。再次点击按钮回到涂格模式。关闭首都标记时，把带首都的格子涂成空白会同时移除该首都；改变画布尺寸会保留仍在新画布内的首都；全部清空会清除所有首都。</li>
-      <li><b>画布尺寸</b>：可设置宽、高各 5–15；改变尺寸时保留左上角重叠部分。也可“全部填满”“全部清空”“重新载入已保存”。</li>
+      <li><b>画布尺寸</b>：可设置宽、高各 5–20；改变尺寸时保留左上角重叠部分。也可“全部填满”“全部清空”“重新载入已保存”。</li>
       <li><b>校验</b>：底部实时显示可通行格数与连通性。至少 20 格可通行且四方向连通才能“使用此地图”；不满足时按钮禁用并说明原因。</li>
       <li><b>开局规则</b>：若你标了固定首都，优先使用这些格子并随机分配给座位；未标或标得比玩家数少时，其余首都仍按“尽量远离已有首都”的规则自动补足；标得比玩家数多时，从固定首都中随机选若干座。无主设施与无主守军仍按可通行格数量与概率生成并避开首都；先手仍随机。可通行格数量不足 40 时没有无主设施。</li>
     </ul>
@@ -896,7 +1028,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
       <li><b>AI 针对玩家</b>：设置页的全局开关，默认关闭。开启后<b>强度固定为 75%</b>，不再提供强度滑条：与关闭时相比，AI 在选目标与斩首时对人类目标的偏好明显更高，会优先寻找人类首都和薄弱点，但不会只打人类，也不会放弃攻击其他电脑；关闭时地狱等难度同样不特意针对人类，只按局势、仇恨与随机权重行动。此开关只改变目标偏好，不改变规则或资源，也不读取隐藏信息。</li>
       <li><b>仇恨</b>：AI 会记住被攻击、被占领建筑/首都等事件并累积仇恨；被攻击的目标会获得仇恨加成，首都与高等级建筑损失会加重仇恨；仇恨每回合缓慢衰减。高仇恨会提高对该玩家的攻击优先级，甚至让 AI 打破互不侵犯/合作约定；玩家可通过外交暂时缓和。</li>
       <li><b>随机性</b>：地图形状与离散度、无主设施（类型、等级、守军）、首都位置、先手、AI 风格/仇恨/成见、AI 外交是否被接受、天灾的类型/目标/时点/场次。战斗、生产、建造、升级本身没有随机数。</li>
-      <li>标准 9×9 局通常约 20–40 个完整回合；难度、打法、天灾与地图尺寸都会明显改变时长。不规则地图与 15×15 大地图通常更长。</li>
+      <li>标准 9×9 局通常约 20–40 个完整回合；难度、打法、天灾与地图尺寸都会明显改变时长。不规则地图与 20×20 大地图通常更长。</li>
     </ul>
 
     <h3 id="m-diplo">14. 外交（AI 专属）</h3>
@@ -910,11 +1042,12 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
     <h3 id="m-disaster">15. 天灾</h3>
     <p>天灾在玩家回合开始时、建筑生产结算之后、该玩家行动之前生效；会以屏幕顶部横条展示本次全部天灾，并在棋盘上高亮实际命中的格子（雷暴/蝗灾/洪水各有不同颜色、准星或范围框，约 3.6 秒），同时写入公开战报。天灾不会直接淘汰玩家，也不会摧毁或降低首都建筑。</p>
     <ul>
+      <li><b>弹窗关闭</b>：普通同机/联机对局中，天灾弹窗<b>必须手动点“知道了”关闭</b>，不会自动消失；只有观战模式（本地全 AI 观战、联机 8 AI 观战房）才自动关闭，以免打断观战节奏。天灾结果已经生效并写入公开战报，弹窗只用于展示。</li>
       <li><b>雷暴</b>：随机命中一个有兵力或建筑的非首都格。该格全部兵力清空；建筑被摧毁；若命中首都格，只清空首都兵力，首都建筑保留。</li>
       <li><b>蝗灾</b>：随机命中一块田地（优先有主且存活的玩家田地；没有才选无主田地）。夺走田主当前粮草的 <b>50%</b>（向下取整）；田地降低 1 级，Lv.1 田地会被摧毁；无主田地不夺粮。</li>
       <li><b>洪水</b>：随机淹没一个 2×2 区域。区域内每格兵力减半（向下取整）；非首都建筑降低 1 级，Lv.1 被摧毁；首都建筑不受影响，但首都兵力仍会减半。</li>
-      <li><b>频率</b>：至少每 3 个大轮（1 大轮 = 4 个玩家回合）一次；地图越大越频繁，一次 1–3 场。间隔按玩家回合计：7×7 约 20、9×9 约 17、11×11 约 15、15×15 约 12（完整间隔后随机 ±1，首次在完整间隔后再 +0~2）。</li>
-      <li><b>场次概率</b>：7×7 约 2% 三场 / 18% 两场；9×9 约 12.5% / 23%；11×11 约 23% / 28%；15×15 约 44% / 38%；其余为一场。目标不足时实际场次可能少于抽中场次。</li>
+      <li><b>频率</b>：至少每 3 个大轮（1 大轮 = 4 个玩家回合）一次；地图越大越频繁，一次 1–3 场。间隔按玩家回合计：7×7 约 20、9×9 约 17、11×11 约 15、15×15 及以上约 12（完整间隔后随机 ±1，首次在完整间隔后再 +0~2）。</li>
+      <li><b>场次概率</b>：7×7 约 2% 三场 / 18% 两场；9×9 约 12.5% / 23%；11×11 约 23% / 28%；15×15 及以上约 44% / 38%；其余为一场。目标不足时实际场次可能少于抽中场次。</li>
       <li><b>画面特效</b>：天灾结算期间棋盘不会变暗；命中格按类型着色高亮并显示标签，洪水还会画出 2×2 范围框。天灾横条只占屏幕顶部、不挡命中格，关闭后特效立即停止。该特效仅用于提示，不影响任何结算。</li>
     </ul>
 
@@ -930,11 +1063,11 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
       <li><b>碉堡</b>：50 金、不可升级、不生产；只在被攻击时提供防守倍率 2（守方等效兵力 = 兵力×2），不提供进攻加成；无主格不会生成碉堡；被占领后碉堡随格转移。</li>
       <li><b>迁都</b>：70 金银；目标为己方任意非首都领地；旧首都建筑移除、格子保留归属与兵力；新首都原建筑被替换且不返还；失败条件跟随新首都；每名玩家每局仅 1 次迁都机会（用完即不可再用，人类与 AI 相同）。</li>
       <li><b>无主守军</b>：不移动、不生产、不主动攻击，只按战斗规则反击；不能直接调遣进入；清空后仍无主，需再调兵进入。</li>
-      <li><b>地图与离散度</b>：矩形宽高 5–15；不规则格子数 20–200，轮廓始终 4 连通；离散度 0–100% 决定紧凑或分散程度，不会破坏连通性。不规则地图每局随机形状、尺寸（最大 15×15）和四边留白（每边 0–3 格），不强制贴边：可能贴着边缘，也可能悬在地图中部；格子数接近上限时留白变小，可能必然贴边。首都尽量分散，不再四角。</li>
+      <li><b>地图与离散度</b>：矩形宽高 5–20；不规则格子数 20–400，轮廓始终 4 连通；离散度 0–100% 决定紧凑或分散程度，不会破坏连通性。不规则地图每局随机形状、尺寸（最大 20×20）和四边留白（每边 0–3 格），不强制贴边：可能贴着边缘，也可能悬在地图中部；格子数接近上限时留白变小，可能必然贴边。首都尽量分散，不再四角。</li>
       <li><b>开局资源</b>：3 粮/40 金 × 每座位倍率（1–3 倍）；先手开局立即生产一次；AI 与人类完全同规则、同信息。</li>
       <li><b>回合与资源</b>：行动无上限、无维护费、无资源上限、无撤销；天灾在回合开始生产后结算。</li>
       <li><b>AI 与随机性</b>：AI 风格与仇恨权重开局随机（每项 0.40–1.90，共 10 项）；AI 每回合最多发一条外交；外交仅 AI 参与；AI 全部使用公开信息，不获得额外资源或隐藏信息；其临场判断（例如预测对手下回合可投入的兵力）只基于当前公开盘面与规则推演，不读取未公开数据。天灾、地图、无主设施、首都位置、AI 权重与外交判定带来随机性，战斗与生产没有随机数。</li>
-      <li><b>地图编辑器</b>：自定义地图宽高各 5–15，至少 20 格可通行，全部可通行格四邻接连通；空白格为不可通行。保存后只保存在当前页面（刷新后重置），设置页会显示尺寸、可通行格数与固定首都数；可用“首都标记”手动指定最多 8 个固定首都（必须放在可通行格上），否则仍按“尽量互相远离”的规则在可通行格上自动生成；无主设施与无主守军数量约每 40 个可通行格 1 个（不足 40 格为 0）。自定义地图本身的形状、位置不再随机。</li>
+      <li><b>地图编辑器</b>：自定义地图宽高各 5–20，至少 20 格可通行，全部可通行格四邻接连通；空白格为不可通行。保存后只保存在当前页面（刷新后重置），设置页会显示尺寸、可通行格数与固定首都数；可用“首都标记”手动指定最多 8 个固定首都（必须放在可通行格上），否则仍按“尽量互相远离”的规则在可通行格上自动生成；无主设施与无主守军数量约每 40 个可通行格 1 个（不足 40 格为 0）。自定义地图本身的形状、位置不再随机。</li>
       <li><b>观战暂停</b>：只有电脑行动回合可以暂停；点击后立即冻结 AI 行动与回合推进，不弹遮罩、不自动选中、不改变任何状态，棋盘与情报保持可见；再次点击从原处继续。人类回合没有暂停按钮。</li>
       <li><b>天灾特效</b>：命中格高亮、准星、标签与洪水 2×2 范围框只是显示，持续约 3.6 秒，不影响结算；天灾信息显示在屏幕顶部横条，避免遮挡命中格。点击“知道了”或继续对局后特效立即结束。</li>
       <li><b>AI 针对玩家</b>：设置页全局开关，默认关闭；开启后按固定 <b>75%</b> 强度生效，不提供强度滑条。相比关闭时，AI 在选目标与斩首时对人类首都和薄弱点的偏好明显更高，但仍会与电脑交战、防守、扩张、建造、升级与迁都，并非只打人类。关闭时地狱等难度也不特意针对人类。该开关只改变目标偏好，不改变规则或资源。</li>
@@ -970,7 +1103,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
     <h4>天灾和随机性是不是太多？</h4>
     <p>战斗、生产、建造、升级都没有随机数；随机只影响开局布置、AI 风格/外交与天灾。天灾间隔至少 3 大轮，且不会直接淘汰玩家。</p>
     <h4>怎么自定义地图形状？</h4>
-    <p>设置页“地图尺寸与形状”里选择“自定义地图（手动编辑）”，点“打开地图编辑器”。点击或按住拖动切换蓝色可通行格与深色空白格；宽高可设 5–15，改变尺寸会保留左上角重叠部分。至少留 20 格可通行且四邻接连成一片，才能点“使用此地图”。要固定首都位置时，点“首都标记”后在可通行格上点选最多 8 个金色 ★ 首都，再点一次回到涂格。保存后回到设置页直接开始；未标首都或标得不够时会自动补足，标得比玩家多时随机选用。空白格不能通行、攻击或建造。自定义地图刷新页面后重置，可用“重新载入已保存”恢复本次保存。</p>
+    <p>设置页“地图尺寸与形状”里选择“自定义地图（手动编辑）”，点“打开地图编辑器”。点击或按住拖动切换蓝色可通行格与深色空白格；宽高可设 5–20，改变尺寸会保留左上角重叠部分。至少留 20 格可通行且四邻接连成一片，才能点“使用此地图”。要固定首都位置时，点“首都标记”后在可通行格上点选最多 8 个金色 ★ 首都，再点一次回到涂格。保存后回到设置页直接开始；未标首都或标得不够时会自动补足，标得比玩家多时随机选用。空白格不能通行、攻击或建造。自定义地图刷新页面后重置，可用“重新载入已保存”恢复本次保存。</p>
     <h4>观战暂停怎么用？会改变结果吗？</h4>
     <p>电脑回合时点右上角“暂停观战”即可冻结 AI 行动与回合推进，再点“继续观战”恢复。暂停只冻结进度，不弹遮罩、不自动选中、不改变任何状态或随机数，棋盘始终完整可见；人类回合没有暂停按钮。</p>
     <h4>“AI 针对玩家”的强度能调吗？</h4>
@@ -981,20 +1114,35 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
     <h3 id="m-online">18. 联机模式（公共 MQTT 中继）</h3>
     <p>“开始游戏”之后先选择<b>同机模式</b>或<b>联机模式</b>。同机模式与旧版完全一致；以下只说明联机模式。</p>
     <ul>
-      <li><b>创建房间</b>：房主点“联机模式 → 创建房间”，进入“联机设置（房主）”。地图大小、形状、离散度、自定义地图/编辑器、开局物资、AI 难度与座位类型都按同机设置来选。房主自动占<b>第一个人类座位</b>；其他“人类”座位是留给好友的联机座位。联机房间<b>至少要有 2 个人类座位</b>（房主 + 至少 1 位好友）；只和电脑玩请用同机模式。其余非人类座位设为电脑。点“创建房间并进入大厅”后得到一个 <b>6 位房间码</b>（如 A7K2QF）。</li>
+      <li><b>创建房间</b>：房主点“联机模式 → 创建房间”，进入“联机设置（房主）”。地图大小、形状、离散度、地图模板、自定义地图/编辑器、开局物资、AI 难度与座位类型都按同机设置来选。房主自动占<b>第一个人类座位</b>；其他“人类”座位是留给好友的联机座位。联机房间<b>至少要有 2 个人类座位</b>（房主 + 至少 1 位好友）；只和电脑玩请用同机模式。其余非人类座位设为电脑。点“创建房间并进入大厅”后得到一个 <b>6 位房间码</b>（如 A7K2QF）。</li>
+      <li><b>8 AI 观战房</b>：房主在联机入口点“创建 8 AI 观战房”，固定 15×15 地图、8 名电脑·普通自动对战。房主和好友都只观战、不能操作棋盘；只有房主可以暂停/继续，随机与 AI 全部在房主端运行。好友输入 6 位房间码可先进入大厅等待，也可在房主开始后直接进入观战，最多 16 位观众；观战不占玩家座位。结算、再来一局、返回大厅、关房、断线重连与版本校验沿用玩家联机规则。</li>
+      <li><b>观战倍速（仅 8 AI 观战房）</b>：房主在观战界面头部点“倍速 1×”按钮，在 <b>1× → 2× → 4×</b> 之间循环；倍速只改变电脑行动与回合节奏，不改变规则、AI 决策、随机数与结算。当前倍速会随房主消息同步给所有观众，房主按钮与观众横幅显示生效值，暂停/重连后保持；观众只能观看，不能切换倍速。</li>
       <li><b>加入房间</b>：其他玩家在同一 HTML 页面选“联机模式 → 加入房间”，输入房间码与昵称（最多 8 字）即可加入大厅。每名加入者占据一个尚未被占用的联机人类座位。大厅显示每个座位的状态：房主、已加入、等待加入、空位（开局后交给电脑·普通）、电脑难度。<b>如果房主已经开始了对局</b>，输入房间码加入的好友会直接接过一个当前由电脑·普通托管、原本预留给好友的座位，从当前盘面继续（不重置对局，也不经过大厅）；若该座位此时正轮到行动，接手后立即可以操作。所有预留好友座位都已有人、已被淘汰或本局已结束时无法再加入。</li>
       <li><b>开始游戏</b>：房主在大厅点“开始游戏”。开始前仍空着的人类座位自动变成“电脑·普通”；这些空位仍然留给好友，开局后加入的好友可以接过它们（见“加入房间”）。所有玩家使用各自的昵称、颜色、开局物资倍率与规则。先手由房主端随机决定。开局初始化消息由房主自动确认并在客户端未确认时重发，客户端按消息编号去重，不会因重发重置对局。</li>
       <li><b>谁运行游戏</b>：整局规则结算、随机数（先手、地图、无主设施/守军、天灾、AI 风格与外交判定）、电脑行动全部只在<b>房主浏览器</b>内运行；客户端只把操作意图发给房主，由房主用同一套规则校验、应用，再把最新公开状态和天灾结果同步回来。房主与客户端看到同一份公开盘面。</li>
-      <li><b>操作方式</b>：与同机模式相同（点格子、右侧操作、弹窗预览确认）。轮到客户端时显示“你的回合”；等待房主确认操作期间显示“等待房主确认…”；其他玩家或电脑行动时显示“等待 X 行动中…”或观战状态。联机模式不显示“暂停观战”。</li>
+      <li><b>操作方式</b>：与同机模式相同（点格子、右侧操作、弹窗预览确认）。轮到客户端时显示“你的回合”；等待房主确认操作期间显示“等待房主确认…”；其他玩家或电脑行动时显示“等待 X 行动中…”或观战状态。联机玩家对局中不显示“暂停观战”；只有 8 AI 观战房的房主可以暂停/继续与切换倍速，观众不能操作。</li>
       <li><b>网络与公共中继</b>：联机使用免费的公共 MQTT 中继（EMQX：broker.emqx.io 的 WebSocket，优先 WSS 8084，失败再试 WS 8083）转发房间与对局消息；中继客户端代码已内联在单个 HTML 中，无外部脚本文件。房主与每个客户端仍是星型权威关系，所有消息经公共中继转发，<b>不是浏览器之间点对点直连，也没有额外的端到端加密</b>；房间码是加入凭证，昵称与公开对局信息会经过该公共服务器，请勿输入隐私信息。<b>联机需要联网</b>；公共中继不可用或被网络屏蔽时无法连接。离线同机模式不加载网络、不发起请求。</li>
-      <li><b>掉线与托管</b>：客户端网络中断后约每 1.2–3.5 秒自动重连（最多 120 次，约 5 分钟）；房主保留其座位约 20 秒（从轮到该座位行动开始计时），重连成功则恢复；超过 20 秒仍未回来，房主把该座位改为“电脑·普通”托管并继续。刷新或关闭页面会丢失客户端身份，无法自动回到原座位；如果该座位是因掉线/超时被电脑托管的预留好友座位，刷新后的好友可用同一房间码重新加入并接过它（若已被淘汰或对局已结束则不能）。主动点“离开房间”的客户端，其座位立即由电脑接管。大厅中断线的玩家约 15 秒后释放座位。客户端与房主两侧都有连接看门狗，并对房主运行 AI 时的短暂卡顿留出宽限：客户端在大厅约 6 秒没有收到房主消息会主动探测（3 秒无回应才重连）；对局中等待房主/电脑行动时约 36 秒没有消息才开始探测；只有轮到自己行动时（房主此时不运行 AI）才约 12 秒没有消息就探测、6.5 秒无回应即重连；房主约 26 秒收不到某客户端消息才判定该连接失效并主动断开（刚经历主线程卡顿恢复时会给客户端 9 秒宽限），再按上面的掉线/大厅释放流程处理。连接公共中继服务器与房主会话也有 8–15 秒超时，超时会明确提示并自动进入下一次重连。这是为了应对微信等内置浏览器切后台、锁屏后的中继连接“看似打开、实际消息不通”半开连接，以及手机端房主跑 AI 期间的卡顿。房主关闭房间或离开会使整间房间断开，客户端回到联机入口。</li>
+      <li><b>掉线与托管</b>：客户端网络中断后约每 1.2–3.5 秒自动重连（最多约 18 次、约 40 秒；仍失败则自动返回联机入口并提示，可用同一房间码重新加入）；房主保留其座位约 20 秒（从轮到该座位行动开始计时），重连成功则恢复；超过 20 秒仍未回来，房主把该座位改为“电脑·普通”托管并继续。刷新或关闭页面会丢失客户端身份，无法自动回到原座位；如果该座位是因掉线/超时被电脑托管的预留好友座位，刷新后的好友可用同一房间码重新加入并接过它（若已被淘汰或对局已结束则不能）。主动点“离开房间”的客户端，其座位立即由电脑接管。大厅中断线的玩家约 15 秒后释放座位。客户端与房主两侧都有连接看门狗，并对房主运行 AI 时的短暂卡顿留出宽限：客户端在大厅约 6 秒没有收到房主消息会主动探测（3 秒无回应才重连）；对局中等待房主/电脑行动时约 36 秒没有消息才开始探测；只有轮到自己行动时（房主此时不运行 AI）才约 12 秒没有消息就探测、6.5 秒无回应即重连；房主约 26 秒收不到某客户端消息才判定该连接失效并主动断开（刚经历主线程卡顿恢复时会给客户端 9 秒宽限），再按上面的掉线/大厅释放流程处理。连接公共中继服务器与房主会话也有 8–15 秒超时，超时会明确提示并自动进入下一次重连。这是为了应对微信等内置浏览器切后台、锁屏后的中继连接“看似打开、实际消息不通”半开连接，以及手机端房主跑 AI 期间的卡顿。房主关闭房间或离开会使整间房间断开，客户端回到联机入口。</li>
       <li><b>结算与下一局</b>：房主结算界面可选“再来一局”（沿用联机设置，在线玩家保留座位）、“返回联机大厅”（保留房间与已连接玩家）或“关闭房间”。客户端结算界面只有“离开房间”并提示等待房主；房主开始下一局或返回大厅时客户端自动切换。每局所有客户端看到同一份结算表。</li>
       <li><b>与离线规则一致</b>：联机不改变任何战斗、经济、建筑、升级、迁都、孤立崩塌、无主守军、天灾或 AI 规则；仍为全程公开信息。联机不需要存档。</li>
+    </ul>
+    <h3 id="m-history">19. 历史还原模式（战国七雄 · 公元前 260 年）</h3>
+    <p>主菜单点“历史还原 · 战国七雄”，或在“开始游戏 → 历史还原模式”进入。这是独立于普通对局的剧本模式：<b>每一局的开局盘面完全相同</b>，七国的初始领土、都城、建筑、兵力、粮草、金银与 AI 风格各不相同，但地图、位置、数值不会随种子变化；随机种子只用于天灾、AI 决策等过程，且历史模式的开局/结算不显示种子。</p>
+    <ul>
+      <li><b>时代与地图</b>：公元前 260 年，长平之战前后。地图为固定的 17×17 格（186 格可通行、103 格空白），是尽力表现“西秦、南楚、东齐、北赵、中原魏韩、东北燕”相对方位的示意棋盘，不是精确历史地图。</li>
+      <li><b>七国顺序与都城</b>：秦都咸阳、楚都陈、齐都临淄、赵都邯郸、魏都大梁、韩都新郑、燕都蓟（楚在前 278 年迁都于陈，符合前 260 年形势）。</li>
+      <li><b>固定初始数值</b>（游戏平衡用自定值，<b>不是史料统计数字</b>）：秦 28 领地/194 兵/粮 12/金 180（4 田 2 矿 4 营 2 堡）；楚 50/256/18/110（6 田 4 矿 4 营）；齐 16/134/10/220（2 田 4 矿 4 营）；赵 28/180/10/120（4 田 2 矿 4 营 2 堡）；魏 18/134/10/160（4 田 4 矿 2 营）；韩 16/114/6/90（2 田 2 矿 2 营 2 堡）；燕 22/142/8/90（4 田 2 矿 4 营 2 堡）。每国另有 1 座首都；具体格子、建筑等级与每格兵力见“历史还原”概览页与开局盘面。AI 风格七国固定（如秦偏攻/经济、楚偏均衡、齐偏经济/科技、赵偏攻/守、魏偏经济、韩偏守、燕偏守），不随机生成。</li>
+      <li><b>首轮整备</b>：第 1 回合所有国家都不生产（不产粮、不产金、不产兵）；同时所有都城享受坚守加成（防守等效兵力×4），首轮没有任何国家会被淘汰，保证七国都能轮到首次行动。第 2 回合恢复普通规则下的全部生产与常规攻城。游戏固定由<b>秦国先手</b>，之后按秦→楚→齐→赵→魏→韩→燕循环。</li>
+      <li><b>其余规则</b>：与普通对局完全相同（调遣、攻击、占领、孤立崩塌、建造/升级/拆除、迁都、碉堡、天灾、无主守军、AI 外交与胜负条件）。历史模式同样全程公开。教程仍使用独立的 4 人练习盘。</li>
+      <li><b>本地历史对局</b>：概览页点“本地历史对局”，在历史设置中把七个国家分别设为人类或电脑（0–7 名人类均可）、为电脑选择难度。所有人类共享同一块屏幕，与同机模式一样轮流操作；没有“全 AI 观战”限制。</li>
+      <li><b>联机历史对局</b>：概览页点“联机历史对局”，设置中为每个国家选择人类/电脑并指定房主国家（房主可选任意一国，不必是秦国），至少 2 个联机座位；创建 6 位房间码进入大厅。好友的座位按加入顺序分配到剩余的人类国家；昵称显示为对应国家的君主名（如“秦 · 小明”），国家名不变。空着的联机国家在开局时由电脑按该国固定风格接管，之后仍可凭码加入并接过该座位；其余联机规则、公共 MQTT 中继、断线重连/托管、结算与下一局都与第 18 节一致。</li>
+      <li><b>史料与取舍</b>：概览页列出来源链接（中国社科院古代史研究所相关文章、《史记》相关世家/列传、维基百科“战国七雄”）。为了避免把游戏说成史实，必须说明：地图轮廓、每格兵力、经济与建筑数量、AI 风格均为可玩性设计；七国强弱关系依据常见通识叙述（楚地最广、齐富、赵兵强、韩最弱等）做了简化与平衡。</li>
     </ul>
     <div class="manual-close-row"><button class="pbtn" id="btn-manual-close2">关闭说明书</button></div>
   </div>
 </div>
 <script>
+
 /* ============================================================
    纸上谈兵 — core.js
    纯规则引擎：无 DOM、无外部依赖。可由浏览器与 Node 共同加载。
@@ -1003,7 +1151,7 @@ var GameCore = (function () {
   'use strict';
 
   var CONFIG = {
-  version: '1.26.0',
+  version: '1.29.1',
     minPlayers: 2,
     maxPlayers: 8,
     sizes: [7, 9, 11],
@@ -1011,7 +1159,7 @@ var GameCore = (function () {
     defaultWidth: 9,
     defaultHeight: 9,
     minDim: 5,
-    maxDim: 15,
+    maxDim: 20,
     sizeInfo: {
       7: { name: '7×7', label: '小', time: '约 12–18 分钟' },
       9: { name: '9×9', label: '中', time: '约 20–30 分钟' },
@@ -1025,7 +1173,7 @@ var GameCore = (function () {
     demolishRefundPct: 50,
     upgradeMaxLevel: 3,
     upgradesPerTurn: 0,
-    irregular: { minCells: 20, maxCells: 200, defaultCells: 80, minDispersion: 0, maxDispersion: 100, defaultDispersion: 50 },
+    irregular: { minCells: 20, maxCells: 400, defaultCells: 80, minDispersion: 0, maxDispersion: 100, defaultDispersion: 50 },
     relocateCost: 70,
     maxActionsPerTurn: 100,
     annexDefaultPct: 50,
@@ -1052,6 +1200,1229 @@ var GameCore = (function () {
     },
     dirs: [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]]
   };
+
+
+  /* ============================================================
+     历史还原剧本：战国七雄（约前260年）
+     初始盘面、资源、建筑、兵力、先手与 AI 风格都固定。
+     史料数字为估算；格数/建筑/粮金为游戏化平衡，不是精确复原。
+     ============================================================ */
+  var HISTORY_SCENARIOS = [
+    {
+      "id": "warring-states-260bc",
+      "title": "战国七雄",
+      "era": "公元前260年",
+      "eraLabel": "长平之战前后",
+      "summary": "七雄并立：西秦据关中以耕战强国，南楚疆域最广，东齐富庶，北赵强兵，魏处中原四战之地，韩最小，燕居东北。前260年前后秦赵争上党，长平之战爆发。",
+      "mapNote": "17×17 棋盘式概括，186 个可通行格（七国 178 格 + 无主边邑 8 格）；无主边邑概括七雄之外的边地小邑，不代表精确疆域。",
+      "estimation": "史料中的兵力、户口数字多为估算甚至含夸大；本剧本的格数、建筑、粮草与金银按“楚地最大、韩最小、齐最富、秦耕战均衡、赵强兵、魏中原富庶、燕偏远”的相对关系作游戏化平衡，不是精确历史复原。",
+      "sources": [
+        {
+          "name": "中国社会科学院古代史研究所《中国通史·战国形势》",
+          "url": "http://lishisuo.cssn.cn/xsyj/gdwhs/202001/t20200116_5078762.shtml"
+        },
+        {
+          "name": "《史记》相关世家/列传（通识参考）",
+          "url": ""
+        },
+        {
+          "name": "维基百科「战国七雄」（通识参考）",
+          "url": "https://zh.wikipedia.org/wiki/战国七雄"
+        }
+      ],
+      "width": 17,
+      "height": 17,
+      "rows": [
+        "........ZZZYYYYYY",
+        "........ZZZYYYYYY",
+        ".QQQ.ZZZZZZYYYY..",
+        ".QQQQZZZZZZ..YYY.",
+        ".QQQQZZZZZZ..YYY.",
+        ".QQQQQ..ZZZZnIII.",
+        "QQQQQQQWWWWWWIIII",
+        ".QQQQQ.nWWWWWIIII",
+        "..HHHHHHWWWWIIIII",
+        "....HHHHnWWWCCCC.",
+        "..nCCHHHCnnCCCCC.",
+        "...CCHHHCnnCCCCC.",
+        "..CCCCCCCCCC.....",
+        "...CCCCCC........",
+        "...CCCCCC........",
+        "....CCCC.........",
+        "....CCCC........."
+      ],
+      "seats": [
+        {
+          "key": "Q",
+          "name": "秦",
+          "capitalName": "咸阳",
+          "capital": [
+            4,
+            4
+          ],
+          "capitalTroops": 80,
+          "food": 12,
+          "gold": 180,
+          "brief": "商鞅变法后耕战结合，都咸阳，据有关中；前260年与赵争上党。",
+          "style": [
+            1.35,
+            1.1,
+            1.3,
+            1.15,
+            1,
+            0.85,
+            1.25,
+            1.25,
+            0.85,
+            1.2
+          ],
+          "farms": [
+            [
+              6,
+              2,
+              2,
+              2
+            ],
+            [
+              7,
+              2,
+              2,
+              2
+            ],
+            [
+              8,
+              2,
+              1,
+              2
+            ],
+            [
+              8,
+              3,
+              1,
+              2
+            ]
+          ],
+          "mines": [
+            [
+              4,
+              3,
+              2,
+              3
+            ],
+            [
+              5,
+              4,
+              2,
+              3
+            ]
+          ],
+          "barracks": [
+            [
+              3,
+              2,
+              2,
+              10
+            ],
+            [
+              3,
+              3,
+              1,
+              6
+            ],
+            [
+              7,
+              4,
+              2,
+              10
+            ],
+            [
+              8,
+              4,
+              1,
+              6
+            ]
+          ],
+          "bunkers": [
+            [
+              4,
+              5,
+              8
+            ],
+            [
+              8,
+              6,
+              8
+            ]
+          ],
+          "plains": [
+            [
+              3,
+              4,
+              2
+            ],
+            [
+              4,
+              2,
+              3
+            ],
+            [
+              5,
+              2,
+              6
+            ],
+            [
+              5,
+              3,
+              6
+            ],
+            [
+              5,
+              5,
+              4
+            ],
+            [
+              6,
+              3,
+              4
+            ],
+            [
+              6,
+              4,
+              2
+            ],
+            [
+              6,
+              5,
+              2
+            ],
+            [
+              6,
+              6,
+              4
+            ],
+            [
+              7,
+              1,
+              4
+            ],
+            [
+              7,
+              3,
+              5
+            ],
+            [
+              7,
+              5,
+              5
+            ],
+            [
+              7,
+              6,
+              2
+            ],
+            [
+              7,
+              7,
+              2
+            ],
+            [
+              8,
+              5,
+              1
+            ]
+          ]
+        },
+        {
+          "key": "C",
+          "name": "楚",
+          "capitalName": "陈",
+          "capital": [
+            12,
+            13
+          ],
+          "capitalTroops": 96,
+          "food": 18,
+          "gold": 110,
+          "brief": "七雄疆域最广，前278年自郢迁都于陈；地广人众，贵族分权。",
+          "style": [
+            0.9,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.85,
+            0.9,
+            0.8,
+            0.85,
+            0.8
+          ],
+          "farms": [
+            [
+              15,
+              4,
+              2,
+              3
+            ],
+            [
+              15,
+              9,
+              2,
+              3
+            ],
+            [
+              16,
+              5,
+              1,
+              2
+            ],
+            [
+              16,
+              6,
+              1,
+              2
+            ],
+            [
+              16,
+              7,
+              1,
+              2
+            ],
+            [
+              16,
+              8,
+              1,
+              2
+            ]
+          ],
+          "mines": [
+            [
+              17,
+              5,
+              1,
+              3
+            ],
+            [
+              17,
+              6,
+              1,
+              3
+            ],
+            [
+              15,
+              5,
+              1,
+              3
+            ],
+            [
+              15,
+              6,
+              1,
+              3
+            ]
+          ],
+          "barracks": [
+            [
+              12,
+              12,
+              1,
+              6
+            ],
+            [
+              11,
+              14,
+              1,
+              6
+            ],
+            [
+              11,
+              5,
+              1,
+              8
+            ],
+            [
+              13,
+              5,
+              1,
+              8
+            ]
+          ],
+          "bunkers": [],
+          "plains": [
+            [
+              10,
+              13,
+              4
+            ],
+            [
+              10,
+              14,
+              5
+            ],
+            [
+              10,
+              15,
+              4
+            ],
+            [
+              10,
+              16,
+              4
+            ],
+            [
+              11,
+              4,
+              5
+            ],
+            [
+              11,
+              9,
+              5
+            ],
+            [
+              11,
+              12,
+              4
+            ],
+            [
+              11,
+              13,
+              4
+            ],
+            [
+              11,
+              15,
+              5
+            ],
+            [
+              11,
+              16,
+              5
+            ],
+            [
+              12,
+              4,
+              6
+            ],
+            [
+              12,
+              5,
+              6
+            ],
+            [
+              12,
+              9,
+              4
+            ],
+            [
+              12,
+              14,
+              4
+            ],
+            [
+              12,
+              15,
+              3
+            ],
+            [
+              12,
+              16,
+              3
+            ],
+            [
+              13,
+              3,
+              3
+            ],
+            [
+              13,
+              4,
+              3
+            ],
+            [
+              13,
+              6,
+              3
+            ],
+            [
+              13,
+              7,
+              3
+            ],
+            [
+              13,
+              8,
+              2
+            ],
+            [
+              13,
+              9,
+              2
+            ],
+            [
+              13,
+              10,
+              2
+            ],
+            [
+              13,
+              11,
+              2
+            ],
+            [
+              13,
+              12,
+              2
+            ],
+            [
+              14,
+              4,
+              2
+            ],
+            [
+              14,
+              5,
+              2
+            ],
+            [
+              14,
+              6,
+              2
+            ],
+            [
+              14,
+              7,
+              1
+            ],
+            [
+              14,
+              8,
+              1
+            ],
+            [
+              14,
+              9,
+              1
+            ],
+            [
+              15,
+              7,
+              1
+            ],
+            [
+              15,
+              8,
+              1
+            ],
+            [
+              17,
+              7,
+              1
+            ],
+            [
+              17,
+              8,
+              1
+            ]
+          ]
+        },
+        {
+          "key": "I",
+          "name": "齐",
+          "capitalName": "临淄",
+          "capital": [
+            7,
+            16
+          ],
+          "capitalTroops": 72,
+          "food": 10,
+          "gold": 220,
+          "brief": "都临淄，鱼盐工商之利、稷下学宫；前284年后国力受损但仍富庶。",
+          "style": [
+            0.85,
+            0.9,
+            1.45,
+            1.1,
+            0.85,
+            1.05,
+            1.2,
+            0.95,
+            0.95,
+            0.9
+          ],
+          "farms": [
+            [
+              9,
+              16,
+              2,
+              2
+            ],
+            [
+              9,
+              17,
+              2,
+              2
+            ]
+          ],
+          "mines": [
+            [
+              7,
+              17,
+              2,
+              3
+            ],
+            [
+              9,
+              15,
+              2,
+              3
+            ],
+            [
+              9,
+              14,
+              1,
+              2
+            ],
+            [
+              6,
+              16,
+              1,
+              2
+            ]
+          ],
+          "barracks": [
+            [
+              8,
+              14,
+              2,
+              10
+            ],
+            [
+              9,
+              13,
+              2,
+              10
+            ],
+            [
+              8,
+              15,
+              1,
+              6
+            ],
+            [
+              7,
+              14,
+              1,
+              6
+            ]
+          ],
+          "bunkers": [],
+          "plains": [
+            [
+              6,
+              14,
+              3
+            ],
+            [
+              6,
+              15,
+              4
+            ],
+            [
+              7,
+              15,
+              4
+            ],
+            [
+              8,
+              16,
+              4
+            ],
+            [
+              8,
+              17,
+              1
+            ]
+          ]
+        },
+        {
+          "key": "Z",
+          "name": "赵",
+          "capitalName": "邯郸",
+          "capital": [
+            4,
+            9
+          ],
+          "capitalTroops": 76,
+          "food": 10,
+          "gold": 120,
+          "brief": "都邯郸，武灵王胡服骑射，兵力强盛；前260年长平之战与秦相持。",
+          "style": [
+            1.35,
+            1.1,
+            0.95,
+            1.25,
+            1.2,
+            0.75,
+            1,
+            1.2,
+            0.7,
+            1.1
+          ],
+          "farms": [
+            [
+              1,
+              9,
+              2,
+              2
+            ],
+            [
+              1,
+              10,
+              2,
+              2
+            ],
+            [
+              2,
+              9,
+              1,
+              2
+            ],
+            [
+              2,
+              10,
+              1,
+              2
+            ]
+          ],
+          "mines": [
+            [
+              2,
+              11,
+              1,
+              3
+            ],
+            [
+              3,
+              10,
+              1,
+              3
+            ]
+          ],
+          "barracks": [
+            [
+              3,
+              7,
+              2,
+              10
+            ],
+            [
+              5,
+              7,
+              2,
+              10
+            ],
+            [
+              3,
+              9,
+              1,
+              6
+            ],
+            [
+              5,
+              10,
+              1,
+              6
+            ]
+          ],
+          "bunkers": [
+            [
+              6,
+              9,
+              6
+            ],
+            [
+              6,
+              11,
+              6
+            ]
+          ],
+          "plains": [
+            [
+              1,
+              11,
+              1
+            ],
+            [
+              3,
+              6,
+              2
+            ],
+            [
+              3,
+              8,
+              3
+            ],
+            [
+              3,
+              11,
+              3
+            ],
+            [
+              4,
+              6,
+              3
+            ],
+            [
+              4,
+              7,
+              3
+            ],
+            [
+              4,
+              8,
+              3
+            ],
+            [
+              4,
+              10,
+              3
+            ],
+            [
+              4,
+              11,
+              4
+            ],
+            [
+              5,
+              6,
+              4
+            ],
+            [
+              5,
+              8,
+              4
+            ],
+            [
+              5,
+              9,
+              4
+            ],
+            [
+              5,
+              11,
+              4
+            ],
+            [
+              6,
+              10,
+              4
+            ],
+            [
+              6,
+              12,
+              1
+            ]
+          ]
+        },
+        {
+          "key": "W",
+          "name": "魏",
+          "capitalName": "大梁",
+          "capital": [
+            9,
+            10
+          ],
+          "capitalTroops": 72,
+          "food": 10,
+          "gold": 160,
+          "brief": "前340年自安邑迁都大梁；中原平原肥沃、人口稠密，也是四战之地。",
+          "style": [
+            1.15,
+            1.1,
+            1.3,
+            1.1,
+            1.05,
+            1.05,
+            1.1,
+            0.9,
+            0.85,
+            1
+          ],
+          "farms": [
+            [
+              7,
+              8,
+              2,
+              3
+            ],
+            [
+              8,
+              13,
+              2,
+              3
+            ],
+            [
+              7,
+              9,
+              1,
+              2
+            ],
+            [
+              8,
+              12,
+              1,
+              2
+            ]
+          ],
+          "mines": [
+            [
+              7,
+              10,
+              1,
+              3
+            ],
+            [
+              7,
+              11,
+              1,
+              3
+            ],
+            [
+              8,
+              10,
+              1,
+              3
+            ],
+            [
+              8,
+              11,
+              1,
+              3
+            ]
+          ],
+          "barracks": [
+            [
+              9,
+              9,
+              1,
+              8
+            ],
+            [
+              10,
+              11,
+              1,
+              8
+            ]
+          ],
+          "bunkers": [],
+          "plains": [
+            [
+              7,
+              12,
+              3
+            ],
+            [
+              7,
+              13,
+              4
+            ],
+            [
+              8,
+              9,
+              4
+            ],
+            [
+              9,
+              11,
+              4
+            ],
+            [
+              9,
+              12,
+              4
+            ],
+            [
+              10,
+              10,
+              4
+            ],
+            [
+              10,
+              12,
+              1
+            ]
+          ]
+        },
+        {
+          "key": "H",
+          "name": "韩",
+          "capitalName": "新郑",
+          "capital": [
+            11,
+            6
+          ],
+          "capitalTroops": 60,
+          "food": 6,
+          "gold": 90,
+          "brief": "都新郑（前375年灭郑后迁此），七雄最弱；山地多、平原少，物产较贫乏。",
+          "style": [
+            0.75,
+            0.75,
+            0.85,
+            1.35,
+            0.7,
+            0.9,
+            0.9,
+            0.85,
+            0.9,
+            0.9
+          ],
+          "farms": [
+            [
+              10,
+              5,
+              1,
+              2
+            ],
+            [
+              11,
+              8,
+              1,
+              2
+            ]
+          ],
+          "mines": [
+            [
+              10,
+              6,
+              1,
+              2
+            ],
+            [
+              11,
+              7,
+              1,
+              2
+            ]
+          ],
+          "barracks": [
+            [
+              9,
+              3,
+              1,
+              8
+            ],
+            [
+              10,
+              8,
+              1,
+              8
+            ]
+          ],
+          "bunkers": [
+            [
+              9,
+              5,
+              7
+            ],
+            [
+              9,
+              7,
+              7
+            ]
+          ],
+          "plains": [
+            [
+              9,
+              4,
+              2
+            ],
+            [
+              9,
+              6,
+              3
+            ],
+            [
+              9,
+              8,
+              3
+            ],
+            [
+              10,
+              7,
+              3
+            ],
+            [
+              12,
+              6,
+              2
+            ],
+            [
+              12,
+              7,
+              2
+            ],
+            [
+              12,
+              8,
+              1
+            ]
+          ]
+        },
+        {
+          "key": "Y",
+          "name": "燕",
+          "capitalName": "蓟",
+          "capital": [
+            3,
+            14
+          ],
+          "capitalTroops": 64,
+          "food": 8,
+          "gold": 90,
+          "brief": "都蓟，地处东北偏远；燕昭王时乐毅破齐后一度强盛，总体较弱。",
+          "style": [
+            0.85,
+            0.95,
+            0.9,
+            1.15,
+            0.8,
+            1,
+            0.85,
+            0.75,
+            0.95,
+            1
+          ],
+          "farms": [
+            [
+              1,
+              15,
+              1,
+              2
+            ],
+            [
+              2,
+              16,
+              1,
+              2
+            ],
+            [
+              1,
+              17,
+              1,
+              2
+            ],
+            [
+              2,
+              17,
+              1,
+              2
+            ]
+          ],
+          "mines": [
+            [
+              2,
+              13,
+              1,
+              3
+            ],
+            [
+              3,
+              13,
+              1,
+              3
+            ]
+          ],
+          "barracks": [
+            [
+              1,
+              13,
+              1,
+              8
+            ],
+            [
+              2,
+              14,
+              1,
+              8
+            ],
+            [
+              2,
+              15,
+              1,
+              6
+            ],
+            [
+              5,
+              15,
+              1,
+              6
+            ]
+          ],
+          "bunkers": [
+            [
+              3,
+              12,
+              6
+            ],
+            [
+              5,
+              14,
+              6
+            ]
+          ],
+          "plains": [
+            [
+              1,
+              12,
+              2
+            ],
+            [
+              1,
+              14,
+              3
+            ],
+            [
+              1,
+              16,
+              2
+            ],
+            [
+              2,
+              12,
+              2
+            ],
+            [
+              3,
+              15,
+              3
+            ],
+            [
+              4,
+              14,
+              3
+            ],
+            [
+              4,
+              15,
+              4
+            ],
+            [
+              4,
+              16,
+              4
+            ],
+            [
+              5,
+              16,
+              1
+            ]
+          ]
+        }
+      ]
+    }
+  ];
+
 
   /* ---------- 随机数（种子） ---------- */
   function makeRng(seed) {
@@ -1241,6 +2612,98 @@ var GameCore = (function () {
     state.upgradedCell = -1;
     state.diplo = { messages: [], stance: {}, sentTurn: emptySeatArray(count, -1), nextId: 1 };
     return state;
+  }
+
+  /* ---------- 历史还原：剧本解析 ---------- */
+  function getHistoryScenario(id) {
+    if (id == null || id === '') return HISTORY_SCENARIOS[0];
+    for (var i = 0; i < HISTORY_SCENARIOS.length; i++) if (HISTORY_SCENARIOS[i].id === id) return HISTORY_SCENARIOS[i];
+    return null;
+  }
+  function historyStyleObj(arr) {
+    return { aggression: arr[0], expansion: arr[1], economy: arr[2], defense: arr[3], risk: arr[4], diplomacy: arr[5], tech: arr[6], focus: arr[7], honor: arr[8], grudge: arr[9] };
+  }
+  function parseHistoryScenario(src) {
+    var sc = typeof src === 'string' ? getHistoryScenario(src) : src;
+    if (!sc) return { ok: false, reason: '找不到历史剧本' };
+    var rows = sc.rows || [], height = rows.length, width = rows[0] ? rows[0].length : 0;
+    if (!width || height !== sc.height || width !== sc.width) return { ok: false, reason: '历史剧本尺寸不符' };
+    var rawSeats = sc.seats || [];
+    if (rawSeats.length !== 7) return { ok: false, reason: '战国七雄剧本必须有 7 个国家' };
+    var seats = [], byKey = {};
+    for (var s = 0; s < rawSeats.length; s++) {
+      var rs = rawSeats[s] || {};
+      if (!rs.key || byKey[rs.key]) return { ok: false, reason: '历史剧本国家标记重复' };
+      if (!Array.isArray(rs.style) || rs.style.length !== 10) return { ok: false, reason: '历史剧本 AI 风格无效' };
+      var st = { index: s, key: rs.key, name: String(rs.name || ''), capitalName: String(rs.capitalName || ''), capitalR: rs.capital ? rs.capital[0] : -1, capitalC: rs.capital ? rs.capital[1] : -1, capitalIdx: -1, capitalTroops: Number(rs.capitalTroops) || 0, food: Number(rs.food) || 0, gold: Number(rs.gold) || 0, aiStyle: historyStyleObj(rs.style), brief: rs.brief || '', ownedCount: 0, farms: rs.farms || [], mines: rs.mines || [], barracks: rs.barracks || [], bunkers: rs.bunkers || [], plains: rs.plains || [] };
+      if (!st.name) return { ok: false, reason: '历史剧本国家名缺失' };
+      byKey[st.key] = st; seats.push(st);
+    }
+    var total = width * height, cells = new Array(total), used = new Uint8Array(total), landCount = 0;
+    for (var r = 0; r < height; r++) {
+      var row = rows[r];
+      if (typeof row !== 'string' || row.length !== width) return { ok: false, reason: '历史剧本地图行 ' + (r + 1) + ' 长度不符' };
+      for (var c = 0; c < width; c++) {
+        var ch = row.charAt(c), i = r * width + c;
+        if (ch === '.') { cells[i] = { ch: ch, blocked: true, neutral: false, owner: null, building: null, level: 0, troops: 0, capital: false }; continue; }
+        if (ch === 'n') { cells[i] = { ch: ch, blocked: false, neutral: true, owner: null, building: null, level: 0, troops: 0, capital: false }; landCount++; continue; }
+        var os = byKey[ch];
+        if (!os) return { ok: false, reason: '历史剧本地图含未知字符 ' + ch };
+        cells[i] = { ch: ch, blocked: false, neutral: false, owner: os.index, building: null, level: 0, troops: 0, capital: false }; landCount++;
+      }
+    }
+    function place(seat, rr, cc, type, lv, troops, isCapital, label) {
+      rr = Number(rr); cc = Number(cc);
+      if (!(rr >= 1 && rr <= height && cc >= 1 && cc <= width)) return '历史剧本' + seat.name + label + '坐标越界';
+      var id = (rr - 1) * width + (cc - 1), cell = cells[id];
+      if (cell.blocked || cell.owner !== seat.index) return '历史剧本' + seat.name + label + '不在本国领地上（' + rr + ',' + cc + '）';
+      if (used[id]) return '历史剧本' + seat.name + label + '格子重复（' + rr + ',' + cc + '）';
+      used[id] = 1;
+      if (isCapital) { cell.building = 'capital'; cell.level = 1; cell.troops = Math.max(0, Math.floor(troops)); cell.capital = true; seat.capitalIdx = id; }
+      else if (type) { cell.building = type; cell.level = clampLevel(type, lv); cell.troops = Math.max(0, Math.floor(troops)); }
+      else { cell.troops = Math.max(0, Math.floor(troops)); }
+      return '';
+    }
+    for (var s2 = 0; s2 < seats.length; s2++) {
+      var se = seats[s2], err = place(se, se.capitalR, se.capitalC, 'capital', 1, se.capitalTroops, true, '都城');
+      if (err) return { ok: false, reason: err };
+      var groups = [['farm', se.farms || []], ['mine', se.mines || []], ['barracks', se.barracks || []], ['bunker', se.bunkers || []], ['', se.plains || []]];
+      for (var g = 0; g < groups.length; g++) {
+        var type = groups[g][0], list = groups[g][1];
+        for (var k = 0; k < list.length; k++) {
+          var e = list[k];
+          if (!Array.isArray(e)) return { ok: false, reason: '历史剧本' + se.name + '放置表无效' };
+          if (type === 'bunker' || type === '') err = place(se, e[0], e[1], type, 1, e[2], false, type === 'bunker' ? '碉堡' : '普通格');
+          else err = place(se, e[0], e[1], type, e[2], e[3], false, '建筑');
+          if (err) return { ok: false, reason: err };
+        }
+      }
+    }
+    for (var i2 = 0; i2 < total; i2++) {
+      var cc2 = cells[i2];
+      if (cc2.blocked || cc2.neutral) { if (used[i2]) return { ok: false, reason: '历史剧本不可通行/无主格被占用' }; continue; }
+      if (!used[i2]) return { ok: false, reason: '历史剧本有本国领地未配置初始兵力（' + (Math.floor(i2 / width) + 1) + ',' + (i2 % width + 1) + '）' };
+      if (cc2.owner !== null) seats[cc2.owner].ownedCount++;
+    }
+    for (var s3 = 0; s3 < seats.length; s3++) {
+      if (seats[s3].capitalIdx < 0) return { ok: false, reason: '历史剧本' + seats[s3].name + '缺少都城' };
+      if (seats[s3].ownedCount < 1) return { ok: false, reason: '历史剧本' + seats[s3].name + '没有领地' };
+    }
+    var start = -1;
+    for (var i3 = 0; i3 < total; i3++) if (!cells[i3].blocked) { start = i3; break; }
+    var visited = new Uint8Array(total), queue = [start], head = 0; visited[start] = 1;
+    while (head < queue.length) {
+      var cur = queue[head++], cr = Math.floor(cur / width), cc3 = cur % width;
+      var dr = [-1, 1, 0, 0], dc = [0, 0, -1, 1];
+      for (var d = 0; d < 4; d++) {
+        var nr = cr + dr[d], nc = cc3 + dc[d];
+        if (nr < 0 || nr >= height || nc < 0 || nc >= width) continue;
+        var ni = nr * width + nc;
+        if (!cells[ni].blocked && !visited[ni]) { visited[ni] = 1; queue.push(ni); }
+      }
+    }
+    if (queue.length !== landCount) return { ok: false, reason: '历史剧本地图必须上下左右连成一片' };
+    return { ok: true, id: sc.id, title: sc.title, era: sc.era, eraLabel: sc.eraLabel || '', summary: sc.summary || '', mapNote: sc.mapNote || '', estimation: sc.estimation || '', sources: sc.sources || [], width: width, height: height, landCount: landCount, seats: seats, cells: cells };
   }
 
   function neutralCountFor(width, height) {
@@ -1481,6 +2944,71 @@ var GameCore = (function () {
     return { ok: true, width: width, height: height, mask: mask, landCount: land, capitals: capitals };
   }
 
+  /* 地图模板：20×20 与 15×15 的中国大陆轮廓（按公开国界数据栅格简化，不含台湾、海南及南海诸岛等岛屿）。 */
+  var MAP_TEMPLATES = [
+    {
+      id: 'china-20', name: '中国地图', width: 20, height: 20,
+      note: '20×20 中国大陆轮廓：按公开国界数据栅格简化，保留东北、新疆、西藏与东南沿海等轮廓特征；不含台湾、海南及南海诸岛等岛屿；4 邻接连通，非精确国界。',
+      rows: [
+        '....................',
+        '....................',
+        '...............##...',
+        '..............####..',
+        '....#.........######',
+        '...###........#####.',
+        '..#####.....#######.',
+        '..################..',
+        '###############.....',
+        '###############.....',
+        '.##############.....',
+        '..#############.....',
+        '..##############....',
+        '...#############....',
+        '....###.#######.....',
+        '........#######.....',
+        '........######......',
+        '...........##.......',
+        '....................',
+        '....................'
+      ]
+    },
+    {
+      id: 'china-15', name: '简化中国地图', width: 15, height: 15,
+      note: '15×15 简化中国大陆轮廓：按公开国界数据栅格简化；不含台湾、海南及南海诸岛等岛屿；4 邻接连通，非精确国界。',
+      rows: [
+        '...............',
+        '............#..',
+        '...........##..',
+        '...#.......####',
+        '..###.....####.',
+        '.######.######.',
+        '###########....',
+        '############...',
+        '.##########....',
+        '.###########...',
+        '...#########...',
+        '......#####....',
+        '......#####....',
+        '...............',
+        '...............'
+      ]
+    }
+  ];
+  function getMapTemplate(id) {
+    var def = null;
+    for (var ti = 0; ti < MAP_TEMPLATES.length; ti++) if (MAP_TEMPLATES[ti].id === id) { def = MAP_TEMPLATES[ti]; break; }
+    if (!def) def = MAP_TEMPLATES[0];
+    var mask = [], land = 0;
+    for (var r = 0; r < def.height; r++) {
+      var row = def.rows[r] || '';
+      for (var c = 0; c < def.width; c++) {
+        var on = row.charAt(c) === '#' ? 1 : 0;
+        mask.push(on); if (on) land++;
+      }
+    }
+    return { id: def.id, name: def.name, width: def.width, height: def.height, mask: mask, landCount: land, capitals: [], note: def.note };
+  }
+
   function generateMap(state, rng, plan) {
     var w = state.width, h = state.height;
     if (state.shape === 'irregular' || state.shape === 'custom') {
@@ -1576,6 +3104,58 @@ var GameCore = (function () {
     return state;
   }
 
+  /* ---------- 历史还原：构造固定开局（仅后续随机使用 seed） ---------- */
+  function createHistoryGame(opts) {
+    opts = opts || {};
+    var plan = parseHistoryScenario(opts.scenarioId || HISTORY_SCENARIOS[0].id);
+    if (!plan.ok) throw new Error(plan.reason);
+    var seed = (opts.seed == null ? (Date.now() & 0xffffffff) : opts.seed) >>> 0;
+    var rng = makeRng(seed);
+    var input = Array.isArray(opts.seats) ? opts.seats : [];
+    var baseSeats = [];
+    for (var si = 0; si < plan.seats.length; si++) {
+      var ip = input[si] || {};
+      baseSeats.push({ kind: ip.kind === 'ai' ? 'ai' : 'human', level: CONFIG.aiLevels[ip.level] ? ip.level : 'normal', name: plan.seats[si].name, boost: 1 });
+    }
+    var state = makeBaseState(plan.width, plan.height, baseSeats, seed);
+    state.mode = 'history';
+    state.scenarioId = plan.id;
+    state.scenarioTitle = plan.title;
+    state.scenarioEra = plan.era;
+    state.scenarioEraLabel = plan.eraLabel;
+    state.shape = 'rect';
+    state.cellTarget = plan.landCount;
+    state.dispersion = 0;
+    state.landCount = plan.landCount;
+    state.targetHuman = !!opts.targetHuman;
+    state.targetHumanStrength = Math.max(50, Math.min(100, Math.round(Number(opts.targetHumanStrength) || 75)));
+    for (var s = 0; s < plan.seats.length; s++) {
+      var ps = plan.seats[s], pl = state.players[s], ip2 = input[s] || {};
+      pl.name = ps.name;
+      pl.faction = ps.key;
+      pl.factionName = ps.name;
+      pl.capitalName = ps.capitalName;
+      pl.ruler = ip2.ruler ? cleanPlayerName(ip2.ruler) : null;
+      pl.boost = 1;
+      pl.aiStyle = historyStyleObj([ps.aiStyle.aggression, ps.aiStyle.expansion, ps.aiStyle.economy, ps.aiStyle.defense, ps.aiStyle.risk, ps.aiStyle.diplomacy, ps.aiStyle.tech, ps.aiStyle.focus, ps.aiStyle.honor, ps.aiStyle.grudge]);
+      pl.capital = ps.capitalIdx;
+      state.food[s] = ps.food;
+      state.gold[s] = ps.gold;
+    }
+    for (var i = 0; i < state.cells.length; i++) {
+      var c = state.cells[i], pc = plan.cells[i];
+      c.blocked = !!pc.blocked;
+      if (pc.blocked) { c.owner = null; c.troops = 0; c.building = null; c.level = 0; }
+      else { c.owner = pc.owner; c.troops = pc.troops; c.building = pc.building; c.level = pc.level; }
+    }
+    state.currentSeat = 0; state.startSeat = 0; state.cycleSeat = 0;
+    state.round = 1; state.turnSeq = 0; state.upgradedTurn = -1; state.upgradedCell = -1;
+    state.disaster.nextTurn = intervalForDisaster(state) + randInt(rng, CONFIG.disaster.firstJitter + 1);
+    state.log.push({ t: 'start', mode: 'history', scenarioId: plan.id, title: plan.title, era: plan.era, eraLabel: plan.eraLabel, width: plan.width, height: plan.height, landCount: plan.landCount, first: 0 });
+    /* 历史模式首轮整备：不调用 produce(0)，首轮所有国家都以剧本表中的初始资源行动。 */
+    return state;
+  }
+
   /* ---------- 生产 ---------- */
   function incomeInfo(state, seat) {
     var food = 0, gold = 0;
@@ -1618,10 +3198,20 @@ var GameCore = (function () {
     return b.cost;
   }
   /* 防守方等效兵力倍率：碉堡格守军 1 兵可换 2 攻方兵。 */
+  /* 历史还原·首轮整备：第一回合内所有都城享受坚守加成（防守×4），保证七国都能轮到自己的首次行动。 */
+  function historyCapitalTruce(state, cellIdx) {
+    if (!state || state.mode !== 'history' || state.round !== 1) return false;
+    var c = state.cells[cellIdx];
+    if (!c || c.owner === null || c.owner === undefined) return false;
+    var p = state.players[c.owner];
+    return !!(p && p.capital === cellIdx);
+  }
   function defenseMultAt(state, cellIdx) {
     var c = state.cells[cellIdx];
     var b = c && c.building ? CONFIG.buildings[c.building] : null;
-    return b && b.defenseMult ? b.defenseMult : 1;
+    var mult = b && b.defenseMult ? b.defenseMult : 1;
+    if (historyCapitalTruce(state, cellIdx)) mult *= 4;
+    return mult;
   }
 
   /* v1.17: 预测对手 o 在下个回合能否通过多步行军/中途合并突袭 targetIdx。
@@ -2272,10 +3862,12 @@ var GameCore = (function () {
     if (!state || state.phase !== 'playing') return fail('对局已结束');
     var next = nextAliveSeat(state, state.currentSeat);
     if (next === state.currentSeat) return fail('没有其他存活玩家');
+    var cycleWrapped = false;
     if (!state.players[state.cycleSeat].alive) {
       state.cycleSeat = next;
     } else if (next === state.cycleSeat) {
       state.round += 1;
+      cycleWrapped = true;
       for (var gs = 0; gs < state.players.length; gs++) {
         var gp = state.players[gs];
         if (!gp || !gp.grudge) continue;
@@ -2284,8 +3876,9 @@ var GameCore = (function () {
     }
     state.currentSeat = next;
     state.turnSeq = (state.turnSeq || 0) + 1;
-    var gains = produce(state, next);
-    state.log.push({ t: 'turn', seat: next, round: state.round, gains: gains });
+    var firstCycleSkip = state.mode === 'history' && state.round === 1 && !cycleWrapped;
+    var gains = firstCycleSkip ? { food: 0, gold: 0, troops: [], list: [], skipped: true } : produce(state, next);
+    state.log.push({ t: 'turn', seat: next, round: state.round, gains: gains, firstCycle: firstCycleSkip });
     var disasters = resolveDisasters(state);
     return { ok: true, next: next, gains: gains, round: state.round, disasters: disasters };
   }
@@ -2414,6 +4007,15 @@ var GameCore = (function () {
     hard:   { bunkerPrudence: 0.25, garrisonGuard: true, attackFood: 2, skip: 0, attackMargin: 0, buildRandom: 0, expandPcts: [50, 75], annexPct: 67, targetCapital: true, defend: true, combo: true, marchPct: 60, marchMin: 4, marchMinBig: 8, reinforcePct: 50, capGuard: 3, capDanger: 2, noise: 0.06, upgradeChance: 0.50, upgradeMax: 2, saveFood: 1, targetWeakest: true, diploChance: 0.22, diploRespect: 6, support: true, focusFire: true, capRush: true, betrayal: 0.0, annexFirst: true, demolishEconomy: true, keyDefense: true, bridgeDefense: false, preferHuman: 0, grudgeMult: 0.5, supportWeight: 1.6, reinforceMax: 75, reinforceDonorMin: 5, staging: false, grudgeBreak: 14, isoWeight: 1.2, relocate: true, buildingGuard: false, buildFrontierEcon: true, minePct: 0.12, takeNeutralGuards: true, bankFood: true },
     hell:   { bunkerPrudence: 0.25, garrisonGuard: true, attackFood: 2, skip: 0, attackMargin: 0, buildRandom: 0, expandPcts: [50, 75], annexPct: 67, targetCapital: true, defend: true, combo: true, marchPct: 60, marchMin: 4, marchMinBig: 8, reinforcePct: 50, capGuard: 3, capDanger: 2, noise: 0.05, upgradeChance: 0.50, upgradeMax: 2, saveFood: 1, targetWeakest: true, diploChance: 0.22, diploRespect: 6, support: true, focusFire: true, capRush: true, betrayal: 0.0, annexFirst: true, demolishEconomy: true, keyDefense: true, bridgeDefense: false, preferHuman: 0, grudgeMult: 0.5, supportWeight: 1.6, reinforceMax: 75, reinforceDonorMin: 5, staging: false, grudgeBreak: 14, isoWeight: 1.2, rearPush: 0, marchMinBig: 8, relocate: true, buildingGuard: false, buildFrontierEcon: true, minePct: 0.12, takeNeutralGuards: true, bankFood: true }
   };
+
+  // v1.28：拆除保守程度随地图大小变化。小图（≤11×11 左右）不乱拆，大图（15×15 起）更愿意清理守不住/冗余的建筑。
+  function aiDemoScale(state) {
+    var land = state && state.landCount ? state.landCount : (state ? state.width * state.height : 81);
+    return Math.max(0, Math.min(1, (land - 70) / 150));
+  }
+  function aiMaxBarracks(ownLength, mapScale) {
+    return Math.max(4, Math.ceil(ownLength * (0.22 - 0.05 * (mapScale || 0))));
+  }
 
   function computeDistTo(state, target) {
     var N = state.cells.length, d;
@@ -3486,25 +5088,40 @@ var GameCore = (function () {
         else if (dbB === 'farm') dFarms++;
         else if (dbB === 'mine') dMines++;
       }
-      var maxBarsNow = Math.max(4, Math.ceil(own.length * 0.22));
+      var demoScale = aiDemoScale(state);
+      var demoSmall = demoScale < 0.15;
+      var demoLarge = demoScale >= 0.55;
+      var maxBarsNow = aiMaxBarracks(own.length, demoScale);
       var builtThisTurn = aiBuiltThisTurnMap();
       for (var de2 = 0; de2 < own.length; de2++) {
         var dci = own[de2], dcell = state.cells[dci];
         if (!dcell.building || dcell.building === 'capital' || dci === capIdx) continue;
+        if (builtThisTurn[dci]) continue;
         var dRefund = demolishRefund(dcell.building, dcell.level || 1);
         var dDoomed = false, dThreat = 0;
         if (enemyDist[dci] <= 2) {
           for (var de3 = 0; de3 < state.players.length; de3++) {
             if (de3 === me || !state.players[de3] || !state.players[de3].alive) continue;
             var dInfo = enemyCaptureInfo(dci, de3, -1);
-            if (dInfo.can) { dDoomed = true; if (dInfo.force > dThreat) dThreat = dInfo.force; }
+            var dCanNow = dInfo.can, dForceNow = dInfo.force;
+            if (!dCanNow && demoLarge) {
+              var dDeepInfo = enemyDeepInfo(dci, de3, -1);
+              if (dDeepInfo && dDeepInfo.can) { dCanNow = true; if (dDeepInfo.force > dForceNow) dForceNow = dDeepInfo.force; }
+            }
+            if (dCanNow) { dDoomed = true; if (dForceNow > dThreat) dThreat = dForceNow; }
           }
+        }
+        /* 小图保守：只有贴脸且明显守不住时才提前拆，避免乱拆。 */
+        if (demoSmall && dDoomed) {
+          var dGuardS = dcell.troops || 0;
+          if (enemyDist[dci] > 1) dDoomed = false;
+          else if (dGuardS > 0 && dThreat < 2 * (dGuardS + 1)) dDoomed = false;
         }
         var dScore = 0;
         if (dDoomed) {
           /* 对手下回合能拿走：先拆掉，拿回一半投入，并把空地带给对方。 */
           dScore = 60 + dRefund * 0.2 + dThreat * 0.15;
-        } else if (dcell.building === 'bunker' && enemyDist[dci] >= 4 && (dcell.troops || 0) === 0 && !bridgeOf(dci) && (capIdx < 0 || dci !== capIdx)) {
+        } else if (!demoSmall && dcell.building === 'bunker' && enemyDist[dci] >= (demoLarge ? 3 : 4) && (dcell.troops || 0) === 0 && !bridgeOf(dci) && (capIdx < 0 || dci !== capIdx)) {
           /* v1.19：只清理真正闲置的空碉堡——远离敌人（4 格以上）、无守军、不是桥接关键格。
              有守军或靠近前线的碉堡即使当前不接敌也保留，避免拆掉前线关键防御点。 */
           var adjCapB = false;
@@ -3513,19 +5130,19 @@ var GameCore = (function () {
             for (var ncb = 0; ncb < nbCapB.length; ncb++) if (nbCapB[ncb] === dci) { adjCapB = true; break; }
           }
           if (!adjCapB) dScore = 9 + dRefund * 0.16;
-        } else if (dcell.building === 'barracks' && enemyDist[dci] >= 3 && dBars > maxBarsNow) {
+        } else if (!demoSmall && !aiDemolishedThisTurn() && dcell.building === 'barracks' && enemyDist[dci] >= (demoLarge ? 2 : 3) && dBars > maxBarsNow) {
           /* 兵营数量超过领地所需，优先拆最靠后的。 */
           dScore = 10 + dRefund * 0.18 + (dBars - maxBarsNow) * 1.5;
-        } else if (dcell.building === 'barracks' && enemyDist[dci] >= 3 && dBars >= 4 && dIncome.food < 4 && food < 10) {
+        } else if (!demoSmall && !aiDemolishedThisTurn() && dcell.building === 'barracks' && enemyDist[dci] >= (demoLarge ? 2 : 3) && dBars >= (demoLarge ? 3 : 4) && dIncome.food < (demoLarge ? 6 : 4) && food < (demoLarge ? 14 : 10)) {
           /* 粮草紧张时，后方兵营既送不上前线也换不回粮，拆掉换启动资金。 */
           dScore = 8 + dRefund * 0.15;
-        } else if (!builtThisTurn[dci] && !aiDemolishedThisTurn() && enemyDist[dci] >= 2 && !adjacentEnemyTroops(dci).count && gold >= 40 && dBars < maxBarsNow && dFarms >= 2 && (gold + dRefund) >= (CONFIG.buildings.barracks.cost || 25)) {
+        } else if (!demoSmall && !aiDemolishedThisTurn() && enemyDist[dci] >= 2 && !adjacentEnemyTroops(dci).count && gold >= (demoLarge ? 30 : 40) && dBars < maxBarsNow && dFarms >= 2 && (gold + dRefund) >= (CONFIG.buildings.barracks.cost || 25)) {
           /* v1.20 腾格再开发：经济已经不缺粮/金、兵营却不足时，
              把后方最低效的冗余矿场或农田拆掉（返还一半），腾出格子建更需要的兵营/建筑。
              只在空仓/低效且安全的位置做，且不会拆本回合刚建好的建筑。 */
-          if (dcell.building === 'mine' && dMines > 2 && dIncome.gold >= 80) {
+          if (dcell.building === 'mine' && dMines > 2 && dIncome.gold >= (demoLarge ? 60 : 80)) {
             dScore = 13 + dRefund * 0.10 + (dcell.troops === 0 ? 2 : 0) + style.economy * 0.8;
-          } else if (dcell.building === 'farm' && dFarms > 2 && dIncome.food >= 6) {
+          } else if (dcell.building === 'farm' && dFarms > 2 && dIncome.food >= (demoLarge ? 4 : 6)) {
             dScore = 11 + dRefund * 0.10 + (dcell.troops === 0 ? 2 : 0) + style.economy * 0.5;
           }
         }
@@ -3546,7 +5163,7 @@ var GameCore = (function () {
         if (bcell0.building && counts[bcell0.building] != null) counts[bcell0.building]++;
       }
       var finc = incomeInfo(state, me);
-      var maxBarracks = Math.max(4, Math.ceil(own.length * 0.22));
+      var maxBarracks = aiMaxBarracks(own.length, aiDemoScale(state));
       var maxBunkers = Math.max(2, Math.ceil(own.length * 0.14));
       var maxMines = cfg.minePct ? Math.max(3, Math.ceil(own.length * cfg.minePct)) : 3;
       for (var b1 = 0; b1 < own.length; b1++) {
@@ -5143,11 +6760,17 @@ var GameCore = (function () {
     normalizeCellCount: normalizeCellCount,
     normalizeDispersion: normalizeDispersion,
     validateCustomMap: validateCustomMap,
+    MAP_TEMPLATES: MAP_TEMPLATES,
+    getMapTemplate: getMapTemplate,
     makeIrregularShape: makeIrregularShape,
     pickCapitals: pickCapitals,
     capitalDistances: capitalDistances,
     makeBaseState: makeBaseState,
     createGame: createGame,
+    HISTORY_SCENARIOS: HISTORY_SCENARIOS,
+    getHistoryScenario: getHistoryScenario,
+    parseHistoryScenario: parseHistoryScenario,
+    createHistoryGame: createHistoryGame,
     createTutorialGame: createTutorialGame,
     generateMap: generateMap,
     produce: produce,
@@ -5158,6 +6781,7 @@ var GameCore = (function () {
     previewAttack: previewAttack,
     attack: attack,
     defenseMultAt: defenseMultAt,
+    historyCapitalTruce: historyCapitalTruce,
     canAnnex: canAnnex,
     annex: annex,
     canBuild: canBuild,
@@ -5259,6 +6883,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
   function psub(seat) {
     var p = app.state ? app.state.players[seat] : null;
     if (!p) return '';
+    if (app.state.mode === 'history') {
+      return p.kind === 'human' ? (p.ruler ? ('玩家·' + p.ruler) : '玩家') : ('电脑·' + AI_LEVELS[p.level]);
+    }
     return p.kind === 'human' ? ('玩家' + (seat + 1)) : ('电脑·' + AI_LEVELS[p.level]);
   }
   function pfull(seat) { return pname(seat) + ' · ' + psub(seat); }
@@ -5325,6 +6952,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
   }
   function makeSeed() { return ((Date.now() ^ Math.floor(Math.random() * 4294967295)) >>> 0); }
   function isGameScreen() { return el.screenGame && el.screenGame.classList.contains('active'); }
+  function normalizeAiSpeed(v) { var n = Number(v); return n >= 4 ? 4 : (n >= 2 ? 2 : 1); }
+  function scaledAiDelay(ms) { return Math.max(0, Math.round(ms / normalizeAiSpeed(app.aiSpeed))); }
 
   var app = {
     screen: 'menu',
@@ -5336,6 +6965,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       dispersion: CONFIG.irregular.defaultDispersion,
       targetHuman: false,
       targetHumanStrength: 75,
+      templateId: 'china-20',
       customMap: null,
       seats: [
         { kind: 'human', level: 'normal', name: '蓝方', boost: 1 },
@@ -5345,6 +6975,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       ]
     },
     state: null,
+    historySetup: null,
     rngs: null,
     selected: null,
     hover: null,
@@ -5358,6 +6989,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     tut: [],
     paused: false,
     aiPaused: false,
+    aiSpeed: 1,
     gameOverShown: false,
     modalClosable: true,
     cellPx: 48,
@@ -5388,6 +7020,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     el.screenMode = $('screen-mode');
     el.screenOnline = $('screen-online');
     el.screenLobby = $('screen-lobby');
+    el.screenHistory = $('screen-history');
+    el.screenHistorySetup = $('screen-history-setup');
     el.setupTitle = $('setup-title');
     el.setupHeadRight = $('setup-head-right');
     el.setupStartHint = $('setup-start-hint');
@@ -5402,11 +7036,17 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     el.shapeRect = $('shape-rect');
     el.shapeIrr = $('shape-irregular');
     el.shapeCustom = $('shape-custom');
+    el.shapeTemplate = $('shape-template');
     el.setupCustom = $('setup-custom');
+    el.setupTemplates = $('setup-templates');
+    el.setupTemplateBtns = $('setup-template-btns');
+    el.setupTemplatePreview = $('template-preview');
+    el.templateNote = $('template-note');
     el.customSummary = $('custom-summary');
     el.btnOpenEditor = $('btn-open-editor');
     el.chkTargetHuman = $('chk-target-human');
     el.btnPauseAi = $('btn-pause-ai');
+    el.btnAiSpeed = $('btn-ai-speed');
     el.editorGrid = $('editor-grid');
     el.editorWidth = $('editor-width');
     el.editorHeight = $('editor-height');
@@ -5456,6 +7096,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     if (el.screenMode) el.screenMode.classList.toggle('active', name === 'mode');
     if (el.screenOnline) el.screenOnline.classList.toggle('active', name === 'online');
     if (el.screenLobby) el.screenLobby.classList.toggle('active', name === 'lobby');
+    if (el.screenHistory) el.screenHistory.classList.toggle('active', name === 'history');
+    if (el.screenHistorySetup) el.screenHistorySetup.classList.toggle('active', name === 'history-setup');
     document.body.style.overflow = name === 'game' ? 'hidden' : 'auto';
     if (name === 'game') {
       setTimeout(drawBoard, 30);
@@ -5497,6 +7139,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     if (onlineSetup && app.settings.seats && app.settings.seats[0] && app.settings.seats[0].kind !== 'human') app.settings.seats[0].kind = 'human';
     var irr = app.settings.shape === 'irregular';
     var cus = app.settings.shape === 'custom';
+    var tpl = app.settings.shape === 'template';
     var cellsN = Core.normalizeCellCount(app.settings.cellCount);
     app.settings.cellCount = cellsN;
     var dispN = Core.normalizeDispersion(app.settings.dispersion);
@@ -5518,18 +7161,34 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     if (el.setupCells) el.setupCells.value = cellsN;
     if (el.setupDispersion) el.setupDispersion.value = dispN;
     if (el.setupDispersionVal) el.setupDispersionVal.textContent = dispN + '%';
-    if (el.setupRects) el.setupRects.classList.toggle('hidden', irr || cus);
+    if (el.setupRects) el.setupRects.classList.toggle('hidden', irr || cus || tpl);
     if (el.setupIrr) el.setupIrr.classList.toggle('hidden', !irr);
     if (el.setupCustom) el.setupCustom.classList.toggle('hidden', !cus);
-    if (el.shapeRect) el.shapeRect.classList.toggle('on', !irr && !cus);
+    if (el.setupTemplates) el.setupTemplates.classList.toggle('hidden', !tpl);
+    if (el.shapeRect) el.shapeRect.classList.toggle('on', !irr && !cus && !tpl);
     if (el.shapeIrr) el.shapeIrr.classList.toggle('on', irr);
     if (el.shapeCustom) el.shapeCustom.classList.toggle('on', cus);
+    if (el.shapeTemplate) el.shapeTemplate.classList.toggle('on', tpl);
     if (el.chkTargetHuman) el.chkTargetHuman.checked = !!app.settings.targetHuman;
     app.settings.targetHumanStrength = 75;
     if (el.customSummary) {
       var cm = app.settings.customMap;
       el.customSummary.textContent = cm ? ('已保存：' + cm.width + '×' + cm.height + '，可通行 ' + (cm.landCount != null ? cm.landCount : cm.mask.filter(function (v) { return v; }).length) + ' 格' + ((cm.capitals && cm.capitals.length) ? ('，固定首都 ' + cm.capitals.length + ' 个') : '，首都自动分散')) : '尚未编辑自定义地图';
     }
+    var tplId = app.settings.templateId || 'china-20';
+    var tplMap = Core.getMapTemplate(tplId);
+    if (el.setupTemplateBtns) {
+      el.setupTemplateBtns.innerHTML = Core.MAP_TEMPLATES.map(function (m) {
+        return '<button type="button" class="pbtn small' + (m.id === tplId ? ' on' : '') + '" data-tpl="' + m.id + '">' + esc(m.name + ' ' + m.width + '×' + m.height) + '</button>';
+      }).join('');
+    }
+    if (el.setupTemplatePreview) {
+      el.setupTemplatePreview.style.gridTemplateColumns = 'repeat(' + tplMap.width + ', minmax(0, 1fr))';
+      var tplCells = [];
+      for (var tpi = 0; tpi < tplMap.mask.length; tpi++) tplCells.push('<i' + (tplMap.mask[tpi] ? ' class="on"' : '') + '></i>');
+      el.setupTemplatePreview.innerHTML = tplCells.join('');
+    }
+    if (el.templateNote) el.templateNote.textContent = tplMap.note || '';
     el.setupSizes.innerHTML = SIZES.map(function (n) {
       var i = S[n];
       var desc = n === 7 ? '贴身快攻' : (n === 9 ? '标准战场' : '大纵深');
@@ -5545,8 +7204,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       } else {
         el.sizeHint.innerHTML = '当前：<b>自定义地图（尚未编辑）</b><br>请先点“打开地图编辑器”画出可通行格；至少 20 格且四邻接连通。';
       }
+    } else if (tpl) {
+      el.sizeHint.innerHTML = '当前：<b>地图模板 · ' + esc(tplMap.name) + ' · ' + tplMap.width + '×' + tplMap.height + ' · ' + tplMap.landCount + ' 格可通行</b><br>' +
+        mapTimeForCells(tplMap.landCount) + ' · 无主设施 ' + Core.neutralCountFor(tplMap.landCount) + ' 个。<br>' +
+        esc(tplMap.note) + '<br>首都自动分散，随机分配座位；先手随机。';
     } else if (irr) {
-      el.sizeHint.innerHTML = '当前：<b>不规则地图 · ' + cellsN + ' 格</b>（每局随机尺寸，最大 15×15；形状、位置和留白都重新生成）<br>' +
+      el.sizeHint.innerHTML = '当前：<b>不规则地图 · ' + cellsN + ' 格</b>（每局随机尺寸，最大 20×20；形状、位置和留白都重新生成）<br>' +
         mapTimeForCells(cellsN) + ' · 无主设施 ' + Core.neutralCountFor(cellsN) + ' 个 · 保证 4 邻接连通，不会断开。<br>' +
         '不强制贴边：可能部分贴着边缘，也可能整块悬在地图中间。离散程度 ' + dispN + '%（越高越分散、枝杈越多；0% 最紧凑）；首都尽量分散，随机分配座位；先手随机。';
     } else {
@@ -5623,6 +7286,227 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       };
     }
     renderSetup();
+  }
+
+  /* ---------- 历史还原模式（战国七雄） ---------- */
+  var HISTORY_ID = 'warring-states-260bc';
+  function historyPlan() { return Core.parseHistoryScenario(HISTORY_ID); }
+  function historyFreshSetup(online) {
+    return {
+      scenarioId: HISTORY_ID, online: !!online, hostSeat: 0,
+      seats: [0, 1, 2, 3, 4, 5, 6].map(function (i) {
+        var kind = online ? ((i === 0 || i === 1) ? 'human' : 'ai') : (i === 0 ? 'human' : 'ai');
+        return { kind: kind, level: 'normal', ruler: (online && i === 0) ? '房主' : '' };
+      })
+    };
+  }
+  function ensureHistorySetup(online) {
+    if (!app.historySetup || app.historySetup.online !== !!online) {
+      app.historySetup = historyFreshSetup(online);
+      return;
+    }
+    var hs = app.historySetup;
+    if (online) {
+      if (!(hs.hostSeat >= 0 && hs.hostSeat < 7)) hs.hostSeat = 0;
+      if (hs.seats[hs.hostSeat].kind !== 'human') hs.seats[hs.hostSeat].kind = 'human';
+    }
+  }
+  function historyHumanCount(hs) {
+    var n = 0;
+    for (var i = 0; i < hs.seats.length; i++) if (hs.seats[i].kind === 'human') n++;
+    return n;
+  }
+  function renderHistoryOverview() {
+    var plan = historyPlan();
+    if (!plan.ok) return;
+    $('history-summary').textContent = plan.summary + ' ' + plan.mapNote;
+    $('history-estimation').textContent = plan.estimation;
+    var src = '<b>史料与参考：</b>';
+    plan.sources.forEach(function (s, i) {
+      if (i) src += ' · ';
+      src += s.url ? ('<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.name) + '</a>') : esc(s.name);
+    });
+    $('history-sources').innerHTML = src;
+    var counts = [0, 0, 0, 0, 0, 0, 0];
+    plan.cells.forEach(function (c) { if (c.owner !== null && c.owner !== undefined) counts[c.owner]++; });
+    var html = '<thead><tr><th>国家</th><th>都城</th><th>领地</th><th>初始兵力（总 / 都城）</th><th>初始粮草</th><th>初始金银</th><th>开局建筑（不含首都）</th></tr></thead><tbody>';
+    plan.seats.forEach(function (s, i) {
+      var b = { farm: 0, mine: 0, barracks: 0, bunker: 0 };
+      var total = 0;
+      plan.cells.forEach(function (c) {
+        if (c.owner === i) { total += c.troops || 0; if (c.building && b.hasOwnProperty(c.building)) b[c.building]++; }
+      });
+      html += '<tr><td class="cname" style="color:' + COLORS[i] + '" title="' + esc(s.brief || '') + '">' + esc(s.name) + '</td>' +
+        '<td>' + esc(s.capitalName) + '</td>' +
+        '<td>' + counts[i] + ' 格</td>' +
+        '<td>' + total + ' / ' + s.capitalTroops + '</td>' +
+        '<td>' + s.food + ' 粮</td>' +
+        '<td>' + s.gold + ' 金</td>' +
+        '<td>田 ' + b.farm + ' · 矿 ' + b.mine + ' · 营 ' + b.barracks + ' · 堡 ' + b.bunker + '</td></tr>';
+    });
+    html += '</tbody>';
+    $('history-table').innerHTML = html;
+    $('history-table-note').textContent = '七国初值固定，与历史还原模式每一局的开局完全相同；上表按剧本配置计算，初始粮草与金银已包含开局持有量，不含首轮生产。首轮整备：各国不生产，所有都城坚守（防守×4），第 2 回合恢复常规。AI 风格也按列国特点固定。';
+    $('history-map-title').textContent = plan.width + ' × ' + plan.height + ' · ' + plan.landCount + ' 格可通行';
+    var mapHtml = '';
+    plan.cells.forEach(function (c) {
+      var cls = '';
+      var style = '';
+      var txt = '';
+      if (c.blocked) { cls = 'blk'; }
+      else if (c.owner === null || c.owner === undefined) { style = 'background:#394255'; txt = '·'; }
+      else { style = 'background:' + COLORS[c.owner]; txt = c.capital ? '★' : plan.seats[c.owner].name; }
+      if (c.capital) cls += ' cap';
+      var title = c.blocked ? '不可通行' : (c.owner === null || c.owner === undefined ? '无主边邑' : (plan.seats[c.owner].name + (c.capital ? ' · 都城' + plan.seats[c.owner].capitalName : ' · 领地')));
+      mapHtml += '<i class="' + cls.trim() + '" style="' + style + '" title="' + esc(title) + '">' + txt + '</i>';
+    });
+    $('history-map').innerHTML = mapHtml;
+    $('history-map-note').textContent = plan.mapNote;
+  }
+  function renderHistorySetup() {
+    if (!app.historySetup) ensureHistorySetup(false);
+    var hs = app.historySetup, plan = historyPlan(), online = !!hs.online;
+    var hostSeat = hs.hostSeat;
+    $('hsetup-kicker').textContent = (online ? '联机大厅准备 · ' : '同机对局 · ') + '剧本 01 · 战国七雄 · 公元前 260 年 · 固定开局';
+    $('hsetup-heading').textContent = online ? '七国座位（选房主国与好友位）' : '七国座位（每国可设为人类或电脑）';
+    $('hsetup-help').textContent = online
+      ? '房主亲自选择一个国家，其昵称也会带进对局；其余标为“人类”的国家预留给好友加入（开局时仍空着会先交给电脑·普通，好友之后输入房间码即可接过）。联机房间至少保留 2 个“人类”座位（房主 + 1 位好友）。客户端不需要设置，直接输入房间码加入即可。'
+      : '所有人共用这一块屏幕轮流操作。每国可设为人类或电脑；全部设为电脑则全 AI 观战。首轮所有国家不生产、所有都城坚守（防守×4，无法被攻克），秦国固定先手。';
+    var html = '';
+    plan.seats.forEach(function (s, i) {
+      var st = hs.seats[i];
+      var isHost = online && i === hostSeat;
+      var isHuman = st.kind === 'human';
+      var total = 0;
+      plan.cells.forEach(function (c) { if (c.owner === i) total += c.troops || 0; });
+      html += '<div class="hseat' + (isHost ? ' host' : '') + '" data-h-row="' + i + '">' +
+        '<span class="sw" style="background:' + COLORS[i] + '"></span>' +
+        '<div class="hseat-name">' + esc(s.name) + '<small>都城 ' + esc(s.capitalName) + (isHost ? ' · 房主' : (online && isHuman ? ' · 好友位' : '')) + '</small></div>' +
+        '<label class="hseat-nick">' + (online ? (isHost ? '房主昵称' : '好友昵称') : '昵称') +
+          '<input data-h-nick="' + i + '" maxlength="8" autocomplete="off" spellcheck="false" value="' + esc(st.ruler || '') + '" placeholder="' + (online ? (isHost ? '房主' : '加入时填写') : '可空') + '"' + (isHuman && (!online || isHost) ? '' : ' disabled') + '></label>' +
+        '<div class="seg">' +
+          '<button type="button" class="pbtn small' + (isHuman ? ' on' : '') + '" data-h-kind="human" data-h-i="' + i + '"' + (isHost ? ' disabled title="房主座位必须是人类"' : '') + '>人类</button>' +
+          '<button type="button" class="pbtn small' + (!isHuman ? ' on' : '') + '" data-h-kind="ai" data-h-i="' + i + '"' + (isHost ? ' disabled title="房主座位必须是人类"' : '') + '>电脑</button>' +
+        '</div>' +
+        (online ? '<button type="button" class="pbtn small host-btn' + (isHost ? ' on' : '') + '" data-h-host="' + i + '"' + (isHost ? ' disabled' : '') + '>' + (isHost ? '房主国' : '设为房主') + '</button>' : '') +
+        '<select data-h-level="' + i + '"' + (isHuman ? ' disabled' : '') + '>' +
+          ['easy', 'normal', 'hard', 'hell'].map(function (k) { return '<option value="' + k + '"' + ((st.level || 'normal') === k ? ' selected' : '') + '>电脑·' + AI_LEVELS[k] + '</option>'; }).join('') +
+        '</select>' +
+        '<div class="hseat-stats">领地 ' + s.ownedCount + ' 格 · 初始兵力 ' + total + '（都城 ' + s.capitalTroops + '）· 粮 ' + s.food + ' · 金 ' + s.gold + ' · 固定 AI 风格</div>' +
+      '</div>';
+    });
+    $('hsetup-seats').innerHTML = html;
+    var humans = historyHumanCount(hs);
+    var start = $('btn-hsetup-start');
+    start.textContent = online ? '创建房间并进入大厅 →' : '进入历史战场 →';
+    var canStart = !online || (hs.seats[hostSeat].kind === 'human' && humans >= 2);
+    start.disabled = !canStart;
+    start.title = online && humans < 2 ? '联机历史房间至少需要房主 + 1 位好友共 2 个联机座位' : '';
+    $('hsetup-note').textContent = online
+      ? '房主：' + plan.seats[hostSeat].name + ' · ' + (cleanName(hs.seats[hostSeat].ruler) || '房主') + '。当前预留 ' + humans + ' 个联机座位（房主 + ' + (humans - 1) + ' 位好友）；其余为电脑。历史还原模式下开局盘面固定，联机随机、天灾与 AI 运行仍只在房主端。'
+      : '当前人类 ' + humans + ' 位、电脑 ' + (7 - humans) + ' 位。' + (humans === 0 ? '全部为电脑：进入后为全 AI 观战。' : '开始后固定由秦国先手；首轮所有国家不生产、所有都城坚守（防守×4）。');
+    var box = $('hsetup-seats');
+    box.onclick = function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest('button') : null;
+      if (!btn) return;
+      var kind = btn.getAttribute('data-h-kind');
+      var hi = btn.getAttribute('data-h-host');
+      if (kind) {
+        var idx = Number(btn.getAttribute('data-h-i'));
+        var cur = hs.seats[idx];
+        if (hs.online && idx === hs.hostSeat) { toast('房主座位必须是人类；请先把别的国家设为房主。'); return; }
+        if (kind === 'ai') {
+          if (hs.online && cur.kind === 'human' && historyHumanCount(hs) <= 2) { toast('联机历史房间至少保留 1 个好友座位；想减少电脑对手请选择同机模式。'); return; }
+          cur.kind = 'ai'; cur.ruler = '';
+        } else {
+          cur.kind = 'human';
+        }
+        renderHistorySetup();
+        return;
+      }
+      if (hi !== null && hi !== undefined) {
+        var nse = Number(hi);
+        if (nse === hs.hostSeat) return;
+        hs.seats[nse].kind = 'human';
+        hs.hostSeat = nse;
+        if (!hs.seats[nse].ruler) hs.seats[nse].ruler = '房主';
+        renderHistorySetup();
+      }
+    };
+    box.oninput = function (ev) {
+      var inp = ev.target;
+      if (!inp || !inp.getAttribute || inp.getAttribute('data-h-nick') === null) return;
+      var idx = Number(inp.getAttribute('data-h-nick'));
+      hs.seats[idx].ruler = cleanName(inp.value);
+    };
+    box.onchange = function (ev) {
+      var sel = ev.target;
+      if (!sel || sel.tagName !== 'SELECT' || !sel.getAttribute || sel.getAttribute('data-h-level') === null) return;
+      var idx = Number(sel.getAttribute('data-h-level'));
+      hs.seats[idx].level = sel.value;
+    };
+  }
+  function openHistoryOverview() {
+    renderHistoryOverview();
+    showScreen('history');
+  }
+  function openHistorySetup(online) {
+    ensureHistorySetup(!!online);
+    renderHistorySetup();
+    showScreen('history-setup');
+  }
+  function startHistoryGame() {
+    ensureHistorySetup(false);
+    var hs = app.historySetup;
+    var seats = hs.seats.map(function (st) {
+      return { kind: st.kind, level: st.level || 'normal', ruler: st.kind === 'human' ? (cleanName(st.ruler) || null) : null };
+    });
+    beginGame({ mode: 'history', scenarioId: hs.scenarioId, hostSeat: 0, seats: seats });
+  }
+  function historySetupFromSettings() {
+    var s = app.settings || {};
+    return {
+      scenarioId: s.scenarioId || HISTORY_ID, online: false, hostSeat: 0,
+      seats: (s.seats || []).map(function (st) {
+        return { kind: st.kind, level: st.level || 'normal', ruler: st.kind === 'human' ? (st.ruler || st.nickname || '') : '' };
+      })
+    };
+  }
+  function startSameHistoryGame() {
+    if (!app.settings || app.settings.mode !== 'history') return;
+    var hs = historySetupFromSettings();
+    var seats = hs.seats.map(function (st) {
+      return { kind: st.kind, level: st.level || 'normal', ruler: st.kind === 'human' ? (cleanName(st.ruler) || null) : null };
+    });
+    closeModal(true);
+    beginGame({ mode: 'history', scenarioId: hs.scenarioId, hostSeat: 0, seats: seats });
+  }
+  function startHistoryOnline() {
+    ensureHistorySetup(true);
+    var hs = app.historySetup, plan = historyPlan();
+    if (hs.seats[hs.hostSeat].kind !== 'human') { toast('房主座位必须是人类。'); return; }
+    if (historyHumanCount(hs) < 2) { toast('联机历史房间至少需要 2 个联机座位（房主 + 至少 1 位好友）。'); return; }
+    var hostNick = cleanName(hs.seats[hs.hostSeat].ruler) || '房主';
+    hs.seats[hs.hostSeat].ruler = hostNick;
+    var seats = hs.seats.map(function (st, i) {
+      var isHost = i === hs.hostSeat;
+      var isHuman = st.kind === 'human';
+      return {
+        kind: isHuman ? 'human' : 'ai', level: st.level || 'normal',
+        name: plan.seats[i].name,
+        ruler: isHuman ? (isHost ? hostNick : null) : null,
+        nickname: isHost ? hostNick : null, boost: 1
+      };
+    });
+    app.settings = {
+      mode: 'history', scenarioId: hs.scenarioId, hostSeat: hs.hostSeat,
+      scenarioTitle: plan.title, scenarioEra: plan.era,
+      width: plan.width, height: plan.height, shape: 'rect', cellCount: plan.width * plan.height,
+      dispersion: 0, targetHuman: false, targetHumanStrength: 75, customMap: null, seats: seats
+    };
+    app.setupContext = 'online';
+    if (!window.GameOnline) { toast('联机模块未加载。'); return; }
+    window.GameOnline.hostCreateFromSetup();
   }
 
   /* ---------- 自定义地图编辑器 ---------- */
@@ -5736,8 +7620,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
   function resizeEditor(w, h) {
     var ed = app.editor;
     if (!ed) return;
-    w = clamp(Math.round(Number(w) || ed.width), 5, 15);
-    h = clamp(Math.round(Number(h) || ed.height), 5, 15);
+    w = clamp(Math.round(Number(w) || ed.width), CONFIG.minDim, CONFIG.maxDim);
+    h = clamp(Math.round(Number(h) || ed.height), CONFIG.minDim, CONFIG.maxDim);
     var next = [];
     for (var r = 0; r < h; r++) for (var c = 0; c < w; c++) {
       next.push((r < ed.height && c < ed.width) ? ed.mask[r * ed.width + c] : 0);
@@ -5871,6 +7755,33 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     TUT = [];
     app.online = onlineInfo || null;
     app.setupContext = 'local';
+    var isHistoryGame = opts.mode === 'history';
+    var seed;
+    var settingsSeats;
+    if (isHistoryGame) {
+      var hPlan = Core.parseHistoryScenario(opts.scenarioId || 'warring-states-260bc');
+      if (!hPlan.ok) { throw new Error(hPlan.reason || '历史剧本加载失败'); }
+      var hSeats = (opts.seats || []).map(function (s, i) {
+        var kind = s && s.kind === 'ai' ? 'ai' : 'human';
+        return { kind: kind, level: (s && s.level) || 'normal', ruler: kind === 'human' ? (cleanName(s && s.ruler) || null) : null };
+      });
+      if (hSeats.length !== hPlan.seats.length) { throw new Error('历史剧本座位数量不符'); }
+      app.settings = {
+        mode: 'history', scenarioId: hPlan.id,
+        hostSeat: opts.hostSeat != null ? clamp(Number(opts.hostSeat) || 0, 0, hSeats.length - 1) : 0,
+        width: hPlan.width, height: hPlan.height, shape: 'rect',
+        cellCount: hPlan.width * hPlan.height, dispersion: 0,
+        targetHuman: false, targetHumanStrength: 75, customMap: null,
+        seats: hSeats.map(function (s, i) {
+          return { kind: s.kind, level: s.level, name: hPlan.seats[i].name, ruler: s.ruler, nickname: s.ruler, boost: 1 };
+        })
+      };
+      seed = makeSeed();
+      app.state = Core.createHistoryGame({ scenarioId: hPlan.id, seats: hSeats, seed: seed });
+      app.rngs = hSeats.map(function (s, i) {
+        return Core.makeRng((seed * 2654435761 + i * 7919 + 17) >>> 0);
+      });
+    } else {
     var shape = opts.shape === 'irregular' ? 'irregular' : (opts.shape === 'custom' ? 'custom' : 'rect');
     var customMap = null;
     if (shape === 'custom') {
@@ -5892,6 +7803,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       width = customMap.width; height = customMap.height;
     }
     app.settings = {
+      mode: 'normal',
       width: width,
       height: height,
       shape: shape,
@@ -5908,18 +7820,20 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
         };
       })
     };
-    var seed = makeSeed();
+    seed = makeSeed();
     var seats = app.settings.seats.map(function (s) { return { kind: s.kind, level: s.level, name: s.name, boost: s.boost }; });
     app.state = Core.createGame({ width: width, height: height, shape: shape, cellCount: cellCount, dispersion: dispersion, targetHuman: targetHuman, targetHumanStrength: targetStrength, customMap: customMap, seats: seats, seed: seed });
     app.rngs = seats.map(function (s, i) {
       return Core.makeRng((seed * 2654435761 + i * 7919 + 17) >>> 0);
     });
+    }
     app.selected = null;
     app.hover = null;
     app.lastAction = null;
     app.busy = false;
     app.paused = false;
     app.aiPaused = false;
+    app.aiSpeed = 1;
     stopFx();
     app.gameOverShown = false;
     app.aiSeat = -1;
@@ -5930,7 +7844,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     showScreen('game');
     renderAll();
     setTimeout(function () { drawBoard(); }, 40);
-    toast('随机先手：' + pname(app.state.currentSeat) + '（' + (app.state.players[app.state.currentSeat].kind === 'human' ? '玩家' : '电脑') + '）');
+    if (isHistoryGame) {
+      toast('历史还原 · ' + app.state.scenarioTitle + ' · ' + pname(app.state.currentSeat) + ' 先手（固定）');
+    } else {
+      toast('随机先手：' + pname(app.state.currentSeat) + '（' + (app.state.players[app.state.currentSeat].kind === 'human' ? '玩家' : '电脑') + '）');
+    }
     if (app.online && app.online.role === 'host' && window.GameOnline) window.GameOnline.onHostGameStart();
     startTurnFlow(true);
   }
@@ -5996,6 +7914,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     app.selected = null;
     var rows = events.map(disasterEventHtml).join('');
     var timer = null;
+    // 天灾弹窗默认必须手动关闭；只有观战模式（全 AI 对局 / 联主观战席）才自动关闭。
+    var autoAllowed = (app.online && app.online.seat < 0) || countHumanAlive() === 0;
+    var auto = (autoMs && autoAllowed) ? autoMs : 0;
     var title = events.length > 1 ? '天灾降临 ×' + events.length : '天灾降临';
     openModal('<h3 class="modal-title danger-title">' + title + '</h3>' +
       '<div class="modal-sub">第 ' + app.state.round + ' 回合 · ' + esc(pname(app.state.currentSeat)) + ' 行动前 · 以下变化已经生效</div>' +
@@ -6004,7 +7925,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       { after: function () {
           var ok = $('disaster-ok');
           if (ok) ok.onclick = function () { closeModal(true); };
-          if (autoMs) timer = setTimeout(function () { if (el.modalRoot.classList.contains('open')) closeModal(true); }, autoMs);
+          if (auto) timer = setTimeout(function () { if (el.modalRoot.classList.contains('open')) closeModal(true); }, auto);
         },
         onClose: function () {
           if (timer) { clearTimeout(timer); timer = null; }
@@ -6037,7 +7958,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     el.boardHint.classList.add('hidden');
     if (p.kind === 'ai') {
       app.busy = true;
-      app.aiPaused = false;
+      // 观战暂停后即使电脑结束当前回合/进入下一个电脑回合，也必须保持暂停，直到手动继续。
       app.selected = null;
       if (app.online && window.GameOnline) window.GameOnline.onHostAiTurn();
       renderAll();
@@ -6118,22 +8039,32 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     el.gameRound.textContent = '第 ' + s.round + ' 回合';
     var cur = s.currentSeat;
     var curPlayer = s.players[cur];
-    var pauseable = s.phase === 'playing' && !app.tutorial && !app.online && curPlayer && curPlayer.kind === 'ai';
+    var onlineSpecHost = !!(app.online && app.online.role === 'host' && app.online.seat < 0);
+    var pauseable = s.phase === 'playing' && !app.tutorial && (!app.online || onlineSpecHost) && curPlayer && curPlayer.kind === 'ai';
     if (el.btnPauseAi) {
       el.btnPauseAi.classList.toggle('hidden', !pauseable);
       el.btnPauseAi.textContent = app.aiPaused ? '继续观战' : '暂停观战';
       el.btnPauseAi.classList.toggle('paused', !!app.aiPaused);
+    }
+    var spSuf = app.aiSpeed > 1 ? ' · ' + app.aiSpeed + '×' : '';
+    var speedable = s.phase === 'playing' && !app.tutorial && (onlineSpecHost || (!app.online && countHumanAlive() === 0));
+    if (el.btnAiSpeed) {
+      el.btnAiSpeed.classList.toggle('hidden', !speedable);
+      el.btnAiSpeed.textContent = '倍速 ' + normalizeAiSpeed(app.aiSpeed) + '×';
+      el.btnAiSpeed.title = (app.online && app.online.role === 'host') ? '你是房主，可切换全体观众看到的观战倍速' : '观战倍速：1× / 2× / 4×（点击切换）';
     }
     var curText;
     if (s.phase === 'over') curText = '对局结束';
     else if (app.online) {
       if (app.online.role === 'client') {
         if (app.online.connected === false) curText = '连接中断，重连中…';
+        else if (app.online.seat < 0) curText = app.aiPaused ? '已暂停 · 观战中' : ('观战中 · ' + (curPlayer ? pname(cur) : '电脑') + ' 行动中…');
         else if (app.online.pending) curText = '等待房主确认…';
         else if (app.online.active && cur === app.online.seat) curText = '你的回合';
         else if (cur === app.online.seat) curText = '等待回合开始…';
         else curText = '等待 ' + pname(cur) + ' 行动中…';
-      } else if (app.online.seat === cur) curText = '你的回合';
+      } else if (app.online.seat < 0) curText = app.aiPaused ? '已暂停 · 观战中' : ('观战中 · ' + (curPlayer ? pname(cur) : '电脑') + ' 行动中…');
+      else if (app.online.seat === cur) curText = '你的回合';
       else if (curPlayer && curPlayer.kind === 'ai') curText = pname(cur) + ' 行动中…';
       else curText = '等待 ' + pname(cur) + ' 行动中…';
     } else if (app.aiPaused && pauseable) curText = '已暂停 · 观战中';
@@ -6143,7 +8074,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     el.playersBar.innerHTML = s.players.map(function (p, i) {
       var alive = p.alive;
       var isCur = i === cur && s.phase === 'playing';
-      var tag = p.kind === 'human' ? (app.online ? (i === app.online.seat ? '你' : '玩家' + (i + 1)) : ('玩家' + (i + 1))) : ('电脑·' + AI_LEVELS[p.level]);
+      var tag;
+      if (s.mode === 'history') {
+        if (p.kind === 'human') {
+          var nick = p.ruler ? ('·' + p.ruler) : '';
+          tag = app.online ? (i === app.online.seat ? ('你' + nick) : ('玩家' + nick)) : ('玩家' + nick);
+        } else tag = '电脑·' + AI_LEVELS[p.level];
+      } else {
+        tag = p.kind === 'human' ? (app.online ? (i === app.online.seat ? '你' : '玩家' + (i + 1)) : ('玩家' + (i + 1))) : ('电脑·' + AI_LEVELS[p.level]);
+      }
       var stats = alive
         ? '<span>粮 <b>' + s.food[i] + '</b></span><span>金 <b>' + s.gold[i] + '</b></span><span>地 <b>' + Core.countOwned(s, i) + '</b></span><span>兵 <b>' + Core.troopTotal(s, i) + '</b></span>'
         : '<span class="danger">已淘汰</span>';
@@ -6157,14 +8096,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     else {
       if (app.online) {
         var myP = s.players[app.online.seat];
-        var myTxt = (myP && !myP.alive) ? '你已被淘汰 · 观战中' : '';
-        if (!myTxt && countHumanAlive() === 0) myTxt = '全 AI 观战 · 自动对战中';
+        var myTxt = '';
+        if (app.online.seat < 0) myTxt = (app.online.connected === false) ? '连接中断 · 重连中…' : (app.aiPaused ? '全 AI 观战 · 已暂停' : '全 AI 观战 · 自动对战中') + spSuf;
+        else if (myP && !myP.alive) myTxt = '你已被淘汰 · 观战中';
+        if (!myTxt && countHumanAlive() === 0) myTxt = (app.aiPaused ? '全 AI 观战 · 已暂停' : '全 AI 观战 · 自动对战中') + spSuf;
         el.spectatorBanner.textContent = myTxt;
         el.spectatorBanner.classList.toggle('hidden', !myTxt);
       } else {
       var anyHuman = false;
       for (var hi = 0; hi < s.players.length; hi++) if (s.players[hi].kind === 'human') anyHuman = true;
-      el.spectatorBanner.textContent = (app.aiPaused && pauseable) ? (anyHuman ? '你已被淘汰 · 已暂停' : '全 AI 观战 · 已暂停') : (anyHuman ? '你已被淘汰 · 观战中' : '全 AI 观战 · 自动对战中');
+      el.spectatorBanner.textContent = ((app.aiPaused && pauseable) ? (anyHuman ? '你已被淘汰 · 已暂停' : '全 AI 观战 · 已暂停') : (anyHuman ? '你已被淘汰 · 观战中' : '全 AI 观战 · 自动对战中')) + (anyHuman ? '' : spSuf);
       el.spectatorBanner.classList.toggle('hidden', countHumanAlive() > 0);
       }
     }
@@ -6187,9 +8128,17 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       if (e.t === 'turn') round = e.round;
       if (e.t === 'start') round = 1;
       if (e.t === 'start') {
-        out.push('<div class="log-line"><span class="tag">开局</span>' + mapName(e.width || s.width, e.height || s.height) + (e.dispersion != null ? ' · 离散度 ' + e.dispersion + '%' : '') + ' · ' + seatSpan(e.first) + ' 先手 · 种子 ' + e.seed + '</div>');
+        if (e.mode === 'history' || s.mode === 'history') {
+          out.push('<div class="log-line"><span class="tag">历史还原</span>' + esc(s.scenarioTitle || e.title || '历史还原') + ' · ' + esc(s.scenarioEra || e.era || '') + ' · 固定开局 · ' + seatSpan(e.first) + ' 先手</div>');
+        } else {
+          out.push('<div class="log-line"><span class="tag">开局</span>' + mapName(e.width || s.width, e.height || s.height) + (e.dispersion != null ? ' · 离散度 ' + e.dispersion + '%' : '') + ' · ' + seatSpan(e.first) + ' 先手 · 种子 ' + e.seed + '</div>');
+        }
       } else if (e.t === 'turn') {
         var g = e.gains || { food: 0, gold: 0, troops: [] };
+        if (g.skipped || e.firstCycle) {
+          out.push('<div class="log-line"><span class="tag">第' + e.round + '回合</span>' + seatSpan(e.seat) + ' 首轮整备：无生产</div>');
+          continue;
+        }
         var extra = '回合开始：+ ' + g.food + ' 粮，+ ' + g.gold + ' 金';
         var tm = 0;
         for (var t = 0; t < (g.troops || []).length; t++) tm += g.troops[t].amount;
@@ -6633,6 +8582,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
         html += '<div class="cell-building">' + buildingName(cell.building) + ' <span class="lvl-badge">Lv.' + lv0 + '</span>' +
           ' <span class="muted">· ' + buildingDesc(cell.building, lv0) + '</span></div>';
         if (cell.building === 'capital') html += '<div class="cell-note danger">首都：该格被占领即淘汰；不可升级或拆除。</div>';
+        if (cell.building === 'capital' && s.mode === 'history' && s.round === 1 && cell.owner !== null && s.players[cell.owner] && s.players[cell.owner].capital === sel) html += '<div class="cell-note">首轮整备：都城坚守加成（防守×4），第 2 回合起恢复常规。</div>';
         if (cell.building === 'bunker') html += '<div class="cell-note">碉堡：本格防守时 1 兵换 2 兵；不生产，不可升级。</div>';
       } else {
         html += '<div class="cell-building muted">无建筑</div>';
@@ -6946,16 +8896,17 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     var isCap = !isNeutralDst && s.players[dst.owner] && s.players[dst.owner].capital === to;
     var atkCost = pv.cost != null ? pv.cost : foodCostOf(to);
     var defMult = pv.defMult != null ? pv.defMult : Core.defenseMultAt(s, to);
+    var capTruce = isCap && s.mode === 'history' && s.round === 1 && defMult > 1;
     var effD = pv.D * defMult;
     var outcome = pv.result === 'win' ? (isNeutralDst ? '无主守军被清空（仍为无主）；还需再花 1 粮调兵进入才能占领。' : '我方胜利：敌格清空，攻方剩 ' + pv.attackerLeft + ' 兵。') :
       (pv.result === 'equal' ? '同归于尽：双方兵力归零，归属不变。' :
         (isNeutralDst ? '我方失败：攻方归零，无主守军剩 ' : '我方失败：攻方归零，守方剩 ') + pv.defenderLeft + ' 兵。');
     var html = '<h3 class="modal-title">攻击</h3>' +
       '<div class="modal-sub">' + coord(from) + ' → ' + coord(to) + ' · 目标：' + (isNeutralDst ? '无主守军' : pname(dst.owner)) + '</div>' +
-      '<div class="preview-box"><div>攻方 <b>' + pv.A + '</b> 兵 &nbsp; vs &nbsp; 守方 <b>' + pv.D + '</b> 兵' + (defMult > 1 ? '（碉堡：等效 ' + effD + '）' : '') + '</div><div class="big">' + pv.A + ' vs ' + (defMult > 1 ? pv.D + '×' + defMult + '(' + effD + ')' : pv.D) + '</div><div>' + outcome + '</div>' +
+      '<div class="preview-box"><div>攻方 <b>' + pv.A + '</b> 兵 &nbsp; vs &nbsp; 守方 <b>' + pv.D + '</b> 兵' + (defMult > 1 ? '（' + (capTruce ? '首轮都城坚守' : '碉堡') + '：等效 ' + effD + '）' : '') + '</div><div class="big">' + pv.A + ' vs ' + (defMult > 1 ? pv.D + '×' + defMult + '(' + effD + ')' : pv.D) + '</div><div>' + outcome + '</div>' +
       (isCap ? '<div class="warn">这是敌方首都。攻击只清空兵力，不会淘汰对方；若目标变为 0 兵，还需再花 1 粮占领，才会淘汰。</div>' : '') +
       (isNeutralDst ? '<div class="warn">无主守军不会主动出击，但会按战斗规则反击。清空后格子仍是无主，需要再花 1 粮从相邻己方格调兵进入才能占领。</div>' : '') +
-      (defMult > 1 ? '<div class="warn">目标格有碉堡：防守时守方每 1 兵可抵消攻方 2 兵。攻方等于或低于守方等效兵力时无法取胜。</div>' : '') +
+      (capTruce ? '<div class="warn">历史还原首轮整备：所有都城享受坚守加成（防守×4），第 2 回合起恢复常规。当前攻方无法取胜。</div>' : (defMult > 1 ? '<div class="warn">目标格有碉堡：防守时守方每 1 兵可抵消攻方 2 兵。攻方等于或低于守方等效兵力时无法取胜。</div>' : '')) +
       '<div>消耗 ' + atkCost + ' 粮草，剩余 <b class="gold">' + (s.food[s.currentSeat] - atkCost) + '</b> 粮草。</div></div>' +
       '<div class="modal-actions"><button class="pbtn" id="atk-cancel">取消</button><button class="pbtn danger-btn" id="atk-ok">确认攻击（' + atkCost + '粮）</button></div>';
     openModal(html, { after: function () {
@@ -7326,8 +9277,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     var p = s.players[seat];
     if (!p || !p.alive || p.kind !== 'human' || seat === app.online.seat) return false;
     p.kind = 'ai';
-    p.level = 'normal';
-    p.aiStyle = null;
+    if (s.mode !== 'history') {
+      p.level = 'normal';
+      p.aiStyle = null;
+    }
     if (s.phase === 'playing' && s.currentSeat === seat) {
       app.busy = false;
       app.selected = null;
@@ -7352,9 +9305,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       app.busy = false;
     }
     p.kind = 'human';
-    if (name) p.name = name;
-    p.aiStyle = null;
-    p.level = 'normal';
+    if (s.mode === 'history') {
+      if (name) p.ruler = name;
+    } else {
+      if (name) p.name = name;
+      p.aiStyle = null;
+      p.level = 'normal';
+    }
     app.selected = null;
     renderAll();
     return { wasAi: wasAi, current: s.currentSeat === seat };
@@ -7371,6 +9328,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     app.lastAction = null;
     app.busy = true;
     app.aiPaused = false;
+    app.aiSpeed = 1;
     app.gameOverShown = false;
     app.aiSeat = -1;
     app.aiMemo = new Set();
@@ -7440,7 +9398,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       var status = i === w ? '胜利' : (p.alive ? '存活' : '淘汰');
       var cls = p.alive ? '' : ' class="dead"';
       return '<tr' + cls + '><td><span style="color:' + pcolor(i) + ';font-weight:700">' + pname(i) + '</span></td>' +
-        '<td>' + (p.kind === 'human' ? '玩家' + (i + 1) : '电脑·' + AI_LEVELS[p.level]) + '</td>' +
+        '<td>' + psub(i) + '</td>' +
         '<td>' + status + '</td>' +
         '<td>' + Core.countOwned(s, i) + '</td>' +
         '<td>' + Core.troopTotal(s, i) + '</td>' +
@@ -7472,14 +9430,24 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       bindActions = function () {
         $('result-again').onclick = function () {
           closeModal(true);
-          beginGame({ width: app.settings.width, height: app.settings.height, shape: app.settings.shape, cellCount: app.settings.cellCount, dispersion: app.settings.dispersion, targetHuman: app.settings.targetHuman, targetHumanStrength: app.settings.targetHumanStrength, customMap: app.settings.customMap, seats: app.settings.seats });
+          if (app.settings.mode === 'history') {
+            startSameHistoryGame();
+          } else {
+            beginGame({ width: app.settings.width, height: app.settings.height, shape: app.settings.shape, cellCount: app.settings.cellCount, dispersion: app.settings.dispersion, targetHuman: app.settings.targetHuman, targetHumanStrength: app.settings.targetHumanStrength, customMap: app.settings.customMap, seats: app.settings.seats });
+          }
         };
         $('result-setup').onclick = function () {
           closeModal(true);
           app.state = null;
           app.gameOverShown = false;
-          showScreen('setup');
-          renderSetup();
+          if (app.settings.mode === 'history') {
+            app.historySetup = historySetupFromSettings();
+            renderHistorySetup();
+            showScreen('history-setup');
+          } else {
+            showScreen('setup');
+            renderSetup();
+          }
         };
         $('result-menu').onclick = function () {
           closeModal(true);
@@ -7492,10 +9460,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     var html = '<div class="result-win">' +
       '<div class="crown" style="color:' + color + '">★</div>' +
       '<div class="win-name" style="color:' + color + '">' + name + '</div>' +
-      '<div class="win-sub">第 ' + s.round + ' 回合 · ' + (s.shape === 'irregular' ? '不规则 ' + s.landCount + ' 格' : (s.shape === 'custom' ? '自定义地图 ' + s.landCount + ' 格' : mapName(s.width, s.height))) + ' · ' + (w == null ? '无人存活' : '统一天下') + '</div></div>' +
+      '<div class="win-sub">第 ' + s.round + ' 回合 · ' + (s.mode === 'history' ? (esc(s.scenarioTitle || '历史还原') + ' · ' + esc(s.scenarioEra || '')) : (s.shape === 'irregular' ? '不规则 ' + s.landCount + ' 格' : (s.shape === 'custom' ? '自定义地图 ' + s.landCount + ' 格' : mapName(s.width, s.height)))) + ' · ' + (w == null ? '无人存活' : '统一天下') + '</div></div>' +
       '<div class="result-table-wrap"><table class="result-table"><thead><tr><th>玩家</th><th>身份</th><th>结果</th><th>领地</th><th>兵力</th><th>建筑</th><th>粮/金</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
       '<div class="result-actions">' + actionsHtml + '</div>' +
-      '<div class="tiny" style="text-align:center;margin-top:10px">种子 ' + s.seed + ' · 所有行动全程公开</div>';
+      '<div class="tiny" style="text-align:center;margin-top:10px">' + (s.mode === 'history' ? ('历史还原 · ' + esc(s.scenarioTitle || '') + ' · ' + esc(s.scenarioEra || '') + ' · 开局固定 · 所有行动全程公开') : ('种子 ' + s.seed + ' · 所有行动全程公开')) + '</div>';
     openModal(html, { wide: true, closable: false, after: bindActions });
   }
 
@@ -7508,7 +9476,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     app.aiActions = 0;
     app.selected = null;
     renderAll();
-    aiTick(seat, 480);
+    aiTick(seat, scaledAiDelay(480));
   }
 
   function aiTick(seat, delay) {
@@ -7553,7 +9521,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       }
       if (app.online && app.online.role === 'host' && window.GameOnline) window.GameOnline.onHostState(false);
       var nextDelay = app.aiActions <= 10 ? 230 : 22;
-      aiTick(seat, nextDelay);
+      aiTick(seat, scaledAiDelay(nextDelay));
     }, delay);
   }
 
@@ -7569,7 +9537,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       return;
     }
     app.lastAction = { type: 'end', at: Date.now() };
-    app.aiPaused = false;
+    // 暂停状态跨电脑回合保留（继续观战按钮或新开一局时才清除）。
     renderAll();
     if (app.online && app.online.role === 'host' && window.GameOnline) window.GameOnline.onHostAfterTurn(res);
     if (res.disasters && res.disasters.length) {
@@ -7904,6 +9872,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     closeManual();
     app.paused = false;
     app.aiPaused = false;
+    app.aiSpeed = 1;
     stopFx();
     app.state = null;
     app.tutorial = null;
@@ -7926,6 +9895,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     if (app.settings.shape === 'irregular' && el.setupDispersion) app.settings.dispersion = Core.normalizeDispersion(el.setupDispersion.value);
     if (el.chkTargetHuman) app.settings.targetHuman = !!el.chkTargetHuman.checked;
     app.settings.targetHumanStrength = 75;
+    if (app.settings.shape === 'template') {
+      var tmap = Core.getMapTemplate(app.settings.templateId || 'china-20');
+      app.settings.customMap = { width: tmap.width, height: tmap.height, mask: tmap.mask.slice(), landCount: tmap.landCount, capitals: [] };
+      app.settings.width = tmap.width; app.settings.height = tmap.height;
+      app.settings.shape = 'custom';
+    }
     if (app.settings.shape === 'custom' && !app.settings.customMap) { toast('请先打开地图编辑器并保存自定义地图。', true); return; }
     if (app.setupContext === 'online' && window.GameOnline) { window.GameOnline.hostCreateFromSetup(); return; }
     var seats = app.settings.seats.map(function (s) { return { kind: s.kind, level: s.level, name: s.name, boost: s.boost }; });
@@ -7960,6 +9935,19 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     if ($('btn-mode-back')) $('btn-mode-back').onclick = function () { showScreen('menu'); };
     if ($('mode-local')) $('mode-local').onclick = function () { app.setupContext = 'local'; showScreen('setup'); renderSetup(); };
     if ($('mode-online')) $('mode-online').onclick = function () { app.setupContext = 'local'; if (window.GameOnline && window.GameOnline.showOnlineEntry) window.GameOnline.showOnlineEntry(); else showScreen('online'); };
+    if ($('btn-history-menu')) $('btn-history-menu').onclick = function () { closeModal(true); closeManual(); openHistoryOverview(); };
+    if ($('mode-history')) $('mode-history').onclick = function () { app.setupContext = 'local'; openHistoryOverview(); };
+    if ($('btn-history-back')) $('btn-history-back').onclick = function () { showScreen('menu'); };
+    if ($('btn-history-local')) $('btn-history-local').onclick = function () { openHistorySetup(false); };
+    if ($('btn-history-online')) $('btn-history-online').onclick = function () { openHistorySetup(true); };
+    if ($('btn-hsetup-back')) $('btn-hsetup-back').onclick = function () { showScreen('history'); };
+    if ($('btn-hsetup-back2')) $('btn-hsetup-back2').onclick = function () { showScreen('history'); };
+    if ($('btn-hsetup-start')) $('btn-hsetup-start').onclick = function () {
+      var hs = app.historySetup;
+      try {
+        if (hs && hs.online) startHistoryOnline(); else startHistoryGame();
+      } catch (err) { toast('开局失败：' + ((err && err.message) || '未知错误'), true); }
+    };
     if ($('btn-online-back')) $('btn-online-back').onclick = function () { showScreen('mode'); };
     if ($('btn-online-host')) $('btn-online-host').onclick = function () { app.setupContext = 'online'; showScreen('setup'); renderSetup(); };
     if (el.setupPlayerCount) el.setupPlayerCount.addEventListener('change', function () {
@@ -7997,6 +9985,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     });
     if (el.shapeRect) el.shapeRect.onclick = function () { app.settings.shape = 'rect'; renderSetup(); };
     if (el.shapeIrr) el.shapeIrr.onclick = function () { app.settings.shape = 'irregular'; renderSetup(); };
+    if (el.shapeTemplate) el.shapeTemplate.onclick = function () { app.settings.shape = 'template'; renderSetup(); };
+    if (el.setupTemplateBtns) el.setupTemplateBtns.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-tpl]');
+      if (!b) return;
+      app.settings.templateId = b.getAttribute('data-tpl');
+      app.settings.shape = 'template';
+      renderSetup();
+    });
     if (el.shapeCustom) el.shapeCustom.onclick = function () {
       var prev = app.settings.shape;
       app.settings.shape = 'custom';
@@ -8008,9 +10004,24 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       if (!app.state || app.state.phase !== 'playing') return;
       if (app.state.players[app.state.currentSeat].kind !== 'ai' || app.tutorial) return;
       app.aiPaused = !app.aiPaused;
+      if (app.online && app.online.role === 'host' && window.GameOnline && window.GameOnline.onHostPause) window.GameOnline.onHostPause(app.aiPaused);
       renderTopBar();
       drawBoard();
       toast(app.aiPaused ? '已暂停观战：棋盘保持可见，随时可以继续。' : '继续观战。');
+    };
+    if (el.btnAiSpeed) el.btnAiSpeed.onclick = function () {
+      if (!app.state || app.state.phase !== 'playing' || app.tutorial) return;
+      var curSp = normalizeAiSpeed(app.aiSpeed);
+      var nextSp = curSp === 1 ? 2 : (curSp === 2 ? 4 : 1);
+      if (app.online) {
+        if (!(app.online.role === 'host' && app.online.seat < 0)) return;
+        if (window.GameOnline && window.GameOnline.onHostSpeed) window.GameOnline.onHostSpeed(nextSp);
+        else app.aiSpeed = nextSp;
+      } else {
+        app.aiSpeed = nextSp;
+      }
+      renderTopBar();
+      toast('观战倍速：' + normalizeAiSpeed(app.aiSpeed) + '×');
     };
     if (el.btnEditorBack) el.btnEditorBack.onclick = function () {
       if (!app.settings.customMap) app.settings.shape = app.editorPrevShape || 'rect';
@@ -8262,7 +10273,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       reasonText: reasonText,
       startTurnFlow: startTurnFlow,
       exitToMenu: exitToMenu,
-      renderSetup: renderSetup
+      renderSetup: renderSetup,
+      renderHistoryOverview: renderHistoryOverview,
+      renderHistorySetup: renderHistorySetup,
+      openHistoryOverview: openHistoryOverview,
+      openHistorySetup: openHistorySetup
     };
   }
 
@@ -8288,8 +10303,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
   var TOPIC_PREFIX = 'zst26/v1/';
   var KEEPALIVE = 60;
   var CONNECT_TIMEOUT_MS = 6500;
-  var PING_EVERY_MS = 25000;
-  var PONG_DEAD_MS = 75000;
+  var PING_EVERY_MS = 4000;
+  var PONG_DEAD_MS = 20000;
   var RECONNECT_DELAY_MS = 1800;
 
   var encoder = new TextEncoder();
@@ -8404,6 +10419,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     this._pingTimer = null;
     this._reconnectTimer = null;
     this._lastPong = 0;
+    this._lastInbound = 0;
     this._mqttClientId = randomId('m', 22);
     this._subs = {};
     this._subCbs = {};
@@ -8439,9 +10455,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     var self = this;
     this._stopPing();
     this._lastPong = Date.now();
+    this._lastInbound = Date.now();
     this._pingTimer = setInterval(function () {
       if (!self.open || !self._ws) return;
-      if (Date.now() - self._lastPong > PONG_DEAD_MS) { self._failSocket(self._ws, 'pong-timeout'); return; }
+      // 大快照连续到达时 PINGRESP 可能排在数据后面；只要还收到任何入站帧，就说明连接仍然活着。
+      if (Date.now() - Math.max(self._lastPong, self._lastInbound) > PONG_DEAD_MS) { self._failSocket(self._ws, 'pong-timeout'); return; }
       try { self._ws.send(pktPing()); } catch (e) {}
     }, PING_EVERY_MS);
   };
@@ -8494,6 +10512,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     this._subCbs = {};
     this._subSeq = 1;
     this.open = false;
+    this._lastPong = 0;
+    this._lastInbound = 0;
     this._closeAllConns(false);
     if (this.destroyed) return;
     if (wasOpen) this.emit('disconnected');
@@ -8512,6 +10532,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     }
   };
   MqttPeer.prototype._handleFrame = function (frame) {
+    this._lastInbound = Date.now();
     var i;
     if (frame.type === 2) { // CONNACK
       var rc = frame.body.length > 1 ? frame.body[1] : 1;
@@ -8561,6 +10582,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     this._connectedOnce = true;
     if (this.isHost) {
       this._ensureSub(topicFor(this.id, 'c2h'), null);
+      // 房主中继连接恢复后，通知在线观众/玩家重新登记点对点连接（旧 RelayConn 已随断线关闭）。
+      if (!first) this._publishCtl('*', 'resume');
     }
     if (first) this.emit('open', this.id);
     else this.emit('reconnected', this.id);
@@ -8642,6 +10665,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       }
       if (target) this._closeConn(target, false);
       if (this.isHost && this._hostConns[from] === target) delete this._hostConns[from];
+    } else if (ctl === 'resume') {
+      if (this.isHost) return;
+      for (i = 0; i < this._conns.length; i++) {
+        c = this._conns[i];
+        if (c.kind === 'client' && c.open && !c._closed) this._publishCtl(this._hostId, 'connect');
+      }
     }
   };
   MqttPeer.prototype._closeConn = function (conn, notify) {
@@ -8710,7 +10739,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
   var CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   var TAKEOVER_MS = 20000;
   var LOBBY_RELEASE_MS = 15000;
-  var MAX_RECONNECT_ATTEMPTS = 120;
+var MAX_RECONNECT_ATTEMPTS = 18;
   var SYNC_INTERVAL = 2200;
   // 房主在本机运行 AI 规划/结算时可能同步占用主线程数秒到数十秒；看门狗必须容忍这种“忙”，
   // 不能把排队在 DataChannel 里的消息误判为掉线。大厅里房主不跑 AI，恢复可以更快。
@@ -8762,7 +10791,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     probeTimer: null,
     hostHeartTimer: null,
     hostBeatLast: 0,
-    hostGraceUntil: 0
+    hostGraceUntil: 0,
+    pauseRev: 0,
+    lastPauseRev: 0
   };
 
   function F() { return window.__FOUR__; }
@@ -8774,6 +10805,34 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
   function cleanName(n) {
     var s = String(n == null ? '' : n).replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 8);
     return s || '玩家';
+  }
+  // 普通模式昵称只影响玩家名；历史还原模式保留国名，把昵称写入君主名。
+  function setSeatNick(base, seat, name) {
+    if (!base || !base.seats || !base.seats[seat] || !name) return;
+    if (base.mode === 'history') { base.seats[seat].nickname = name; base.seats[seat].ruler = name; }
+    else base.seats[seat].name = name;
+  }
+  // 8 AI 观战房：所有座位都是电脑，房主和加入的客户端都只观战。
+  function isSpectatorRoom() { return !!(S.baseSettings && S.baseSettings.spectate); }
+  function pausedNow() { var f = F(); return !!(f && f.app && f.app.aiPaused); }
+  function normSpeed(v) { var n = Number(v); return n >= 4 ? 4 : (n >= 2 ? 2 : 1); }
+  function speedNow() { var f = F(); return normSpeed(f && f.app && f.app.aiSpeed); }
+  // 暂停状态带递增版本号：消息经公共中继可能排队/乱序，客户端只接受不旧于已见版本的暂停状态。
+  function applyPauseMsg(f, msg) {
+    if (typeof msg.pauseRev === 'number') {
+      if (msg.pauseRev < (S.lastPauseRev || 0)) return;
+      S.lastPauseRev = msg.pauseRev;
+    }
+    if (typeof msg.paused === 'boolean') f.app.aiPaused = !!msg.paused;
+    if (typeof msg.speed !== 'undefined') f.app.aiSpeed = normSpeed(msg.speed);
+  }
+  function makeSpectateSettings() {
+    var seats = [];
+    for (var i = 0; i < 8; i++) seats.push({ kind: 'ai', level: 'normal', name: '电脑' + (i + 1), boost: 1 });
+    return {
+      mode: 'normal', spectate: true, width: 15, height: 15, shape: 'rect', cellCount: 225,
+      dispersion: 0, targetHuman: false, targetHumanStrength: 75, customMap: null, seats: seats
+    };
   }
   function cleanCode(c) { return String(c == null ? '' : c).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6); }
   function genCode() {
@@ -8794,6 +10853,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
   function snapshot() {
     var s = F() && F().app.state;
     return s ? clone(s) : null;
+  }
+  // 观战房只保留最近 40 条战报：公共中继流量更小、控制消息（暂停/倍速/关房）更不易被大快照挤在队列里。
+  function spectatorSnapshot() {
+    var s = F() && F().app.state;
+    if (!s) return null;
+    var c = clone(s);
+    if (c.log && c.log.length > 40) c.log = c.log.slice(-40);
+    return c;
   }
   function appVersion() {
     var f = F();
@@ -8921,8 +10988,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       screen: f.app.screen, phase: (st && st.phase) || '',
       cur: (st && st.currentSeat != null) ? st.currentSeat : -1,
       logN: (st && st.log) ? st.log.length : 0,
+      actionSeq: (st && typeof st.actionSeq === 'number') ? st.actionSeq : -1,
       pending: !!(o && o.pending), seat: (o && o.seat != null) ? o.seat : -1,
       active: !!(o && o.active),
+      paused: !!(f.app.aiPaused),
+      speed: normSpeed(f.app.aiSpeed),
+      pauseRev: S.lastPauseRev || 0,
       lastStartId: S.lastStartId || null
     });
   }
@@ -8968,6 +11039,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     var peer = S.peer, conns = [];
     for (var cid in S.clients) { var c = S.clients[cid]; if (c && c.conn) conns.push(c.conn); }
     S.role = null; S.creating = false; S.peer = null; S.roomCode = null; S.hostPeerId = null;
+    S.pauseRev = 0; S.lastPauseRev = 0;
     S.hostSeat = 0; S.baseSettings = null; S.clients = {}; S.readySeat = -1;
     clearTakeover(); clearStateTimer(); clearLobbyTimers(); clearStartTimers(); clearSyncTimer(); clearHostHeartbeat();
     S.lastLobby = null; S.startId = null; S.startAcks = {}; S.lastStartId = null;
@@ -8990,16 +11062,31 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     if (!window.Peer) { f.toast('联机组件未加载，请刷新页面重试。', true); setStatus('联机组件未加载。', true); return; }
     var settings = f.app.settings;
     if (!settings || !settings.seats || !settings.seats.length) { f.toast('请先完成联机设置。', true); return; }
-    if (settings.seats[0].kind !== 'human') { f.toast('房主必须占 1 号座位。', true); return; }
+    var isHistory = settings.mode === 'history';
+    var hostSeat = isHistory ? Math.max(0, Math.min(settings.seats.length - 1, Number(settings.hostSeat) || 0)) : 0;
+    if (!settings.seats[hostSeat] || settings.seats[hostSeat].kind !== 'human') {
+      f.toast(isHistory ? '房主座位必须是人类。' : '房主必须占 1 号座位。', true);
+      return;
+    }
     var humans = 0;
     for (var i = 0; i < settings.seats.length; i++) if (settings.seats[i].kind === 'human') humans++;
     if (humans < 2) {
       f.toast('联机房间至少需要 2 个联机座位（房主自己 + 至少 1 位好友）；只和电脑玩请选择同机模式。', true);
       return;
     }
-    S.role = 'host'; S.baseSettings = clone(settings); S.hostSeat = 0; S.readySeat = -1;
+    S.role = 'host'; S.baseSettings = clone(settings); S.hostSeat = hostSeat; S.readySeat = -1;
     S.clients = {}; S.lobbyTimers = {}; S.roomCode = null; S.hostPeerId = null; S.creating = true;
     f.toast('正在创建房间…');
+    createHostPeer(0);
+  }
+  function hostCreateSpectate() {
+    var f = F();
+    if (S.role === 'client' || S.joining) { resetClientSession(); f.app.online = null; }
+    if (S.role === 'host') return;
+    if (!window.Peer) { f.toast('联机组件未加载，请刷新页面重试。', true); setStatus('联机组件未加载。', true); return; }
+    S.role = 'host'; S.baseSettings = makeSpectateSettings(); S.hostSeat = -1; S.readySeat = -1;
+    S.clients = {}; S.lobbyTimers = {}; S.roomCode = null; S.hostPeerId = null; S.creating = true;
+    f.toast('正在创建 8 AI 观战房…');
     createHostPeer(0);
   }
   function createHostPeer(attempt) {
@@ -9156,7 +11243,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     if (seat < 0) return false;
     S.clients[cid] = { clientId: cid, name: name, seat: seat, conn: conn, lastSeenAt: Date.now() };
     conn.__clientId = cid; conn.__seat = seat;
-    base.seats[seat].name = name;
+    setSeatNick(base, seat, name);
     if (S.lobbyTimers[cid]) { clearTimeout(S.lobbyTimers[cid]); delete S.lobbyTimers[cid]; }
     if (S.takeoverTimer && S.takeoverSeat === seat) clearTakeover();
     var r = null;
@@ -9194,11 +11281,20 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       if (S.lobbyTimers[cid]) { clearTimeout(S.lobbyTimers[cid]); delete S.lobbyTimers[cid]; }
       if (S.takeoverTimer && S.takeoverSeat === existing.seat) clearTakeover();
       var st = f.app.state;
+      if (existing.spectator) {
+        if (st && (st.phase === 'playing' || st.phase === 'over')) {
+          sendTo(conn, { t: 'start', state: spectatorSnapshot(), seat: -1, roomCode: S.roomCode, startId: newStartId(), ver: hver, paused: pausedNow(), speed: speedNow(), pauseRev: S.pauseRev || 0 });
+          return;
+        }
+        broadcastLobby();
+        return;
+      }
       if (st && st.phase === 'playing') {
         var p = st.players[existing.seat];
         if (p && p.alive && p.kind === 'human') {
-          if (S.baseSettings && S.baseSettings.seats[existing.seat]) S.baseSettings.seats[existing.seat].name = existing.name;
-      sendTo(conn, { t: 'start', state: snapshot(), seat: existing.seat, roomCode: S.roomCode, startId: newStartId(), ver: hver });
+          if (S.baseSettings && S.baseSettings.seats[existing.seat]) setSeatNick(S.baseSettings, existing.seat, existing.name);
+          if (S.baseSettings && S.baseSettings.mode === 'history') p.ruler = existing.name;
+          sendTo(conn, { t: 'start', state: snapshot(), seat: existing.seat, roomCode: S.roomCode, startId: newStartId(), ver: hver });
           if (S.readySeat === existing.seat) {
             sendTo(conn, { t: 'yourTurn', seat: existing.seat });
           }
@@ -9216,6 +11312,21 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       return;
     }
     var st2 = f.app.state;
+    var base0 = S.baseSettings;
+    if (base0 && base0.spectate) {
+      var nViewers = 0;
+      for (var vk in S.clients) { if (S.clients[vk] && S.clients[vk].spectator) nViewers++; }
+      if (nViewers >= 16) { sendTo(conn, { t: 'denied', reason: '观战人数已满（最多 16 位观众）。' }); closeSoon(conn, 250); return; }
+      S.clients[cid] = { clientId: cid, name: name, seat: -1, spectator: true, conn: conn, lastSeenAt: Date.now() };
+      conn.__clientId = cid; conn.__seat = -1;
+      if (S.lobbyTimers[cid]) { clearTimeout(S.lobbyTimers[cid]); delete S.lobbyTimers[cid]; }
+      if (st2 && (st2.phase === 'playing' || st2.phase === 'over')) {
+        sendTo(conn, { t: 'start', state: spectatorSnapshot(), seat: -1, roomCode: S.roomCode, startId: newStartId(), ver: appVersion(), paused: pausedNow(), speed: speedNow(), pauseRev: S.pauseRev || 0 });
+        return;
+      }
+      broadcastLobby();
+      return;
+    }
     if (st2 && st2.phase === 'playing') {
       if (claimLateSeat(conn, cid, name)) return;
       sendTo(conn, { t: 'denied', reason: '对局已开始，且没有可接管的联机座位（好友座位已被占/已被淘汰或房间未预留给你）。' });
@@ -9235,7 +11346,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     if (seat < 0) { sendTo(conn, { t: 'denied', reason: '房间已满，没有空的联机座位。' }); closeSoon(conn, 250); return; }
     S.clients[cid] = { clientId: cid, name: name, seat: seat, conn: conn, lastSeenAt: Date.now() };
     conn.__clientId = cid; conn.__seat = seat;
-    if (base && base.seats[seat]) base.seats[seat].name = name;
+    if (base && base.seats[seat]) setSeatNick(base, seat, name);
     broadcastLobby();
   }
   // 房主处理客户端 sync：未知连接先补走 hello；大厅回大厅；对局则按客户端所处屏幕/回合/日志长度补发 start / state / yourTurn。
@@ -9258,6 +11369,21 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
         var payload = buildLobby();
         if (f.app.screen === 'lobby') renderLobby(payload, S.hostSeat);
         sendTo(conn, { t: 'lobby', lobby: payload, you: c.seat, roomCode: S.roomCode });
+      }
+      sendTo(conn, { t: 'pong' });
+      return;
+    }
+    if (c.spectator) {
+      var ackedV = !!(S.startAcks && S.startAcks[cid]);
+      var needStartV = ((msg.screen !== 'game') || (msg.seat !== -1) || (msg.phase !== st.phase)) && !ackedV;
+      var pauseMismatchV = (!!msg.paused !== pausedNow()) || (normSpeed(msg.speed) !== speedNow()) || ((msg.pauseRev || 0) !== (S.pauseRev || 0));
+      if (needStartV) sendTo(conn, { t: 'start', state: spectatorSnapshot(), seat: -1, roomCode: S.roomCode, startId: newStartId(), ver: appVersion(), paused: pausedNow(), speed: speedNow(), pauseRev: S.pauseRev || 0 });
+      else if (st.phase === 'playing') {
+        var logNv = st.log ? st.log.length : 0;
+        var seqMismatchV = (typeof msg.actionSeq === 'number' && msg.actionSeq >= 0) ? (msg.actionSeq !== (st.actionSeq || 0)) : (msg.logN !== logNv);
+        if (msg.cur !== st.currentSeat || seqMismatchV || pauseMismatchV) sendTo(conn, { t: 'state', state: spectatorSnapshot(), paused: pausedNow(), speed: speedNow(), pauseRev: S.pauseRev || 0 });
+      } else if (pauseMismatchV) {
+        sendTo(conn, { t: 'pause', paused: pausedNow(), speed: speedNow(), pauseRev: S.pauseRev || 0 });
       }
       sendTo(conn, { t: 'pong' });
       return;
@@ -9297,6 +11423,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     var f = F();
     if (msg.t === 'leave') { hostClientLeave(cid, true); return; }
     if (msg.t === 'startAck') { S.startAcks[cid] = true; return; }
+    if (c.spectator) {
+      if (msg.t === 'action' || msg.t === 'endTurn') sendTo(conn, { t: 'reject', reason: '观战者不能操作棋盘。', state: spectatorSnapshot() });
+      return;
+    }
     var st = f.app.state;
     if (msg.t === 'action') {
       if (!st || st.phase !== 'playing' || S.readySeat !== c.seat || st.currentSeat !== c.seat) {
@@ -9332,23 +11462,39 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
   }
   function buildLobby() {
     var base = S.baseSettings || { seats: [] };
+    var hist = base.mode === 'history';
     var seats = [];
     for (var i = 0; i < base.seats.length; i++) {
       var bs = base.seats[i];
       var c = (i === S.hostSeat) ? null : findClientBySeat(i);
       var isHost = i === S.hostSeat;
       var kind = bs.kind, level = bs.level || 'normal', name = bs.name, status = '', tagClass = '', empty = false;
-      if (isHost) { kind = 'human'; status = '房主'; tagClass = 'host'; }
+      if (isHost) {
+        kind = 'human'; status = '房主'; tagClass = 'host';
+        if (hist) name = bs.name + ' · ' + (bs.nickname || bs.ruler || '房主');
+      }
       else if (kind === 'human') {
         if (c) {
-          name = c.name;
+          name = hist ? (bs.name + ' · ' + c.name) : c.name;
           if (isOpen(c.conn)) { status = '已加入'; tagClass = 'ok'; }
           else { status = '重连中…'; tagClass = 'danger'; }
-        } else { status = '等待加入（空位由电脑托管）'; empty = true; }
+        } else {
+          if (hist) name = bs.name + ' · 等待好友';
+          status = '等待加入（空位由电脑托管）'; empty = true;
+        }
       } else { status = '电脑·' + (LEVEL_NAMES[level] || LEVEL_NAMES.normal); }
       seats.push({ index: i, kind: kind, level: level, levelName: LEVEL_NAMES[level] || LEVEL_NAMES.normal, name: name, status: status, tagClass: tagClass, empty: empty, isHost: isHost, color: COLORS[i] || '#8890a8' });
     }
-    return { roomCode: S.roomCode || '', hostSeat: S.hostSeat, seats: seats, ver: appVersion() };
+    var mapText = hist
+      ? ('历史还原 · ' + (base.scenarioTitle || '战国七雄') + (base.scenarioEra ? ' · ' + base.scenarioEra : '') + ' · ' + base.width + '×' + base.height)
+      : base.spectate ? ('联机观战 · 8 AI（普通） · ' + base.width + '×' + base.height)
+      : (base.shape === 'custom' ? '自定义地图' : (base.shape === 'irregular' ? '不规则地图' : (base.width + '×' + base.height)));
+    var viewers = [];
+    for (var vcid in S.clients) {
+      var vcl = S.clients[vcid];
+      if (vcl && vcl.spectator) viewers.push({ name: vcl.name, online: isOpen(vcl.conn) });
+    }
+    return { roomCode: S.roomCode || '', hostSeat: S.hostSeat, seats: seats, ver: appVersion(), mode: base.mode || 'normal', scenarioId: base.scenarioId || null, scenarioTitle: base.scenarioTitle || null, mapText: mapText, spectatorRoom: !!base.spectate, viewers: viewers };
   }
   function broadcastLobby() {
     if (S.role !== 'host') return;
@@ -9368,7 +11514,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     var isHost = S.role === 'host';
     var hostSeat = payload.seats && payload.seats[payload.hostSeat];
     var roleEl = $('lobby-role');
-    if (roleEl) roleEl.textContent = (isHost ? ('房主 · ' + (hostSeat ? hostSeat.name : '房主')) : ('客户端 · 座位 ' + ((mySeat || 0) + 1))) + ' · ' + verTag();
+    var roleLabel = payload.spectatorRoom
+      ? (isHost ? '房主 · 8 AI 观战房' : '客户端 · 观战')
+      : (isHost ? ('房主 · ' + (hostSeat ? hostSeat.name : '房主')) : ('客户端 · 座位 ' + ((mySeat || 0) + 1)));
+    if (!isHost && payload.mode === 'history' && payload.seats && payload.seats[mySeat || 0]) roleLabel = '客户端 · ' + payload.seats[mySeat || 0].name;
+    if (roleEl) roleEl.textContent = roleLabel + ' · ' + verTag();
     var leaveBtn = $('btn-lobby-leave');
     if (leaveBtn) leaveBtn.textContent = isHost ? '← 关闭房间' : '← 离开房间';
     var rows = payload.seats.map(function (s) {
@@ -9379,18 +11529,33 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
         '<span class="sp">座位 ' + (s.index + 1) + '</span></div>';
     }).join('');
     var base = f.app.settings || {};
-    var mapTxt = base.shape === 'custom' ? '自定义地图' : (base.shape === 'irregular' ? '不规则地图' : (base.width + '×' + base.height));
+    var mapTxt = payload.mapText || (base.shape === 'custom' ? '自定义地图' : (base.shape === 'irregular' ? '不规则地图' : (base.width + '×' + base.height)));
     var actions = isHost
-      ? '<div class="lobby-actions"><button class="pbtn primary" id="btn-lobby-start">开始游戏 →</button><button class="pbtn small" id="btn-lobby-copy">复制房间码</button></div>'
+      ? '<div class="lobby-actions"><button class="pbtn primary" id="btn-lobby-start">' + (payload.spectatorRoom ? '开始观战 →' : '开始游戏 →') + '</button><button class="pbtn small" id="btn-lobby-copy">复制房间码</button></div>'
       : '<div class="lobby-actions"><button class="pbtn small" id="btn-lobby-copy">复制房间码</button><button class="pbtn small" id="btn-lobby-resync">重新同步</button></div>';
-    var help = isHost
+    var help = payload.spectatorRoom
+      ? (isHost
+        ? '8 AI 观战房：8 名电脑（普通）在 15×15 地图自动对战。你只负责观看，不能操作棋盘；可以随时暂停/继续观战。好友在“联机模式 → 加入房间”输入 6 位房间码即可一起观战，开始后加入也会直接进入观战。'
+        : '8 AI 观战房：8 名电脑自动对战，你只观战、不能操作棋盘。等待房主开始；如果房主已经开始而你还停在这里，页面会自动重新同步进入观战（也可点“重新同步”）。')
+      : payload.mode === 'history'
+      ? (isHost
+        ? '历史还原模式（战国七雄 · 前260年）：七国固定开局，房主可以选任意一国。好友在“联机模式 → 加入房间”输入 6 位房间码即可加入（双方页面版本必须一致：' + verTag() + '）。空着的联机座位在开始时由电脑接管，好友之后仍可凭码接过该座位继续对局。'
+        : '历史还原模式（战国七雄 · 前260年）：七国开局固定，你的国家由加入顺序决定。等待房主开始；如果房主已经开始而你还停在这里，页面会自动重新同步进入对局（也可点“重新同步”）。')
+      : (isHost
       ? '好友在“联机模式 → 加入房间”输入 6 位房间码即可加入（双方页面版本必须一致：' + verTag() + '）。空着的人类座位在开始时自动由电脑·普通接管；好友之后加入仍可接过对应电脑座位继续对局。掉线玩家 20 秒内可重连，超时后由电脑托管。'
-      : '等待房主开始游戏… 如果房主已经开始而你还停在这里，页面会在约 2 秒内自动同步进入对局（也可点“重新同步”立即请求）。掉线后会自动重连；超时未回来时座位会由电脑托管。';
+      : '等待房主开始游戏… 如果房主已经开始而你还停在这里，页面会在约 2 秒内自动同步进入对局（也可点“重新同步”立即请求）。掉线后会自动重连；超时未回来时座位会由电脑托管。');
+    var viewersHtml = '';
+    if (payload.spectatorRoom) {
+      var vs = payload.viewers || [];
+      viewersHtml = '<div class="lobby-viewers">观众（' + vs.length + '）：' + (vs.length ? vs.map(function (v) { return esc(v.name) + (v.online ? '' : '（离线）'); }).join('、') : '暂无，等待好友加入') + '</div>';
+    }
     body.innerHTML = '<div class="online-card"><h3>房间 ' + esc(payload.roomCode) + '</h3>' +
       '<div class="lobby-room"><div><div class="lab">房间码</div><div class="lobby-code" id="lobby-code">' + esc(payload.roomCode) + '</div></div>' +
       '<div class="lobby-meta">地图：' + esc(mapTxt) + ' · ' + esc(String(payload.seats.length)) + ' 个座位<br>' +
-      (isHost ? '你是房主，选择好座位后点击“开始游戏”。' : '你是客户端，所有规则、随机、天灾与电脑行动都由房主运行。') + '<br>页面版本：' + esc(verTag()) + (payload.ver ? ('（房主 v' + esc(payload.ver) + '）') : '') + '</div></div>' +
-      '<div class="lobby-seats">' + rows + '</div>' + actions +
+      (payload.spectatorRoom
+        ? (isHost ? '你是房主，点击“开始观战”开始 8 名电脑的对战。' : '你是客户端，所有规则、随机、天灾与电脑行动都由房主运行。')
+        : (isHost ? '你是房主，选择好座位后点击“开始游戏”。' : '你是客户端，所有规则、随机、天灾与电脑行动都由房主运行。')) + '<br>页面版本：' + esc(verTag()) + (payload.ver ? ('（房主 v' + esc(payload.ver) + '）') : '') + '</div></div>' +
+      '<div class="lobby-seats">' + rows + '</div>' + viewersHtml + actions +
       '<div class="lobby-help">' + help + '</div></div>';
     var copyBtn = $('btn-lobby-copy');
     if (copyBtn) copyBtn.onclick = function () { copyText(payload.roomCode, '房间码已复制：' + payload.roomCode); };
@@ -9411,26 +11576,36 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       if (!c || !isOpen(c.conn)) delete S.clients[cid];
     }
     var base = S.baseSettings;
-    var seats = base.seats.map(function (s) { return { kind: s.kind, level: s.level || 'normal', name: s.name, boost: s.boost }; });
+    var hist = base.mode === 'history';
+    var seats = base.seats.map(function (s) {
+      if (!hist) return { kind: s.kind, level: s.level || 'normal', name: s.name, boost: s.boost };
+      return { kind: s.kind, level: s.level || 'normal', name: s.name, boost: 1, ruler: null };
+    });
     var occupied = {};
     occupied[S.hostSeat] = true;
+    if (hist) seats[S.hostSeat].ruler = base.seats[S.hostSeat].nickname || base.seats[S.hostSeat].ruler || '房主';
     for (var id in S.clients) {
       var cc = S.clients[id];
       if (cc && cc.seat != null && seats[cc.seat] && seats[cc.seat].kind === 'human') {
         occupied[cc.seat] = true;
-        seats[cc.seat].name = cc.name;
+        if (hist) seats[cc.seat].ruler = cc.name; else seats[cc.seat].name = cc.name;
       }
     }
     for (var i = 0; i < seats.length; i++) {
-      if (seats[i].kind === 'human' && !occupied[i]) { seats[i].kind = 'ai'; seats[i].level = 'normal'; }
+      if (seats[i].kind === 'human' && !occupied[i]) {
+        seats[i].kind = 'ai'; seats[i].level = 'normal';
+        if (hist) seats[i].ruler = null;
+      }
     }
-    var opts = {
-      width: base.width, height: base.height, shape: base.shape, cellCount: base.cellCount,
-      dispersion: base.dispersion, targetHuman: base.targetHuman, targetHumanStrength: base.targetHumanStrength,
-      customMap: base.customMap ? clone(base.customMap) : null, seats: seats
-    };
+    var opts = hist
+      ? { mode: 'history', scenarioId: base.scenarioId, hostSeat: S.hostSeat, seats: seats }
+      : {
+          width: base.width, height: base.height, shape: base.shape, cellCount: base.cellCount,
+          dispersion: base.dispersion, targetHuman: base.targetHuman, targetHumanStrength: base.targetHumanStrength,
+          customMap: base.customMap ? clone(base.customMap) : null, seats: seats
+        };
     try {
-      f.beginGame(opts, { role: 'host', seat: S.hostSeat, roomCode: S.roomCode, clientId: 'host' });
+      f.beginGame(opts, { role: 'host', seat: S.hostSeat, roomCode: S.roomCode, clientId: 'host', spectator: !!base.spectate });
     } catch (e) {
       f.toast('开始游戏失败：' + ((e && e.message) || '地图设置无效。'), true);
     }
@@ -9439,14 +11614,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     if (S.role !== 'host') return;
     clearTakeover(); clearStateTimer(); clearStartTimers(); S.readySeat = -1;
     var sid = newStartId();
-    S.startId = sid; S.startAcks = {};
-    var snap = snapshot();
-    if (!snap) return;
+    S.startId = sid; S.startAcks = {}; S.pauseRev = 0; S.lastPauseRev = 0;
+    var snapFull = snapshot();
+    if (!snapFull) return;
+    var snapSpec = spectatorSnapshot();
     for (var cid in S.clients) {
       var c = S.clients[cid];
       if (!c || !isOpen(c.conn)) continue;
       S.startAcks[cid] = false;
-      sendTo(c.conn, { t: 'start', state: snap, seat: c.seat, roomCode: S.roomCode, startId: sid, ver: appVersion() });
+      sendTo(c.conn, { t: 'start', state: c.spectator ? snapSpec : snapFull, seat: c.seat, roomCode: S.roomCode, startId: sid, ver: appVersion(), paused: pausedNow(), speed: speedNow(), pauseRev: S.pauseRev || 0 });
       // 若客户端没收到 start（短暂抖动/切后台），再补发两次；客户端按 startId 去重并回执。
       (function (cid2, conn, seat, ms) {
         var t = setTimeout(function () {
@@ -9456,7 +11632,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
           if (!st || st.phase !== 'playing') return;
           var cc = S.clients[cid2];
           if (!cc || cc.conn !== conn || !isOpen(conn)) return;
-          sendTo(conn, { t: 'start', state: snapshot(), seat: seat, roomCode: S.roomCode, startId: sid, ver: appVersion() });
+          sendTo(conn, { t: 'start', state: (cc && cc.spectator ? spectatorSnapshot() : snapshot()), seat: seat, roomCode: S.roomCode, startId: sid, ver: appVersion(), paused: pausedNow(), speed: speedNow(), pauseRev: S.pauseRev || 0 });
         }, ms);
         S.startTimers.push(t);
       })(cid, c.conn, c.seat, 1300);
@@ -9468,7 +11644,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
           if (!st || st.phase !== 'playing') return;
           var cc = S.clients[cid2];
           if (!cc || cc.conn !== conn || !isOpen(conn)) return;
-          sendTo(conn, { t: 'start', state: snapshot(), seat: seat, roomCode: S.roomCode, startId: sid, ver: appVersion() });
+          sendTo(conn, { t: 'start', state: snapshot(), seat: seat, roomCode: S.roomCode, startId: sid, ver: appVersion(), paused: pausedNow(), speed: speedNow(), pauseRev: S.pauseRev || 0 });
         }, ms);
         S.startTimers.push(t);
       })(cid, c.conn, c.seat, 3200);
@@ -9478,16 +11654,18 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     if (S.role !== 'host') return;
     var snap = snapshot();
     if (!snap) return;
+    var snapSpec = spectatorSnapshot();
     for (var cid in S.clients) {
       var c = S.clients[cid];
-      if (c && isOpen(c.conn)) sendTo(c.conn, { t: 'state', state: snap });
+      if (c && isOpen(c.conn)) sendTo(c.conn, { t: 'state', state: c.spectator ? snapSpec : snap, paused: pausedNow(), speed: speedNow(), pauseRev: S.pauseRev || 0 });
     }
   }
   function onHostState(force) {
     if (S.role !== 'host') return;
     if (force) { clearStateTimer(); sendStateNow(); return; }
     if (S.stateTimer) return;
-    S.stateTimer = setTimeout(function () { S.stateTimer = null; sendStateNow(); }, 70);
+    // 8 AI 观战房状态更新频繁，放宽广播节流，避免大快照排满公共中继导致暂停等控制消息延迟。
+    S.stateTimer = setTimeout(function () { S.stateTimer = null; sendStateNow(); }, isSpectatorRoom() ? 1500 : 70);
   }
   function onHostAfterTurn(res) {
     if (S.role !== 'host') return;
@@ -9519,6 +11697,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     if (!c) return;
     var f = F();
     var seat = c.seat; var name = c.name; var conn = c.conn;
+    if (c.spectator) {
+      delete S.clients[cid];
+      if (S.lobbyTimers[cid]) { clearTimeout(S.lobbyTimers[cid]); delete S.lobbyTimers[cid]; }
+      if (conn) closeSoon(conn, 80);
+      if (!f.app.state) broadcastLobby();
+      return;
+    }
     delete S.clients[cid];
     if (S.lobbyTimers[cid]) { clearTimeout(S.lobbyTimers[cid]); delete S.lobbyTimers[cid]; }
     if (conn) closeSoon(conn, 80);
@@ -9544,21 +11729,32 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     for (var cid in S.clients) { var c = S.clients[cid]; if (!c || !isOpen(c.conn)) armLobbyRelease(cid); }
     broadcastLobby();
   }
-  function hostCloseRoom() {
-    var f = F();
-    if (S.role !== 'host') { return; }
-    var peer = S.peer, conns = [];
-    for (var cid in S.clients) { var c = S.clients[cid]; if (c && c.conn) conns.push(c.conn); }
-    for (var i = 0; i < conns.length; i++) sendTo(conns[i], { t: 'closed' });
-    S.role = null; S.creating = false; S.peer = null; S.roomCode = null; S.hostPeerId = null; S.baseSettings = null;
-    S.clients = {}; S.readySeat = -1; clearTakeover(); clearStateTimer(); clearLobbyTimers(); clearSyncTimer(); clearHostHeartbeat(); S.lastLobby = null;
-    setTimeout(function () {
-      for (var j = 0; j < conns.length; j++) { try { conns[j].close(); } catch (e) {} }
-      if (peer) { try { peer.destroy(); } catch (e) {} }
-    }, 160);
-    f.app.online = null; f.app.state = null; f.app.gameOverShown = false; f.closeModal(true); f.exitToMenu();
-    f.toast('房间已关闭。');
-  }
+ function hostCloseRoom() {
+   var f = F();
+   if (S.role !== 'host') { return; }
+   var peer = S.peer, conns = [];
+   for (var cid in S.clients) { var c = S.clients[cid]; if (c && c.conn) conns.push(c.conn); }
+    function sendClosed() {
+      for (var i = 0; i < conns.length; i++) {
+        if (!isOpen(conns[i])) continue;
+        try { sendTo(conns[i], { t: 'closed' }); } catch (e) {}
+      }
+    }
+    // 高流量时公共中继可能有积压，单次 closed 容易在连接销毁前丢失；重发几次再收尾。
+    sendClosed();
+    var closedTimers = [];
+    var closedDelays = [500, 1100, 1700];
+    for (var d = 0; d < closedDelays.length; d++) closedTimers.push(setTimeout(sendClosed, closedDelays[d]));
+   S.role = null; S.creating = false; S.peer = null; S.roomCode = null; S.hostPeerId = null; S.baseSettings = null;
+   S.clients = {}; S.readySeat = -1; clearTakeover(); clearStateTimer(); clearLobbyTimers(); clearSyncTimer(); clearHostHeartbeat(); S.lastLobby = null;
+   setTimeout(function () {
+      for (var k = 0; k < closedTimers.length; k++) clearTimeout(closedTimers[k]);
+     for (var j = 0; j < conns.length; j++) { try { conns[j].close(); } catch (e) {} }
+     if (peer) { try { peer.destroy(); } catch (e) {} }
+    }, 2500);
+   f.app.online = null; f.app.state = null; f.app.gameOverShown = false; f.closeModal(true); f.exitToMenu();
+   f.toast('房间已关闭。');
+ }
 
   /* ================= 客户端 ================= */
   function resetClientSession() {
@@ -9721,6 +11917,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     }
     if (!S.joining && S.role !== 'client') return;
     var was = markClientAlive();
+    if (msg.t === 'pause') {
+      if (S.role === 'client') { var pf = F(); applyPauseMsg(pf, msg); pf.renderAll(); }
+      return;
+    }
     if (msg.t === 'lobby') {
       if (!msg.lobby || msg.lobby.ver !== appVersion()) {
         clientDenied(verMismatchMsg(msg.lobby && msg.lobby.ver ? msg.lobby.ver : ''));
@@ -9767,6 +11967,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     var seat = msg.seat;
     f.app.online = { role: 'client', seat: seat, roomCode: S.roomCode, clientId: S.clientId, connected: true, pending: false, active: false };
     f.applyOnlineSnapshot(msg.state);
+    S.lastPauseRev = 0;
+    applyPauseMsg(f, msg);
     if (msg.state && msg.state.phase === 'over') { f.app.busy = true; f.finishGame(); }
     else { f.app.busy = true; f.renderAll(); }
     sendTo(S.conn, { t: 'startAck', startId: msg.startId });
@@ -9775,8 +11977,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
   function clientReceiveState(msg) {
     var f = F(); var o = f.app.online;
     if (!o || o.role !== 'client' || !msg.state) return;
+    // 旧状态快照（AI 行动快照经中继排队晚到）不能把棋盘回退到更早的动作序号。
+    var curSeq = (f.app.state && typeof f.app.state.actionSeq === 'number') ? f.app.state.actionSeq : -1;
+    if (msg.state.phase === 'playing' && curSeq >= 0 && typeof msg.state.actionSeq === 'number' && msg.state.actionSeq < curSeq) {
+      applyPauseMsg(f, msg);
+      f.renderAll();
+      return;
+    }
     o.connected = true; o.pending = false;
     f.app.state = msg.state; f.app.selected = null;
+    applyPauseMsg(f, msg);
     if (msg.state.phase === 'over') {
       o.active = false; f.app.busy = true; f.renderAll(); f.finishGame(); return;
     }
@@ -9908,13 +12118,39 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
   }
 
   /* ================= 公共入口 ================= */
+  function onHostPause(paused) {
+    if (S.role !== 'host' || !isSpectatorRoom()) return;
+    S.pauseRev = (S.pauseRev || 0) + 1;
+    clearStateTimer();
+    for (var cid in S.clients) {
+      var c = S.clients[cid];
+      if (c && c.spectator && isOpen(c.conn)) sendTo(c.conn, { t: 'pause', paused: !!paused, speed: speedNow(), pauseRev: S.pauseRev });
+    }
+    // 暂停状态同时并入 state 广播；即使 pause 消息丢了，客户端也会在随后的状态同步中纠正显示。
+    sendStateNow();
+  }
+  function onHostSpeed(speed) {
+    if (S.role !== 'host' || !isSpectatorRoom()) return;
+    var f = F();
+    var sp = normSpeed(speed);
+    if (sp === speedNow()) return;
+    f.app.aiSpeed = sp;
+    S.pauseRev = (S.pauseRev || 0) + 1;
+    clearStateTimer();
+    for (var cid in S.clients) {
+      var c = S.clients[cid];
+      if (c && c.spectator && isOpen(c.conn)) sendTo(c.conn, { t: 'pause', paused: pausedNow(), speed: speedNow(), pauseRev: S.pauseRev });
+    }
+    sendStateNow();
+  }
   function onLobbyLeave() {
     if (S.role === 'host') {
       confirmBox('关闭房间？', '关闭后所有联机玩家都会断开并返回联机入口。', '关闭房间', hostCloseRoom);
     } else if (S.role === 'client') {
       var f = F();
       var inGame = !!(f.app.state && f.app.state.phase === 'playing');
-      confirmBox('离开房间？', inGame ? '对局中离开后，你的座位会立即交给电脑托管。' : '离开后可以输入房间码重新加入（如果还有空位）。', '离开房间', clientLeaveRoom);
+      var spec = !!(f.app.online && f.app.online.seat < 0);
+      confirmBox('离开房间？', spec ? '你正在观战，离开后可直接重新输入房间码加入观战。' : (inGame ? '对局中离开后，你的座位会立即交给电脑托管。' : '离开后可以输入房间码重新加入（如果还有空位）。'), '离开房间', clientLeaveRoom);
     }
   }
   function requestExit() {
@@ -9923,7 +12159,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     } else if (S.role === 'client') {
       var f = F();
       var inGame = !!(f.app.state && f.app.state.phase === 'playing');
-      confirmBox('离开房间？', inGame ? '对局中离开后，你的座位会立即交给电脑托管。' : '离开后可以输入房间码重新加入（如果还有空位）。', '离开房间', clientLeaveRoom);
+      var spec = !!(f.app.online && f.app.online.seat < 0);
+      confirmBox('离开房间？', spec ? '你正在观战，离开后可直接重新输入房间码加入观战。' : (inGame ? '对局中离开后，你的座位会立即交给电脑托管。' : '离开后可以输入房间码重新加入（如果还有空位）。'), '离开房间', clientLeaveRoom);
     } else {
       var ff = F(); ff.exitToMenu();
     }
@@ -9931,6 +12168,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
   function initUI() {
     var joinBtn = $('btn-online-join');
     if (joinBtn) joinBtn.onclick = function () { clientJoin(); };
+    var specBtn = $('btn-online-spectate');
+    if (specBtn) specBtn.onclick = function () { hostCreateSpectate(); };
     var codeEl = $('online-join-code'), nameEl = $('online-join-name');
     if (codeEl) codeEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); clientJoin(); } });
     if (nameEl) nameEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); clientJoin(); } });
@@ -9945,6 +12184,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
   window.GameOnline = {
     showOnlineEntry: showOnlineEntry,
     hostCreateFromSetup: hostCreateFromSetup,
+    hostCreateSpectate: hostCreateSpectate,
+    onHostPause: onHostPause,
+    onHostSpeed: onHostSpeed,
     onHostGameStart: onHostGameStart,
     onHostState: onHostState,
     onHostAfterTurn: onHostAfterTurn,
