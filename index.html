@@ -523,7 +523,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
         <button class="pbtn big" id="btn-manual-menu">游戏说明书</button>
       </div>
       <div class="menu-tiles" aria-hidden="true"><i style="background:#4c86e0"></i><i style="background:#e05d55"></i><i style="background:#58b06a"></i><i style="background:#d9ab3f"></i><i style="background:#9b6fe0"></i><i style="background:#3fb8b0"></i><i style="background:#e08a3c"></i><i style="background:#d966a6"></i><i style="background:#555f78"></i></div>
-<div class="menu-foot">全程公开 · 单文件离线 · 约 20–30 分钟一局 · v1.21.0</div>
+<div class="menu-foot">全程公开 · 单文件离线 · 约 20–30 分钟一局 · v1.22.0</div>
     </div>
   </section>
 
@@ -557,7 +557,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
     <div class="online-body">
       <div class="online-card">
         <h3>创建房间（房主）</h3>
-        <p>先进入联机设置，选好地图与其余座位；创建后得到一个 6 位房间码，把它告诉朋友。你占第一个“人类”座位并负责运行游戏。</p>
+        <p>先进入联机设置，选好地图与其余座位；创建后得到一个 6 位房间码，把它告诉朋友。你占第一个“人类”座位并负责运行游戏；联机房间至少再留 1 个“人类”座位给好友。</p>
         <button class="pbtn big primary" id="btn-online-host">创建房间 →</button>
       </div>
       <div class="online-card">
@@ -573,9 +573,10 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
         联机补充说明：<br>
         1. 双方设备都需能访问互联网（公共 PeerJS Cloud 信令 + 公共 STUN/中继），不需要安装软件或自建服务器；公共信令不可用时无法配对。<br>
         2. 对局状态、先手、天灾与 AI 行动全部在房主浏览器内生成，客户端只发送“操作意图”并显示房主同步来的公开状态；房主和客户端都看得到同一份公开信息。<br>
-        3. 大厅里可查看座位：房主、已加入、等待加入、空位（开局后自动交给普通电脑）。昵称由加入者自己填写。<br>
-        4. 对局中网络中断会自动重连（约每 2 秒一次）；轮到你时若 20 秒仍未连回，房主会把你的座位交给电脑托管。刷新或关闭页面无法保留原座位；房主关闭房间或离开会结束整间房间。<br>
-        5. 手机浏览器也可以玩；请保持页面在前台并确保网络稳定。
+        3. 大厅里可查看座位：房主、已加入、等待加入、空位（开局后自动交给普通电脑）。昵称由加入者自己填写。联机房间至少要有房主和 1 位好友共 2 个联机座位。<br>
+        4. 房主先点“开始游戏”后，空着的好友座位会先由电脑·普通托管；好友随后输入房间码加入时，会直接接过这个电脑座位、从当前盘面继续对局（不会重置也不进大厅）。如果轮到该座位行动，接手后立即可以操作。好友座位都已有人、已被淘汰或本局已结束时无法再加入。<br>
+        5. 对局中网络中断会自动重连（约每 2 秒一次）；轮到你时若 20 秒仍未连回，房主会把你的座位交给电脑托管。刷新或关闭页面无法保留原座位；房主关闭房间或离开会结束整间房间。<br>
+        6. 手机浏览器也可以玩；请保持页面在前台并确保网络稳定。
       </div>
     </div>
   </section>
@@ -724,11 +725,11 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
 <div class="overlay" id="modal-root"><div class="overlay-box" id="modal-box"></div></div>
 <div class="overlay" id="manual-overlay">
   <div class="overlay-box manual-box">
-<div class="manual-head"><h2>纸上谈兵 · 说明书</h2><span class="tiny">v1.21.0 · 单文件离线 / 可联机版</span><button class="pbtn small" id="btn-manual-close">关闭</button></div>
+<div class="manual-head"><h2>纸上谈兵 · 说明书</h2><span class="tiny">v1.22.0 · 单文件离线 / 可联机版</span><button class="pbtn small" id="btn-manual-close">关闭</button></div>
     <div class="manual-toc">
       <a href="#m-goal">目标</a><a href="#m-start">开局</a><a href="#m-editor">编辑器</a><a href="#m-turn">回合</a><a href="#m-troops">调兵</a><a href="#m-combat">攻击</a><a href="#m-annex">占领</a><a href="#m-isolate">孤立</a><a href="#m-res">资源</a><a href="#m-build">建筑</a><a href="#m-upgrade">升级</a><a href="#m-relocate">迁都</a><a href="#m-death">淘汰</a><a href="#m-control">操作</a><a href="#m-ai">难度</a><a href="#m-diplo">外交</a><a href="#m-disaster">天灾</a><a href="#m-design">自定规则</a><a href="#m-online">联机</a><a href="#m-faq">问答</a>
     </div>
-    <div class="manual-note">这是一款 2–8 人、全程公开的回合制领土战。支持<b>同机模式</b>（共用一块屏幕轮流操作）与<b>联机模式</b>（各自设备通过浏览器 WebRTC 点对点连接，房主端运行规则与随机并同步客户端）；没有隐藏手牌、迷雾或随机战斗。每局约 20–30 分钟（地图、难度与打法会改变时长）。<b>v1.21.0</b>：新增同机 / 联机模式选择。点击“开始游戏”后先选模式；同机模式保留原有全部设置与玩法；联机模式为房主创建 6 位房间码、好友输入房间码加入的大厅制。对局状态、先手、天灾与 AI 行动全部在房主浏览器内生成，客户端只发送操作意图；房主和客户端看到同一份公开信息。支持 2–8 人，空闲的人类座位开局自动交给普通电脑，玩家掉线可自动重连，轮到其行动 20 秒未回则由电脑托管。离线同机模式不发起网络请求；联机模式需要双方联网并使用公共 PeerJS Cloud 信令（内联 PeerJS 1.5.4，无额外文件）。详见第 18 节。<b>v1.20.0</b>：根据用户七点反馈综合调整 AI（随机只做小幅扰动，不再用大随机改变行动）——① <b>斩首更主动</b>：普通/困难/地狱都会评估可投送范围内最薄弱的敌首都，沿最短路线先合并/占格/打穿阻挡，再攻占首都（下称“偷家”）；② <b>占格再建</b>：金银富余但己方无空建筑格时，先占一格相邻安全无主空地，下一步立刻在其上建造；③ <b>腾格再开发</b>：后方冗余矿场/农田（金银或粮食收入明显过剩）、兵营不足时，每回合最多拆一格腾出位置建兵营，不拆本回合新建或刚拆过的格；④ <b>不再错误回防/迁都</b>：只有对手当前确实能拿下首都时才计为压力，只有首都危急且迁都不会更差时才迁都，并禁止把首都/后方兵力抽到会被偷袭的程度；⑤ <b>随机收敛</b>：普通不再随机跳过进攻或均匀乱选建筑，各难度行动噪声降到 0.05–0.15，只用来打破相近评分；风格权重与初始外交/仇恨仍随机。仅行为修正；小样本 1v1 对照未能证明强度提升，AI 仍非不可战胜。<b>v1.19.0</b>：根据用户反馈与手工第 4 局复盘继续修补 AI 与小屏画面——①<b>存粮爆发</b>：普通/困难/地狱若判定“3 格内可投入兵力已略高于敌首都守军（≥105%）、但当前粮草还差 1–2 点、下一回合收入就能凑齐攻击与占领所需”，本回合只做不耗粮的建造或直接结束回合，把粮草留到下一回合集中爆发；②<b>斩首</b>：终结搜索下放到普通（粮草≥2 即可用），困难/地狱保留更长时限；③<b>碉堡</b>：AI 只拆“距敌 4 格以上、无守军、不是桥接格、不与己方首都相邻”的闲置空碉堡，不再拆前线或有守军的关键碉堡；④<b>选目标</b>：攻击评分与规划器候选加入“交换比、余兵是否充裕、对手强弱”动态权重，对更强且只能惨胜的目标降权、对弱敌加权，减少无意义死磕；⑤<b>兵营</b>：建造/升级权重随粮食收入、已有兵营数、兵力是否落后与前线位置动态变化，缺兵营或兵源落后时优先补营；⑥<b>小屏画面</b>：棋盘画布按设备像素比（最高 3×）渲染，再以 CSS 缩回逻辑尺寸，手机高分屏数字与图标不再发糊；小格数字字号下限从 5px 提到 8–10px 并加大常规数字比例。<b>v1.18.0</b>：根据纯手工第 3 局（我方落败）复盘修补 AI——困难/地狱在每次行动前先做一次“终结搜索”：若粮草足够（至少 3），会在克隆盘面上验证一整条同回合斩首链，包括先调兵合并到首都邻格、或先攻击/占领首都相邻的阻挡格，再攻击并占领首都；每一步都用实际规则验证，只读公开信息、不改动真实盘面、不消耗随机数；找不到可行链时不改变原决策。小样本 1v1 对照 20 局新地狱对 v1.17 地狱 11 胜（55%），0 错误 0 僵局；AI 仍非不可战胜，强度需更多对局验证。<b>v1.17.0</b>：根据纯手工第 2 局（我方险胜）复盘继续修补 AI——困难/地狱在预测己方首都危险时，不再只看首都相邻格，而会推演对手下回合凭生产后的粮草与兵力，经过多步移动/合并后能否拿下首都（含借空格、0 兵格与 0 兵敌格转进）；一旦判定首都被下回合奔袭锁定，会在整回合规划前优先执行紧急回防/迁都（能立刻反杀敌首都时仍优先斩首），并在找不到绝对安全去处时退而求其次迁都拖延；同时禁止从首都调兵后把守军抽到低于对手下回合奔袭所需。小样本 1v1 对照 16 局 8 胜（50%），0 错误 0 僵局；AI 仍非不可战胜，强度需更多对局验证。<b>v1.16.0</b>：AI 行为改为<b>需求驱动</b>——先判断自己缺什么：粮食收入低（每回合不足 3）且金银够时优先建田/矿，金银收入低（不足 40）且够钱时优先建矿，还没有兵营且有粮余时补兵营；粮草见底（≤1，打不起“攻击 1 粮＋占领 1 粮”）时优先向离敌至少 2 格的安全无主空地扩张，而不是把最后一粮砸进占不下来的正面消耗；普通难度也要求攻击至少留 2 粮。斩首、解围、守家与保护受威胁建筑仍优先于发育。困难/地狱的规划器建造候选同样先判断该格下回合会不会被夺走；小样本对照中 0 错误 0 僵局，强度仍需更多对局验证。<b>v1.15.0</b>：根据纯手工第 1 局与地狱 AI 的实战复盘修补 AI——困难/地狱的回合规划引擎此前在生成进攻候选时完全跳过带无主守军的无主设施（战斗页与说明书写明可打，旧版单步启发式也会打，但规划器不会），现在普通/困难/地狱都会在能直接打穿、留有余兵且备足 2 粮时评估攻取 Lv.2/Lv.3 无主农田、兵营与矿场并跟进占领；简单 AI 保持原样。小样本基准：新地狱对旧地狱 1v1 7/12（58.3%），4 人混战 5/12（41.7%），0 错误 0 僵局。<b>v1.14.2</b>：根据与地狱 AI 的十局 1v1 实战复盘（AI 4 胜 / 6 负）继续修补 AI——整回合计划与追加规划共享“本回合已建格”记录，同一回合不再出现先建后拆或先拆再原地重建的自我损耗；地狱的回合规划预算提高到约 600ms / 3000 次模拟、6 个替代首步、12 个战术首步、比较 5 条应手计划、应手推演 12 步；在新 1v1 基准中对旧版地狱胜率 70.0%。<b>v1.14.1</b>：根据与地狱 AI 的五局 1v1 实战复盘继续修补 AI——整回合计划用尽后会依据实时盘面追加规划，不再拿着金银提前结束回合；经济建筑不再一律躲在距敌三格之外，只要对手下回合确实拿不下，隔一格或贴脸有守军都允许建；同一回合不会刚建好又拆掉。<b>v1.13</b>：根据一场与地狱 AI 的 1v1 实战复盘强化 AI——困难/地狱攻击非首都碉堡前会评估交换比，打穿后若剩不下足够余兵就不强攻；从己方非首都建筑调兵或经建筑执行占领时至少留 1 兵，避免建筑被 1 粮占领链白吃；保留 0 兵格连续占领链、碉堡前置、集火与拆除等强项。<b>v1.12</b>：优化小屏布局——窄屏时信息栏自动移到棋盘下方，不再挤占/遮挡棋盘，格子上的兵力数字、座位字母与建筑图标会随格子大小一起缩放；自定义地图可用“首都标记”手动指定最多 8 个固定首都；取消“AI 针对强度”滑条，勾选“AI 针对玩家”后固定按 <b>75%</b> 强度生效。<b>v1.11</b>：玩家数量可在设置中选择 <b>2–8 人</b>（蓝、红、绿、黄、紫、青、橙、粉 8 种座位颜色），游戏更名为《纸上谈兵》；困难与地狱 AI 在原有决策没有可选动作时，会用<b>有限深度搜索</b>比较后续攻防（只读公开信息、不改动真实盘面、不消耗随机数、不越过规则）。v1.10：新增<b>地图编辑器</b>（手动绘制任意 5–15 格宽高、至少 20 格且四邻接连通的地图）；<b>观战暂停</b>（AI 回合顶栏出现“暂停观战”，暂停时不弹遮罩、棋盘保持可见）；<b>天灾画面特效</b>（命中格高亮、准星、标签与洪水范围框，天灾信息改为顶部横条）；<b>AI 针对玩家</b>（全局开关；v1.12 起强度固定为 75%，不再提供滑条）。v1.9.2：AI 建造前会先推演对手下回合能否拿下该格，拿得下的格不建；经济建筑不放在前线，兵营不贴脸，碉堡也必须有人守；已有的受威胁建筑会优先补兵保护。v1.9.1：不规则地图改为每局随机尺寸、位置与留白，不再强制贴边（可能贴着边缘，也可能悬在地图中部），形状与连通性仍保证。v1.9：AI 专项强化——会预测对手下回合的生产与可调动兵力，首都危急时优先回防或迁都，会绕后、偷家、寻找薄弱突破口，并在正面打不过时保存实力。v1.8.1：不规则地图可调<b>离散度 0%–100%</b>；<b>地形机制已移除</b>（调遣/攻击/占领各 1 粮、建造按原价）；新增<b>迁都</b>（70 金银，每名玩家每局仅 1 次）与<b>碉堡</b>（防守 1 兵换 2 兵，不可升级）；无主设施按等级可能带<b>无主守军</b>；<b>孤立崩塌</b>继续生效；每回合最多选择<b>一个格子</b>升级、同格不限次数；外交仍为<b>电脑专属</b>；首都随机分散，不再固定四角。<b> v1.14</b>：困难与地狱改为<b>回合级规划</b>——在克隆盘面试走整回合的多种首步方案，并模拟对手下一回合的生产与应手，比较后选择全局得分最高的计划；地狱拥有更深的模拟预算，不只是单步贪心。</div>
+    <div class="manual-note">这是一款 2–8 人、全程公开的回合制领土战。支持<b>同机模式</b>（共用一块屏幕轮流操作）与<b>联机模式</b>（各自设备通过浏览器 WebRTC 点对点连接，房主端运行规则与随机并同步客户端）；没有隐藏手牌、迷雾或随机战斗。每局约 20–30 分钟（地图、难度与打法会改变时长）。<b>v1.22.0</b>：修复联机加入——联机房间至少保留 2 个联机座位（房主 + 至少 1 位好友）；房主先开局后，空着的好友座位先由电脑·普通托管，好友随后用房间码加入会直接接过该电脑座位、从当前盘面继续；房主开局时会给每个在线客户端自动确认并重发初始化消息，避免短暂丢包导致进不了对局。<b>v1.21.0</b>：新增同机 / 联机模式选择。点击“开始游戏”后先选模式；同机模式保留原有全部设置与玩法；联机模式为房主创建 6 位房间码、好友输入房间码加入的大厅制。对局状态、先手、天灾与 AI 行动全部在房主浏览器内生成，客户端只发送操作意图；房主和客户端看到同一份公开信息。支持 2–8 人，空闲的人类座位开局自动交给普通电脑，玩家掉线可自动重连，轮到其行动 20 秒未回则由电脑托管。离线同机模式不发起网络请求；联机模式需要双方联网并使用公共 PeerJS Cloud 信令（内联 PeerJS 1.5.4，无额外文件）。详见第 18 节。<b>v1.20.0</b>：根据用户七点反馈综合调整 AI（随机只做小幅扰动，不再用大随机改变行动）——① <b>斩首更主动</b>：普通/困难/地狱都会评估可投送范围内最薄弱的敌首都，沿最短路线先合并/占格/打穿阻挡，再攻占首都（下称“偷家”）；② <b>占格再建</b>：金银富余但己方无空建筑格时，先占一格相邻安全无主空地，下一步立刻在其上建造；③ <b>腾格再开发</b>：后方冗余矿场/农田（金银或粮食收入明显过剩）、兵营不足时，每回合最多拆一格腾出位置建兵营，不拆本回合新建或刚拆过的格；④ <b>不再错误回防/迁都</b>：只有对手当前确实能拿下首都时才计为压力，只有首都危急且迁都不会更差时才迁都，并禁止把首都/后方兵力抽到会被偷袭的程度；⑤ <b>随机收敛</b>：普通不再随机跳过进攻或均匀乱选建筑，各难度行动噪声降到 0.05–0.15，只用来打破相近评分；风格权重与初始外交/仇恨仍随机。仅行为修正；小样本 1v1 对照未能证明强度提升，AI 仍非不可战胜。<b>v1.19.0</b>：根据用户反馈与手工第 4 局复盘继续修补 AI 与小屏画面——①<b>存粮爆发</b>：普通/困难/地狱若判定“3 格内可投入兵力已略高于敌首都守军（≥105%）、但当前粮草还差 1–2 点、下一回合收入就能凑齐攻击与占领所需”，本回合只做不耗粮的建造或直接结束回合，把粮草留到下一回合集中爆发；②<b>斩首</b>：终结搜索下放到普通（粮草≥2 即可用），困难/地狱保留更长时限；③<b>碉堡</b>：AI 只拆“距敌 4 格以上、无守军、不是桥接格、不与己方首都相邻”的闲置空碉堡，不再拆前线或有守军的关键碉堡；④<b>选目标</b>：攻击评分与规划器候选加入“交换比、余兵是否充裕、对手强弱”动态权重，对更强且只能惨胜的目标降权、对弱敌加权，减少无意义死磕；⑤<b>兵营</b>：建造/升级权重随粮食收入、已有兵营数、兵力是否落后与前线位置动态变化，缺兵营或兵源落后时优先补营；⑥<b>小屏画面</b>：棋盘画布按设备像素比（最高 3×）渲染，再以 CSS 缩回逻辑尺寸，手机高分屏数字与图标不再发糊；小格数字字号下限从 5px 提到 8–10px 并加大常规数字比例。<b>v1.18.0</b>：根据纯手工第 3 局（我方落败）复盘修补 AI——困难/地狱在每次行动前先做一次“终结搜索”：若粮草足够（至少 3），会在克隆盘面上验证一整条同回合斩首链，包括先调兵合并到首都邻格、或先攻击/占领首都相邻的阻挡格，再攻击并占领首都；每一步都用实际规则验证，只读公开信息、不改动真实盘面、不消耗随机数；找不到可行链时不改变原决策。小样本 1v1 对照 20 局新地狱对 v1.17 地狱 11 胜（55%），0 错误 0 僵局；AI 仍非不可战胜，强度需更多对局验证。<b>v1.17.0</b>：根据纯手工第 2 局（我方险胜）复盘继续修补 AI——困难/地狱在预测己方首都危险时，不再只看首都相邻格，而会推演对手下回合凭生产后的粮草与兵力，经过多步移动/合并后能否拿下首都（含借空格、0 兵格与 0 兵敌格转进）；一旦判定首都被下回合奔袭锁定，会在整回合规划前优先执行紧急回防/迁都（能立刻反杀敌首都时仍优先斩首），并在找不到绝对安全去处时退而求其次迁都拖延；同时禁止从首都调兵后把守军抽到低于对手下回合奔袭所需。小样本 1v1 对照 16 局 8 胜（50%），0 错误 0 僵局；AI 仍非不可战胜，强度需更多对局验证。<b>v1.16.0</b>：AI 行为改为<b>需求驱动</b>——先判断自己缺什么：粮食收入低（每回合不足 3）且金银够时优先建田/矿，金银收入低（不足 40）且够钱时优先建矿，还没有兵营且有粮余时补兵营；粮草见底（≤1，打不起“攻击 1 粮＋占领 1 粮”）时优先向离敌至少 2 格的安全无主空地扩张，而不是把最后一粮砸进占不下来的正面消耗；普通难度也要求攻击至少留 2 粮。斩首、解围、守家与保护受威胁建筑仍优先于发育。困难/地狱的规划器建造候选同样先判断该格下回合会不会被夺走；小样本对照中 0 错误 0 僵局，强度仍需更多对局验证。<b>v1.15.0</b>：根据纯手工第 1 局与地狱 AI 的实战复盘修补 AI——困难/地狱的回合规划引擎此前在生成进攻候选时完全跳过带无主守军的无主设施（战斗页与说明书写明可打，旧版单步启发式也会打，但规划器不会），现在普通/困难/地狱都会在能直接打穿、留有余兵且备足 2 粮时评估攻取 Lv.2/Lv.3 无主农田、兵营与矿场并跟进占领；简单 AI 保持原样。小样本基准：新地狱对旧地狱 1v1 7/12（58.3%），4 人混战 5/12（41.7%），0 错误 0 僵局。<b>v1.14.2</b>：根据与地狱 AI 的十局 1v1 实战复盘（AI 4 胜 / 6 负）继续修补 AI——整回合计划与追加规划共享“本回合已建格”记录，同一回合不再出现先建后拆或先拆再原地重建的自我损耗；地狱的回合规划预算提高到约 600ms / 3000 次模拟、6 个替代首步、12 个战术首步、比较 5 条应手计划、应手推演 12 步；在新 1v1 基准中对旧版地狱胜率 70.0%。<b>v1.14.1</b>：根据与地狱 AI 的五局 1v1 实战复盘继续修补 AI——整回合计划用尽后会依据实时盘面追加规划，不再拿着金银提前结束回合；经济建筑不再一律躲在距敌三格之外，只要对手下回合确实拿不下，隔一格或贴脸有守军都允许建；同一回合不会刚建好又拆掉。<b>v1.13</b>：根据一场与地狱 AI 的 1v1 实战复盘强化 AI——困难/地狱攻击非首都碉堡前会评估交换比，打穿后若剩不下足够余兵就不强攻；从己方非首都建筑调兵或经建筑执行占领时至少留 1 兵，避免建筑被 1 粮占领链白吃；保留 0 兵格连续占领链、碉堡前置、集火与拆除等强项。<b>v1.12</b>：优化小屏布局——窄屏时信息栏自动移到棋盘下方，不再挤占/遮挡棋盘，格子上的兵力数字、座位字母与建筑图标会随格子大小一起缩放；自定义地图可用“首都标记”手动指定最多 8 个固定首都；取消“AI 针对强度”滑条，勾选“AI 针对玩家”后固定按 <b>75%</b> 强度生效。<b>v1.11</b>：玩家数量可在设置中选择 <b>2–8 人</b>（蓝、红、绿、黄、紫、青、橙、粉 8 种座位颜色），游戏更名为《纸上谈兵》；困难与地狱 AI 在原有决策没有可选动作时，会用<b>有限深度搜索</b>比较后续攻防（只读公开信息、不改动真实盘面、不消耗随机数、不越过规则）。v1.10：新增<b>地图编辑器</b>（手动绘制任意 5–15 格宽高、至少 20 格且四邻接连通的地图）；<b>观战暂停</b>（AI 回合顶栏出现“暂停观战”，暂停时不弹遮罩、棋盘保持可见）；<b>天灾画面特效</b>（命中格高亮、准星、标签与洪水范围框，天灾信息改为顶部横条）；<b>AI 针对玩家</b>（全局开关；v1.12 起强度固定为 75%，不再提供滑条）。v1.9.2：AI 建造前会先推演对手下回合能否拿下该格，拿得下的格不建；经济建筑不放在前线，兵营不贴脸，碉堡也必须有人守；已有的受威胁建筑会优先补兵保护。v1.9.1：不规则地图改为每局随机尺寸、位置与留白，不再强制贴边（可能贴着边缘，也可能悬在地图中部），形状与连通性仍保证。v1.9：AI 专项强化——会预测对手下回合的生产与可调动兵力，首都危急时优先回防或迁都，会绕后、偷家、寻找薄弱突破口，并在正面打不过时保存实力。v1.8.1：不规则地图可调<b>离散度 0%–100%</b>；<b>地形机制已移除</b>（调遣/攻击/占领各 1 粮、建造按原价）；新增<b>迁都</b>（70 金银，每名玩家每局仅 1 次）与<b>碉堡</b>（防守 1 兵换 2 兵，不可升级）；无主设施按等级可能带<b>无主守军</b>；<b>孤立崩塌</b>继续生效；每回合最多选择<b>一个格子</b>升级、同格不限次数；外交仍为<b>电脑专属</b>；首都随机分散，不再固定四角。<b> v1.14</b>：困难与地狱改为<b>回合级规划</b>——在克隆盘面试走整回合的多种首步方案，并模拟对手下一回合的生产与应手，比较后选择全局得分最高的计划；地狱拥有更深的模拟预算，不只是单步贪心。</div>
 
     <h3 id="m-goal">1. 目标与胜负</h3>
     <p>每位玩家开局只有一座<b>首都</b>和 30 点兵力。目标是<b>占领其他所有玩家的首都</b>。</p>
@@ -977,13 +978,13 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
     <h3 id="m-online">18. 联机模式（WebRTC 点对点 + 公共信令）</h3>
     <p>“开始游戏”之后先选择<b>同机模式</b>或<b>联机模式</b>。同机模式与旧版完全一致；以下只说明联机模式。</p>
     <ul>
-      <li><b>创建房间</b>：房主点“联机模式 → 创建房间”，进入“联机设置（房主）”。地图大小、形状、离散度、自定义地图/编辑器、开局物资、AI 难度与座位类型都按同机设置来选。房主自动占<b>第一个人类座位</b>；其他“人类”座位是留给好友的联机座位，房主也可把任意座位设为电脑。至少要保留 1 个人类座位（房主）。点“创建房间并进入大厅”后得到一个 <b>6 位房间码</b>（如 A7K2QF）。</li>
-      <li><b>加入房间</b>：其他玩家在同一 HTML 页面选“联机模式 → 加入房间”，输入房间码与昵称（最多 8 字）即可加入大厅。每名加入者占据一个尚未被占用的联机人类座位。大厅显示每个座位的状态：房主、已加入、等待加入、空位（开局后交给电脑·普通）、电脑难度。</li>
-      <li><b>开始游戏</b>：房主在大厅点“开始游戏”。开始前仍空着的人类座位自动变成“电脑·普通”；所有玩家使用各自的昵称、颜色、开局物资倍率与规则。先手由房主端随机决定。</li>
+      <li><b>创建房间</b>：房主点“联机模式 → 创建房间”，进入“联机设置（房主）”。地图大小、形状、离散度、自定义地图/编辑器、开局物资、AI 难度与座位类型都按同机设置来选。房主自动占<b>第一个人类座位</b>；其他“人类”座位是留给好友的联机座位。联机房间<b>至少要有 2 个人类座位</b>（房主 + 至少 1 位好友）；只和电脑玩请用同机模式。其余非人类座位设为电脑。点“创建房间并进入大厅”后得到一个 <b>6 位房间码</b>（如 A7K2QF）。</li>
+      <li><b>加入房间</b>：其他玩家在同一 HTML 页面选“联机模式 → 加入房间”，输入房间码与昵称（最多 8 字）即可加入大厅。每名加入者占据一个尚未被占用的联机人类座位。大厅显示每个座位的状态：房主、已加入、等待加入、空位（开局后交给电脑·普通）、电脑难度。<b>如果房主已经开始了对局</b>，输入房间码加入的好友会直接接过一个当前由电脑·普通托管、原本预留给好友的座位，从当前盘面继续（不重置对局，也不经过大厅）；若该座位此时正轮到行动，接手后立即可以操作。所有预留好友座位都已有人、已被淘汰或本局已结束时无法再加入。</li>
+      <li><b>开始游戏</b>：房主在大厅点“开始游戏”。开始前仍空着的人类座位自动变成“电脑·普通”；这些空位仍然留给好友，开局后加入的好友可以接过它们（见“加入房间”）。所有玩家使用各自的昵称、颜色、开局物资倍率与规则。先手由房主端随机决定。开局初始化消息由房主自动确认并在客户端未确认时重发，客户端按消息编号去重，不会因重发重置对局。</li>
       <li><b>谁运行游戏</b>：整局规则结算、随机数（先手、地图、无主设施/守军、天灾、AI 风格与外交判定）、电脑行动全部只在<b>房主浏览器</b>内运行；客户端只把操作意图发给房主，由房主用同一套规则校验、应用，再把最新公开状态和天灾结果同步回来。房主与客户端看到同一份公开盘面。</li>
       <li><b>操作方式</b>：与同机模式相同（点格子、右侧操作、弹窗预览确认）。轮到客户端时显示“你的回合”；等待房主确认操作期间显示“等待房主确认…”；其他玩家或电脑行动时显示“等待 X 行动中…”或观战状态。联机模式不显示“暂停观战”。</li>
       <li><b>网络与公共信令</b>：联机使用浏览器内置 WebRTC DataChannel 直接传输对局数据（房主与每个客户端星型连接）；配对依赖免费的公共 PeerJS Cloud 信令服务器和公共 STUN/中继；页面已内联 PeerJS 1.5.4，无外部脚本文件。<b>联机需要联网</b>；公共信令不可用或双方网络都严格限制 NAT/中继时可能无法连接。离线同机模式不加载网络、不发起请求。</li>
-      <li><b>掉线与托管</b>：客户端网络中断后约每 1.8 秒自动重连（最多 8 次）；房主保留其座位约 20 秒（从轮到该座位行动开始计时），重连成功则恢复；超过 20 秒仍未回来，房主把该座位改为“电脑·普通”托管并继续。刷新或关闭页面会丢失客户端身份，无法自动回到原座位（可由房主开下一局）。主动点“离开房间”的客户端，其座位立即由电脑接管。大厅中断线的玩家约 15 秒后释放座位。房主关闭房间或离开会使整间房间断开，客户端回到联机入口。</li>
+      <li><b>掉线与托管</b>：客户端网络中断后约每 1.8 秒自动重连（最多 8 次）；房主保留其座位约 20 秒（从轮到该座位行动开始计时），重连成功则恢复；超过 20 秒仍未回来，房主把该座位改为“电脑·普通”托管并继续。刷新或关闭页面会丢失客户端身份，无法自动回到原座位；如果该座位是因掉线/超时被电脑托管的预留好友座位，刷新后的好友可用同一房间码重新加入并接过它（若已被淘汰或对局已结束则不能）。主动点“离开房间”的客户端，其座位立即由电脑接管。大厅中断线的玩家约 15 秒后释放座位。房主关闭房间或离开会使整间房间断开，客户端回到联机入口。</li>
       <li><b>结算与下一局</b>：房主结算界面可选“再来一局”（沿用联机设置，在线玩家保留座位）、“返回联机大厅”（保留房间与已连接玩家）或“关闭房间”。客户端结算界面只有“离开房间”并提示等待房主；房主开始下一局或返回大厅时客户端自动切换。每局所有客户端看到同一份结算表。</li>
       <li><b>与离线规则一致</b>：联机不改变任何战斗、经济、建筑、升级、迁都、孤立崩塌、无主守军、天灾或 AI 规则；仍为全程公开信息。联机不需要存档。</li>
     </ul>
@@ -999,7 +1000,7 @@ var GameCore = (function () {
   'use strict';
 
   var CONFIG = {
-  version: '1.21.0',
+  version: '1.22.0',
     minPlayers: 2,
     maxPlayers: 8,
     sizes: [7, 9, 11],
@@ -5499,6 +5500,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     app.settings.dispersion = dispN;
     var nPlayers = clamp(app.settings.seats ? app.settings.seats.length : 4, CONFIG.minPlayers || 2, CONFIG.maxPlayers || 8);
     ensureSeats(nPlayers);
+    if (onlineSetup) {
+      // 联机房间至少要有房主 + 1 位好友两个联机座位，否则好友无法加入。
+      if (app.settings.seats[0].kind !== 'human') app.settings.seats[0].kind = 'human';
+      var onlineHumans = app.settings.seats.filter(function (s) { return s.kind === 'human'; }).length;
+      for (var oi = 1; oi < app.settings.seats.length && onlineHumans < 2; oi++) {
+        if (app.settings.seats[oi].kind !== 'human') { app.settings.seats[oi].kind = 'human'; onlineHumans++; }
+      }
+    }
     if (el.setupPlayerCount) el.setupPlayerCount.value = String(nPlayers);
     var bd = irr ? Core.irregularDims(cellsN, dispN) : null;
     if (el.setupWidth) el.setupWidth.value = selW;
@@ -5567,18 +5576,18 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     var humans = app.settings.seats.filter(function (s) { return s.kind === 'human'; }).length;
     var ais = nPlayers - humans;
     el.setupNote.innerHTML = onlineSetup
-      ? (humans > 0
-        ? ('<b style="color:#ffe9a8">联机：房主固定占 1 号位 · 另有 ' + (humans - 1) + ' 个联机位置留给好友</b> · ' + ais + ' 个电脑座位；空位开局自动变电脑·普通。')
-        : '至少需要 1 个人类座位（房主）。')
+      ? (humans >= 2
+        ? ('<b style="color:#ffe9a8">联机：房主固定占 1 号位 · 另有 ' + (humans - 1) + ' 个联机位置留给好友</b> · ' + ais + ' 个电脑座位；空位开局自动变电脑·普通，好友之后加入会接过对应电脑座位。')
+        : '<b style="color:#ff9b9b">联机房间至少需要 2 个联机座位：房主自己 + 至少 1 位好友。</b>')
       : (humans > 0
         ? ('当前：<b style="color:#ffe9a8">' + humans + ' 人类 + ' + ais + ' 电脑 · 共 ' + nPlayers + ' 人</b> · 点击“进入战场”随机先手开局。')
         : ('<b style="color:#ffe9a8">全 AI 观战：' + nPlayers + ' 名电脑自动对战</b> · 你只负责观看，可随时退出。'));
     if (el.setupPresets) {
       var presets = [];
       if (onlineSetup) {
-        presets.push({ humans: 1, label: '仅我 1 人（其余电脑）' });
-        if (nPlayers >= 2) presets.push({ humans: 2, label: '我 + 1 位好友' });
-        if (nPlayers >= 4) presets.push({ humans: nPlayers - 1, label: '我 + ' + (nPlayers - 1) + ' 位好友' });
+        presets.push({ humans: 2, label: '我 + 1 位好友' + (nPlayers > 2 ? ' + ' + (nPlayers - 2) + ' 电脑' : '') });
+        if (nPlayers >= 4) presets.push({ humans: nPlayers - 1, label: '我 + ' + (nPlayers - 1) + ' 位好友 + 1 电脑' });
+        presets.push({ humans: nPlayers, label: nPlayers + ' 人联机' });
       } else {
         presets.push({ humans: 1, label: '1 人 + ' + (nPlayers - 1) + ' 电脑' });
         if (nPlayers >= 3) presets.push({ humans: 2, label: '2 人 + ' + (nPlayers - 2) + ' 电脑' });
@@ -5590,11 +5599,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       }).join('');
     }
     var customMissing = cus && !app.settings.customMap;
-    el.btnStartGame.disabled = customMissing;
-    el.btnStartGame.title = customMissing ? '请先在编辑器中保存一张自定义地图' : '';
+    var onlineNoFriend = onlineSetup && humans < 2;
+    el.btnStartGame.disabled = customMissing || onlineNoFriend;
+    el.btnStartGame.title = customMissing ? '请先在编辑器中保存一张自定义地图' : (onlineNoFriend ? '联机房间至少需要 1 个好友座位' : '');
     if (el.setupTitle) el.setupTitle.textContent = onlineSetup ? '联机设置（房主）' : '对局设置';
     if (el.setupHeadRight) el.setupHeadRight.textContent = onlineSetup ? '房主权威 · 随机只在房主端' : '2–8 个座位 · 可 0–8 名人类';
-    if (el.setupStartHint) el.setupStartHint.textContent = onlineSetup ? '创建房间后把 6 位房间码告诉好友；进入大厅后再点“开始游戏”。空着的人类座位会交给电脑·普通。' : '同屏 2–8 名玩家共享这一块屏幕，所有资源、兵力与建筑公开。开始后随机决定先手。';
+    if (el.setupStartHint) el.setupStartHint.textContent = onlineSetup ? '创建房间后把 6 位房间码告诉好友；进入大厅后再点“开始游戏”。空着的人类座位会交给电脑·普通；好友之后加入仍可接过该电脑座位。' : '同屏 2–8 名玩家共享这一块屏幕，所有资源、兵力与建筑公开。开始后随机决定先手。';
     if (el.btnStartGame) el.btnStartGame.textContent = onlineSetup ? '创建房间并进入大厅 →' : '进入战场 →';
   }
 
@@ -7326,6 +7336,27 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     return true;
   }
 
+  // 对局已开始后，让新加入的玩家接过原本由电脑托管的“好友座位”，从当前盘面继续。
+  function onlineHostClaimSeat(seat, name) {
+    if (!app.online || app.online.role !== 'host' || !app.state) return null;
+    var s = app.state;
+    var p = s.players[seat];
+    if (!p || !p.alive || p.kind !== 'ai' || seat === app.online.seat) return null;
+    var wasAi = !!(app.aiTimer && app.aiSeat === seat);
+    if (wasAi) {
+      stopAi();
+      app.aiSeat = -1;
+      app.busy = false;
+    }
+    p.kind = 'human';
+    if (name) p.name = name;
+    p.aiStyle = null;
+    p.level = 'normal';
+    app.selected = null;
+    renderAll();
+    return { wasAi: wasAi, current: s.currentSeat === seat };
+  }
+
   function applyOnlineSnapshot(state) {
     stopAi();
     closeModal(true);
@@ -8060,6 +8091,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       if (!row) return;
       var i = parseInt(row.getAttribute('data-seat'), 10);
       if (app.setupContext === 'online' && i === 0 && b.getAttribute('data-kind') === 'ai') return;
+      if (app.setupContext === 'online' && b.getAttribute('data-kind') === 'ai') {
+        var humansNow = app.settings.seats.filter(function (s) { return s.kind === 'human'; }).length;
+        if (app.settings.seats[i].kind === 'human' && humansNow <= 2) {
+          toast('联机房间至少保留 1 个好友座位；想和电脑对战请选择同机模式。', true);
+          return;
+        }
+      }
       app.settings.seats[i].kind = b.getAttribute('data-kind');
       renderSetup();
     });
@@ -8213,6 +8251,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       onlineHostApplyAction: onlineHostApplyAction,
       onlineHostEndTurn: onlineHostEndTurn,
       onlineHostDropSeat: onlineHostDropSeat,
+      onlineHostClaimSeat: onlineHostClaimSeat,
       toast: toast,
       openModal: openModal,
       closeModal: closeModal,
@@ -8275,7 +8314,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     attempts: 0,
     connectTimer: null,
     reconnectTimer: null,
-    lastLobby: null
+    lastLobby: null,
+    startId: null,
+    startAcks: {},
+    startTimers: [],
+    lastStartId: null
   };
 
   function F() { return window.__FOUR__; }
@@ -8326,6 +8369,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     for (var k in S.lobbyTimers) { if (S.lobbyTimers[k]) clearTimeout(S.lobbyTimers[k]); }
     S.lobbyTimers = {};
   }
+  function clearStartTimers() {
+    if (S.startTimers && S.startTimers.length) {
+      for (var i = 0; i < S.startTimers.length; i++) clearTimeout(S.startTimers[i]);
+    }
+    S.startTimers = [];
+  }
+  function newStartId() { return 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
   function copyText(text, okMsg) {
     var fallback = function () {
       try {
@@ -8368,7 +8418,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     for (var cid in S.clients) { var c = S.clients[cid]; if (c && c.conn) conns.push(c.conn); }
     S.role = null; S.creating = false; S.peer = null; S.roomCode = null; S.hostPeerId = null;
     S.hostSeat = 0; S.baseSettings = null; S.clients = {}; S.readySeat = -1;
-    clearTakeover(); clearStateTimer(); clearLobbyTimers(); S.lastLobby = null;
+    clearTakeover(); clearStateTimer(); clearLobbyTimers(); clearStartTimers();
+    S.lastLobby = null; S.startId = null; S.startAcks = {}; S.lastStartId = null;
     for (var i = 0; i < conns.length; i++) { try { conns[i].close(); } catch (e) {} }
     if (peer) { try { peer.destroy(); } catch (e) {} }
   }
@@ -8391,7 +8442,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     if (settings.seats[0].kind !== 'human') { f.toast('房主必须占 1 号座位。', true); return; }
     var humans = 0;
     for (var i = 0; i < settings.seats.length; i++) if (settings.seats[i].kind === 'human') humans++;
-    if (!humans) { f.toast('至少需要保留 1 个联机座位。', true); return; }
+    if (humans < 2) {
+      f.toast('联机房间至少需要 2 个联机座位（房主自己 + 至少 1 位好友）；只和电脑玩请选择同机模式。', true);
+      return;
+    }
     S.role = 'host'; S.baseSettings = clone(settings); S.hostSeat = 0; S.readySeat = -1;
     S.clients = {}; S.lobbyTimers = {}; S.roomCode = null; S.hostPeerId = null; S.creating = true;
     f.toast('正在创建房间…');
@@ -8506,6 +8560,39 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
   function touchTakeover(seat) {
     if (S.takeoverTimer && S.takeoverSeat === seat) clearTakeover();
   }
+  // 对局已经开始时，新玩家仍可凭房间码接过“原本留给好友、当前由电脑托管”的座位。
+  function claimLateSeat(conn, cid, name) {
+    var f = F();
+    var st = f.app.state;
+    var base = S.baseSettings;
+    if (!st || st.phase !== 'playing' || !base || !base.seats) return false;
+    var seat = -1;
+    for (var i = 0; i < base.seats.length; i++) {
+      if (i === S.hostSeat || base.seats[i].kind !== 'human') continue;
+      if (findClientBySeat(i)) continue;
+      var pl = st.players[i];
+      if (pl && pl.alive && pl.kind === 'ai') { seat = i; break; }
+    }
+    if (seat < 0) return false;
+    S.clients[cid] = { clientId: cid, name: name, seat: seat, conn: conn };
+    conn.__clientId = cid; conn.__seat = seat;
+    base.seats[seat].name = name;
+    if (S.lobbyTimers[cid]) { clearTimeout(S.lobbyTimers[cid]); delete S.lobbyTimers[cid]; }
+    if (S.takeoverTimer && S.takeoverSeat === seat) clearTakeover();
+    var r = null;
+    try { r = f.onlineHostClaimSeat(seat, name); } catch (e) { r = null; }
+    if (!r) {
+      delete S.clients[cid]; conn.__clientId = ''; conn.__seat = -1;
+      return false;
+    }
+    sendTo(conn, { t: 'start', state: snapshot(), seat: seat, roomCode: S.roomCode, startId: newStartId() });
+    // 先把 start 发给新玩家，再进入等待/发 yourTurn，保证客户端先拿到盘面再收到行动权。
+    if (r.current && r.wasAi) {
+      try { f.startTurnFlow(false); } catch (e) {}
+    }
+    sendStateNow();
+    return true;
+  }
   function hostHello(conn, msg) {
     var f = F();
     if (S.role !== 'host') return;
@@ -8524,7 +8611,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
         var p = st.players[existing.seat];
         if (p && p.alive && p.kind === 'human') {
           if (S.baseSettings && S.baseSettings.seats[existing.seat]) S.baseSettings.seats[existing.seat].name = existing.name;
-          sendTo(conn, { t: 'start', state: snapshot(), seat: existing.seat, roomCode: S.roomCode });
+          sendTo(conn, { t: 'start', state: snapshot(), seat: existing.seat, roomCode: S.roomCode, startId: newStartId() });
           if (S.readySeat === existing.seat) {
             sendTo(conn, { t: 'yourTurn', seat: existing.seat });
           }
@@ -8535,14 +8622,19 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
         return;
       }
       if (st && st.phase === 'over') {
-        sendTo(conn, { t: 'start', state: snapshot(), seat: existing.seat, roomCode: S.roomCode });
+        sendTo(conn, { t: 'start', state: snapshot(), seat: existing.seat, roomCode: S.roomCode, startId: newStartId() });
         return;
       }
       broadcastLobby();
       return;
     }
     var st2 = f.app.state;
-    if (st2 && st2.phase === 'playing') { sendTo(conn, { t: 'denied', reason: '对局已开始，只有掉线玩家可以重连。' }); closeSoon(conn, 250); return; }
+    if (st2 && st2.phase === 'playing') {
+      if (claimLateSeat(conn, cid, name)) return;
+      sendTo(conn, { t: 'denied', reason: '对局已开始，且没有可接管的联机座位（好友座位已被占/已被淘汰或房间未预留给你）。' });
+      closeSoon(conn, 250);
+      return;
+    }
     if (st2 && st2.phase === 'over') { sendTo(conn, { t: 'denied', reason: '本局已结束，请等待房主返回大厅。' }); closeSoon(conn, 250); return; }
     var seat = -1;
     var base = S.baseSettings;
@@ -8568,6 +8660,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     if (!c || c.conn !== conn) return;
     var f = F();
     if (msg.t === 'leave') { hostClientLeave(cid, true); return; }
+    if (msg.t === 'startAck') { S.startAcks[cid] = true; return; }
     var st = f.app.state;
     if (msg.t === 'action') {
       if (!st || st.phase !== 'playing' || S.readySeat !== c.seat || st.currentSeat !== c.seat) {
@@ -8655,7 +8748,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       ? '<div class="lobby-actions"><button class="pbtn primary" id="btn-lobby-start">开始游戏 →</button><button class="pbtn small" id="btn-lobby-copy">复制房间码</button></div>'
       : '<div class="lobby-actions"><button class="pbtn small" id="btn-lobby-copy">复制房间码</button></div>';
     var help = isHost
-      ? '好友在“联机模式 → 加入房间”输入 6 位房间码即可加入。空着的人类座位在开始时自动由电脑·普通接管；掉线玩家 20 秒内可重连，超时后由电脑托管。'
+      ? '好友在“联机模式 → 加入房间”输入 6 位房间码即可加入。空着的人类座位在开始时自动由电脑·普通接管；好友之后加入仍可接过对应电脑座位继续对局。掉线玩家 20 秒内可重连，超时后由电脑托管。'
       : '等待房主开始游戏… 你可以把房间码发给其他好友。掉线后会自动重连；超时未回来时座位会由电脑托管。';
     body.innerHTML = '<div class="online-card"><h3>房间 ' + esc(payload.roomCode) + '</h3>' +
       '<div class="lobby-room"><div><div class="lab">房间码</div><div class="lobby-code" id="lobby-code">' + esc(payload.roomCode) + '</div></div>' +
@@ -8671,7 +8764,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
   function hostStartGame() {
     var f = F();
     if (S.role !== 'host' || !S.baseSettings) return;
-    clearTakeover(); clearStateTimer(); S.readySeat = -1;
+    clearTakeover(); clearStateTimer(); clearStartTimers(); S.startId = null; S.startAcks = {}; S.readySeat = -1;
     for (var cid in S.clients) {
       var c = S.clients[cid];
       if (!c || !isOpen(c.conn)) delete S.clients[cid];
@@ -8703,12 +8796,41 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
   }
   function onHostGameStart() {
     if (S.role !== 'host') return;
-    clearTakeover(); clearStateTimer(); S.readySeat = -1;
+    clearTakeover(); clearStateTimer(); clearStartTimers(); S.readySeat = -1;
+    var sid = newStartId();
+    S.startId = sid; S.startAcks = {};
     var snap = snapshot();
     if (!snap) return;
     for (var cid in S.clients) {
       var c = S.clients[cid];
-      if (c && isOpen(c.conn)) sendTo(c.conn, { t: 'start', state: snap, seat: c.seat, roomCode: S.roomCode });
+      if (!c || !isOpen(c.conn)) continue;
+      S.startAcks[cid] = false;
+      sendTo(c.conn, { t: 'start', state: snap, seat: c.seat, roomCode: S.roomCode, startId: sid });
+      // 若客户端没收到 start（短暂抖动/切后台），再补发两次；客户端按 startId 去重并回执。
+      (function (cid2, conn, seat, ms) {
+        var t = setTimeout(function () {
+          if (S.role !== 'host' || S.startId !== sid) return;
+          if (S.startAcks[cid2]) return;
+          var st = F().app.state;
+          if (!st || st.phase !== 'playing') return;
+          var cc = S.clients[cid2];
+          if (!cc || cc.conn !== conn || !isOpen(conn)) return;
+          sendTo(conn, { t: 'start', state: snapshot(), seat: seat, roomCode: S.roomCode, startId: sid });
+        }, ms);
+        S.startTimers.push(t);
+      })(cid, c.conn, c.seat, 1300);
+      (function (cid2, conn, seat, ms) {
+        var t = setTimeout(function () {
+          if (S.role !== 'host' || S.startId !== sid) return;
+          if (S.startAcks[cid2]) return;
+          var st = F().app.state;
+          if (!st || st.phase !== 'playing') return;
+          var cc = S.clients[cid2];
+          if (!cc || cc.conn !== conn || !isOpen(conn)) return;
+          sendTo(conn, { t: 'start', state: snapshot(), seat: seat, roomCode: S.roomCode, startId: sid });
+        }, ms);
+        S.startTimers.push(t);
+      })(cid, c.conn, c.seat, 3200);
     }
   }
   function sendStateNow() {
@@ -8803,7 +8925,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     clearConnectTimer(); clearReconnectTimer();
     var conn = S.conn, peer = S.peer; S.conn = null; S.peer = null;
     S.role = null; S.joining = false; S.reconnecting = false; S.attempts = 0;
-    S.clientId = null; S.roomCode = null; S.targetHostPeer = null; S.joiningName = ''; S.joiningCode = ''; S.lastLobby = null;
+    S.clientId = null; S.roomCode = null; S.targetHostPeer = null; S.joiningName = ''; S.joiningCode = ''; S.lastLobby = null; S.lastStartId = null;
     try { if (conn) conn.close(); } catch (e) {}
     try { if (peer) peer.destroy(); } catch (e) {}
   }
@@ -8957,12 +9079,19 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
   }
   function clientReceiveStart(msg, was) {
     var f = F();
+    // 房主的 start 重发（同一 startId）只回执，不重置已经进入对局的客户端。
+    if (msg.startId && S.role === 'client' && S.lastStartId === msg.startId && f.app.state) {
+      sendTo(S.conn, { t: 'startAck', startId: msg.startId });
+      return;
+    }
     S.role = 'client'; S.roomCode = msg.roomCode || S.roomCode || ''; S.joining = false; S.lastLobby = null;
+    S.lastStartId = msg.startId || null;
     var seat = msg.seat;
     f.app.online = { role: 'client', seat: seat, roomCode: S.roomCode, clientId: S.clientId, connected: true, pending: false, active: false };
     f.applyOnlineSnapshot(msg.state);
     if (msg.state && msg.state.phase === 'over') { f.app.busy = true; f.finishGame(); }
     else { f.app.busy = true; f.renderAll(); }
+    sendTo(S.conn, { t: 'startAck', startId: msg.startId });
     if (was) f.toast('已重新连接。');
   }
   function clientReceiveState(msg) {
@@ -9061,7 +9190,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     var conn = S.conn, peer = S.peer;
     if (isOpen(conn)) sendTo(conn, { t: 'leave' });
     S.gen++; clearConnectTimer(); clearReconnectTimer();
-    S.conn = null; S.peer = null; S.role = null; S.joining = false; S.reconnecting = false; S.attempts = 0; S.clientId = null; S.lastLobby = null;
+    S.conn = null; S.peer = null; S.role = null; S.joining = false; S.reconnecting = false; S.attempts = 0; S.clientId = null; S.lastLobby = null; S.lastStartId = null;
     setTimeout(function () { try { if (conn) conn.close(); } catch (e) {} try { if (peer) peer.destroy(); } catch (e) {} }, 160);
     f.app.online = null; f.app.state = null; f.app.gameOverShown = false; f.closeModal(true); f.showScreen('online');
     var btn = $('btn-online-join'); if (btn) btn.disabled = false;
@@ -9142,6 +9271,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initUI);
   else initUI();
 })();
+
 </script>
 </body>
 </html>
