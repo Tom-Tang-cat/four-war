@@ -655,7 +655,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
         <button class="pbtn big" id="btn-manual-menu">游戏说明书</button>
       </div>
       <div class="menu-tiles" aria-hidden="true"><i style="background:#4c86e0"></i><i style="background:#e05d55"></i><i style="background:#58b06a"></i><i style="background:#d9ab3f"></i><i style="background:#9b6fe0"></i><i style="background:#3fb8b0"></i><i style="background:#e08a3c"></i><i style="background:#d966a6"></i><i style="background:#555f78"></i></div>
-    <div class="menu-foot">全程公开 · 离线可玩 · 一局约 20–30 分钟</div>
+    <div class="menu-foot">全程公开 · 离线可玩 · 一局约 20–30 分钟 · <span id="menu-version"></span></div>
     </div>
   </section>
 
@@ -729,7 +729,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
         <div class="online-status" id="online-entry-status"></div>
       </div>
       <div class="online-note">
-    <div class="online-version" id="online-version-tag">房主与客户端必须使用同一份游戏文件；版本不同将无法加入。</div>
+    <div class="online-version" id="online-version-tag">当前版本：v1.34.0 · 房主与客户端必须使用同一份游戏文件；版本不同将无法加入。</div>
         联机说明：<br>
         1. 双方设备需联网，无需安装软件；联机数据经第三方公共服务器转发，没有额外加密，请勿输入隐私信息。离线同机模式不受影响。<br>
         2. 大厅可查看座位：房主、已加入、等待加入、空位。联机房间至少要有房主和 1 位好友共 2 个联机座位。<br>
@@ -11734,6 +11734,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     el.tutorialStrip.classList.add('hidden');
     renderSetup();
     showScreen('menu');
+    var menuVer = document.getElementById('menu-version');
+    if (menuVer) menuVer.textContent = 'v' + Core.CONFIG.version;
     window.__FOUR__ = {
       app: app,
       Core: Core,
@@ -13784,6 +13786,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     body.innerHTML = '<div class="online-card"><h3>房间 ' + esc(payload.roomCode) + '</h3>' +
       '<div class="lobby-room"><div><div class="lab">房间码</div><div class="lobby-code" id="lobby-code">' + esc(payload.roomCode) + '</div></div>' +
       '<div class="lobby-meta">地图：' + esc(mapTxt) + ' · ' + esc(String(payload.seats.length)) + ' 个座位<br>' +
+      '页面版本：v' + esc(payload.ver || appVersion()) + '<br>' +
       netLine +
       (payload.spectatorRoom
         ? (isHost ? '你是房主，点击“开始观战”开始 8 名电脑的对战。' : '你是客户端，所有规则、随机、天灾与电脑行动都由房主运行。')
@@ -14027,7 +14030,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     var btn = $('btn-online-join'); if (btn) btn.disabled = false;
     var leave = $('btn-lobby-leave'); if (leave) leave.textContent = '← 离开房间';
     var vtag = $('online-version-tag');
-    if (vtag) vtag.textContent = '房主与客户端必须使用同一份游戏文件；版本不同将无法加入。';
+    if (vtag) vtag.textContent = '当前版本：v' + appVersion() + ' · 房主与客户端必须使用同一份游戏文件；版本不同将无法加入。';
   }
   function clientJoin() {
     var f = F();
