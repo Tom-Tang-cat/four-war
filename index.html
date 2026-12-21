@@ -729,7 +729,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
         <div class="online-status" id="online-entry-status"></div>
       </div>
       <div class="online-note">
-    <div class="online-version" id="online-version-tag">当前版本：v1.35.0 · 房主与客户端必须使用同一份游戏文件；版本不同将无法加入。</div>
+<div class="online-version" id="online-version-tag">当前版本：v1.35.1 · 房主与客户端必须使用同一份游戏文件；版本不同将无法加入。</div>
         联机说明：<br>
         1. 双方设备需联网，无需安装软件；联机数据经第三方公共服务器转发，没有额外加密，请勿输入隐私信息。离线同机模式不受影响。<br>
         2. 大厅可查看座位：房主、已加入、等待加入、空位。联机房间至少要有房主和 1 位好友共 2 个联机座位。<br>
@@ -1129,7 +1129,7 @@ var GameCore = (function () {
   'use strict';
 
   var CONFIG = {
-    version: '1.35.0',
+    version: '1.35.1',
     minPlayers: 2,
     maxPlayers: 8,
     sizes: [7, 9, 11],
@@ -7289,7 +7289,10 @@ var GameCore = (function () {
           }
         } else {
           /* 互不侵犯或敌对（当前不会走到敌对）：评估是否值得开战。 */
-          if (view.others.length === 1) {
+          /* 第一回合即可外交：综合实力明显占优的 AI 会按性格主动选定对手宣布敌对，
+             让外交从第 1 个奇数回合就参与博弈；谨慎、重荣誉的 AI 仍会继续观望。 */
+          if (round === 1 && ratio >= need) eligible = true;
+          else if (view.others.length === 1) {
             if (round >= 2 && adj && (ratio >= need || (easyPrey && round >= 4))) eligible = true;
             else if (round >= 4 && near <= 2 && ratio >= Math.max(1.0, need - 0.05)) eligible = true;
             else if (round >= 7 && ratio >= 0.62) eligible = true;
