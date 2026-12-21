@@ -729,7 +729,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
         <div class="online-status" id="online-entry-status"></div>
       </div>
       <div class="online-note">
-    <div class="online-version" id="online-version-tag">当前版本：v1.34.0 · 房主与客户端必须使用同一份游戏文件；版本不同将无法加入。</div>
+    <div class="online-version" id="online-version-tag">当前版本：v1.35.0 · 房主与客户端必须使用同一份游戏文件；版本不同将无法加入。</div>
         联机说明：<br>
         1. 双方设备需联网，无需安装软件；联机数据经第三方公共服务器转发，没有额外加密，请勿输入隐私信息。离线同机模式不受影响。<br>
         2. 大厅可查看座位：房主、已加入、等待加入、空位。联机房间至少要有房主和 1 位好友共 2 个联机座位。<br>
@@ -861,7 +861,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
         <div class="quick-row" id="setup-presets"></div>
         <div class="seat-list" id="setup-seats"></div>
         <label class="ai-hunt" id="setup-ai-hunt"><input type="checkbox" id="chk-target-human"><span><b>AI 针对玩家</b>（默认关闭）<br><span class="tiny">开启后，AI 按固定 75% 强度在选目标与斩首上更倾向针对人类（不提供强度滑条）；关闭时地狱 AI 也不会特意针对玩家，只按局势、仇恨与随机权重行动。</span></span></label>
-        <div class="hint" style="margin-top:10px">每名玩家/电脑都可改名、点击色块改自己的颜色（同局颜色自动去重，撞色时双方交换；自定义颜色建议与深色底保持对比），并单独设置开局物资倍率（×1/×2/×3 只放大开局粮草与金银，不改变规则）。<br>外交：所有玩家开局互为「互不侵犯」；仅在偶数回合可外交，每名玩家每个偶数回合只有 1 次修改关系机会（提案合作/互不侵犯或宣布敌对；提案被拒、逾期也消耗）。回答提案和合作赠礼不占次数。合作、互不侵犯需双方同意，敌对单方立即生效；合作与互不侵犯期间不能攻击或占领对方领土（含 0 兵格）；合作中可在偶数回合赠送粮草或金银。关系公开显示在顶部玩家栏。<br>电脑分简单、普通、困难、地狱四档，与人类使用相同规则和公开信息。勾选“AI 针对玩家”后，电脑在同类目标中更倾向选择人类，不改变规则与数值。</div>
+        <div class="hint" style="margin-top:10px">每名玩家/电脑都可改名、点击色块改自己的颜色（同局颜色自动去重，撞色时双方交换；自定义颜色建议与深色底保持对比），并单独设置开局物资倍率（×1/×2/×3 只放大开局粮草与金银，不改变规则）。<br>外交：所有玩家开局互为「互不侵犯」；关系修改与回答提案只在奇数回合进行，每名玩家每个奇数回合只有 1 次修改关系机会（提案合作/互不侵犯或宣布敌对；提案被拒、逾期也消耗）。回答提案不占次数。合作、互不侵犯需双方同意，敌对单方立即生效；合作与互不侵犯期间不能攻击或占领对方领土（含 0 兵格）；合作关系只要轮到自己，就可赠送粮草或金银。关系公开显示在顶部玩家栏。<br>电脑分简单、普通、困难、地狱四档，与人类使用相同规则和公开信息。勾选“AI 针对玩家”后，电脑在同类目标中更倾向选择人类，不改变规则与数值。</div>
       </div>
       <div class="setup-card setup-start">
         <div class="hint" id="setup-start-hint">同屏 2–8 名玩家共享这一块屏幕，所有资源、兵力与建筑公开。开始后随机决定先手。</div>
@@ -1088,13 +1088,13 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
     <h3 id="m-diplo">13. 外交</h3>
     <ul>
       <li>任意两名玩家之间有三类<b>对称</b>关系：<b>合作</b>、<b>互不侵犯</b>、<b>敌对</b>。开局时所有玩家两两互为“互不侵犯”。</li>
-      <li><b>时间限制</b>：外交只能在<b>偶数回合</b>（第 2、4、6… 回合）进行；奇数回合不能发起、回答或赠礼。</li>
-      <li><b>每名玩家每个偶数回合只有 1 次修改关系的机会</b>：发起“提案合作”“提案互不侵犯”或“宣布敌对”。提案被拒绝或逾期也消耗这次机会；宣布敌对立即消耗。本偶数回合已修改过的玩家不能再修改。</li>
-      <li><b>回答提案和赠礼不占修改次数</b>，但同样只能在偶数回合进行。</li>
-      <li><b>提案</b>：向电脑提案时电脑立即判断接受或拒绝；向人类提案时，对方在下一个自己的偶数回合开始时回答（接受/拒绝）；提案在下一个偶数回合结束前有效，逾期自动失效。同一对玩家之间未回答的提案会被新的敌对宣布清除。</li>
+      <li><b>时间限制</b>：关系修改与回答提案只能在<b>奇数回合</b>（第 1、3、5… 回合）进行；偶数回合不能发起修改或回答提案，但仍可查看关系，并在合作中赠送物资。</li>
+      <li><b>每名玩家每个奇数回合只有 1 次修改关系的机会</b>：发起“提案合作”“提案互不侵犯”或“宣布敌对”。提案被拒绝或逾期也消耗这次机会；宣布敌对立即消耗。本奇数回合已修改过的玩家不能再修改。</li>
+      <li><b>回答提案不占修改次数</b>，但也只能在奇数回合进行。</li>
+      <li><b>提案</b>：向电脑提案时电脑立即判断接受或拒绝；向人类提案时，对方在下一个自己的奇数回合开始时回答（接受/拒绝）；提案在下一个奇数回合结束前有效，逾期自动失效。同一对玩家之间未回答的提案会被新的敌对宣布清除。</li>
       <li><b>宣布敌对</b>：单方立即生效，不需要对方同意，本回合即可攻击/占领对方；双方已有待回答提案随之清除。</li>
       <li><b>合作与互不侵犯</b>：双方不能攻击或占领对方领土（包括 0 兵格）；必须先宣布敌对才能进攻。关系不会自动到期。</li>
-      <li><b>合作赠礼</b>：只有合作关系可在偶数回合赠送粮草或金银；数量为正整数且不超过自己当前存量；立即转移，不占修改次数，可多次赠送。其他关系不能赠礼。</li>
+      <li><b>合作赠礼</b>：只有合作关系可以赠送粮草或金银，不限回合——只要轮到自己即可赠送；数量为正整数且不超过自己当前存量；立即转移，不占修改次数，可多次赠送。其他关系不能赠礼。</li>
       <li>合作不会自动参战、共享兵力或共享视野。所有关系、提案、回答、宣战、赠礼均在玩家信息栏和公开战报中公开。</li>
     </ul>
 
@@ -1129,7 +1129,7 @@ var GameCore = (function () {
   'use strict';
 
   var CONFIG = {
-    version: '1.34.0',
+    version: '1.35.0',
     minPlayers: 2,
     maxPlayers: 8,
     sizes: [7, 9, 11],
@@ -3797,23 +3797,24 @@ var GameCore = (function () {
 
   /* ============================================================
      v1.33 玩家外交（公开、对称三态关系）
-     - 每个玩家每 2 回合只能发起一次关系修改（提案或宣布敌对）；
-       即使对方拒绝也消耗这次机会。
+     - 外交只在奇数回合进行；每名玩家每个奇数回合只能发起一次关系修改
+       （提案或宣布敌对），即使对方拒绝也消耗这次机会。
      - 合作 / 互不侵犯需要对方同意；敌对为单方宣布。
-     - 回答待处理提案、在合作中赠送物资不消耗关系修改机会。
+     - 回答待处理提案只在奇数回合、不消耗修改机会；合作赠礼不限回合、
+       不消耗修改机会。
      ============================================================ */
-  /* v1.33 修订（用户要求）：外交只能在偶数回合进行；每名玩家在每个偶数回合
-     只有一次发起关系修改的机会（提案或宣布敌对，被拒也消耗）。回答提案、
-     合作赠礼同样只能在偶数回合进行，但不占用关系修改机会。 */
+  /* v1.35：外交只能在奇数回合进行；每名玩家每个奇数回合只有一次发起关系修改
+     的机会（提案或宣布敌对，被拒也消耗）。回答提案同样只能在奇数回合进行，
+     不占关系修改机会；合作赠礼不限制回合，只要是自己的回合即可赠送。 */
   function diplomacyRoundError(state) {
-    if (!state || (state.round % 2) !== 0) return '外交只能在偶数回合进行（当前第 ' + (state ? state.round : '?') + ' 回合）';
+    if (!state || (state.round % 2) !== 1) return '外交只能在奇数回合进行（当前第 ' + (state ? state.round : '?') + ' 回合）';
     return null;
   }
   function relationChangeError(state, seat) {
     var re = diplomacyRoundError(state);
     if (re) return re;
     if (!isDiploV2(state)) return null;
-    if (state.diplo.changeRound && state.diplo.changeRound[seat] === state.round) return '本偶数回合已经修改过一次外交关系';
+    if (state.diplo.changeRound && state.diplo.changeRound[seat] === state.round) return '本奇数回合已经修改过一次外交关系';
     return null;
   }
   function relationPower(state, seat) {
@@ -4019,8 +4020,6 @@ var GameCore = (function () {
     if (!state || state.phase !== 'playing') return fail('对局已结束');
     if (state.currentSeat !== seat) return fail('不是你的回合');
     if (!state.players[seat] || !state.players[seat].alive) return fail('玩家无效');
-    var gate = diplomacyRoundError(state);
-    if (gate) return fail(gate);
     if (to == null || to === seat || !state.players[to] || !state.players[to].alive) return fail('赠送对象无效');
     if (!isDiploV2(state)) return fail('旧规则对局不支持赠送');
     if (relationOf(state, seat, to) !== 'coop') return fail('只能在「合作」关系中赠送物资');
@@ -4044,7 +4043,7 @@ var GameCore = (function () {
     var keep = [], expired = 0;
     for (var i = 0; i < state.diplo.proposals.length; i++) {
       var p = state.diplo.proposals[i];
-      /* 提案在发起当个偶数回合和下一个偶数回合内有效；第二个偶数回合结束后才过期。 */
+      /* 提案在发起当个奇数回合和下一个奇数回合内有效；第二个奇数回合结束后才过期。 */
       if (state.round > p.round + 2) {
         expired++;
         state.log.push({ t: 'diploExpire', seat: p.from, to: p.to, rel: p.rel, reason: 'timeout' });
@@ -5039,6 +5038,14 @@ var GameCore = (function () {
       if (guardMove) return guardMove;
     }
 
+    /* 0a3. 只要付得起一座建筑，就先检查是否有值得修的安全建筑：否则攻击、吞并与扩张动作会占满
+       整个回合，使建造阶段永远轮不到执行，出现“有地有钱却不建建筑”的情况。 */
+    if ((state.gold[me] || 0) >= 25) {
+      var richBuilds = buildOptions(false);
+      var richPick = choose(richBuilds);
+      if (richPick) return richPick;
+    }
+
     /* 0b. 外交：只在电脑之间进行，每回合最多一条；消息只对收发双方可见，人类看不到也发不了。 */
     if (!isDiploV2(state) && state.diplo && state.diplo.sentTurn[seat] !== state.turnSeq && random() < (cfg.diploChance || 0)) {
       var diplos = [];
@@ -5160,20 +5167,22 @@ var GameCore = (function () {
       /* 粮食收入要跟得上作战消耗：和平时期 2 左右够用；开战后加 2，并随领土扩大最多再加 4（最多 8），
          否则只建 3~4 块田会在后期“兵多粮少”，每回合只能攻击几次、战争被拖得很长。 */
       var ntFoodTarget = 2 + (ntAtWar ? 2 : 0) + Math.min(4, Math.floor(own.length / 10));
-      /* 金银富余时，按手中金银提高粮食与兵营目标：手头有 120 金以上就把余钱转成粮食产能（最多 16 粮），
-         有 150 金以上就多建/升级兵营（上限随领地扩大，最多 14 座）。
-         这样不会出现“占着安全空地、攒着大笔金银却什么都不建”。 */
-      if (ntGold >= 100) ntFoodTarget = Math.max(ntFoodTarget, Math.min(16, 4 + Math.floor(ntGold / 40)));
-      if (ntFoodTarget > 16) ntFoodTarget = 16;
+      /* 金银有富余时就按手中金银提高粮食与兵营目标：60 金起逐步把余钱转成粮食和兵营产能，
+         钱越多目标越高（粮食目标最多 20、兵营上限随领地扩大最多 20 座），不会“占着安全空地、攒着金银却不建”。 */
+      if (ntGold >= 60) ntFoodTarget = Math.max(ntFoodTarget, Math.min(20, 3 + Math.floor(ntGold / 40)));
+      if (ntGold >= 80) ntFoodTarget = Math.max(ntFoodTarget, Math.min(24, 12 + Math.floor((ntGold - 80) / 30)));
+      if (ntFoodTarget > 24) ntFoodTarget = 24;
       if (ntFoodTarget < 2) ntFoodTarget = 2;
       var ntGoldTarget = 40 + (ntAtWar ? 20 : 0) + (own.length >= 15 ? 20 : 0) + (own.length >= 30 ? 20 : 0);
       if (ntGoldTarget > 140) ntGoldTarget = 140;
       if (ntGoldTarget < 40) ntGoldTarget = 40;
       var ntMaxBar = aiMaxBarracks(own.length, aiDemoScale(state));
       var ntBarCap = ntMaxBar;
-      if (ntGold >= 120) ntBarCap = Math.max(ntMaxBar, Math.min(14, Math.ceil(own.length / 3)));
+      if (ntGold >= 120) ntBarCap = Math.max(ntMaxBar, Math.min(20, Math.ceil(own.length / 3)));
       var ntBarTarget = Math.ceil(own.length / 12) + (ntAtWar ? 1 : 0) + (myPower < (powerOf[leader] || 0) * 0.8 ? 1 : 0);
-      if (ntGold >= 120) ntBarTarget = Math.max(ntBarTarget, Math.min(ntBarCap, 2 + Math.floor(ntGold / 70)));
+      if (ntGold >= 60) ntBarTarget = Math.max(ntBarTarget, Math.min(ntBarCap, 1 + Math.floor(ntGold / 60)));
+      if (ntGold >= 80) ntBarTarget = Math.max(ntBarTarget, Math.min(ntBarCap, 3 + Math.floor((ntGold - 80) / 50)));
+      if (ntGold >= 120) ntBarTarget = Math.max(ntBarTarget, Math.min(ntBarCap, 2 + Math.floor(ntGold / 40)));
       if (ntBarTarget < 1) ntBarTarget = 1;
       if (ntBarTarget > ntBarCap) ntBarTarget = Math.max(1, ntBarCap);
       var ntMineCap = cfg.minePct ? Math.max(3, Math.ceil(own.length * cfg.minePct)) : 3;
@@ -5690,9 +5699,11 @@ var GameCore = (function () {
         }
         /* 普通/困难/地狱：至少离敌对 2 格（不在贴脸格上新建），且不在敌对两步威胁内、当前回合也拿不下；
            有需求上限兜底，不会再把所有空格铺满。简单难度更保守。贴脸格只建碉堡。 */
+        /* 金银富余（120 金以上）时，只要不在贴脸格且对手本回合拿不下，就允许把余钱建成农田/矿场，
+           即使该格处在对手两步威胁内；避免“有地有钱却因为过于保守而一直空着”。 */
         var econAllowed = level === 'easy'
           ? (!siteUnsafe && !immediateUnsafe && (safety >= 4 || (safety === 3 && garrison >= 4)))
-          : (!siteUnsafe && !immediateUnsafe && safety >= 2);
+          : (!immediateUnsafe && safety >= 2 && (!siteUnsafe || fgold >= 120));
         if (fgold >= costMine && counts.mine < maxMines && finc.gold < fNeeds.goldTarget && gold < 250 && econAllowed && demoTypes[ci] !== 'mine') {
           builds.push({ type: 'build', seat: me, cell: ci, building: 'mine', score: 8 + safeBonus + garrisonBonus + style.economy * 4 + (fgold < 100 ? 3 : 0) - counts.mine * 2 - (costMine > CONFIG.buildings.mine.cost ? 1.5 : 0) });
         }
@@ -7310,7 +7321,7 @@ var GameCore = (function () {
       return best;
     }
     function aiDiplomacyGift(state, seat) {
-      if (!state || (state.round % 2) !== 0) return null;
+      if (!state) return null;
       /* 每个自己的回合最多主动赠送 1 次；用战报判定，保证回放/联机一致。 */
       for (var i = state.log.length - 1; i >= 0; i--) {
         var e = state.log[i];
@@ -7346,9 +7357,11 @@ var GameCore = (function () {
     }
     function aiDiplomacyStep(state, seat, level) {
       if (!isDiploV2(state) || state.phase !== 'playing' || state.currentSeat !== seat) return null;
-      if ((state.round % 2) !== 0) return null;
+      if (state.diplo && state.diplo.locked) return null;
       var p = state.players[seat];
       if (!p || !p.alive) return null;
+      /* 关系修改与回答提案只在奇数回合进行；合作赠礼每个自己的回合都可以做。 */
+      if ((state.round % 2) !== 1) return aiDiplomacyGift(state, seat);
       var style = p.aiStyle || { aggression: 1, expansion: 1, economy: 1, defense: 1, risk: 1, diplomacy: 1, tech: 1, focus: 1, honor: 1, grudge: 1 };
       if (!relationChangeError(state, seat)) {
         var view = aiDiploView(state, seat);
@@ -9110,7 +9123,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
         }
         out.push('<div class="log-line hl"><span class="tag">天灾</span>' + esc(dinfo.name) + dtail + '</div>');
       } else if (e.t === 'diploPropose') {
-        out.push('<div class="log-line"><span class="tag">外交</span>' + seatSpan(e.seat) + ' 向 ' + seatSpan(e.to) + ' 提议「' + esc(Core.relationName(e.rel)) + '」' + (e.auto ? '（对方即时答复）' : '（等待对方在偶数回合回答）') + '</div>');
+        out.push('<div class="log-line"><span class="tag">外交</span>' + seatSpan(e.seat) + ' 向 ' + seatSpan(e.to) + ' 提议「' + esc(Core.relationName(e.rel)) + '」' + (e.auto ? '（对方即时答复）' : '（等待对方在奇数回合回答）') + '</div>');
       } else if (e.t === 'diploResult') {
         out.push('<div class="log-line"><span class="tag">外交</span>' + seatSpan(e.to) + (e.accepted ? ' 同意' : ' 拒绝') + '了 ' + seatSpan(e.seat) + ' 的「' + esc(Core.relationName(e.rel)) + '」' + (e.accepted ? '，双方关系改为「' + esc(Core.relationName(e.rel)) + '」' : '（提案方本次修改机会已消耗）') + '</div>');
       } else if (e.t === 'diploHostile') {
@@ -9678,11 +9691,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       el.btnDiplo.classList.toggle('hidden', !dv2 || !!app.tutorial || !!app.replayViewer);
       if (dv2 && !app.tutorial && !app.replayViewer) {
         var dRound = app.state.round;
-        var dEven = (dRound % 2) === 0;
+        var dOdd = (dRound % 2) === 1;
         var dUsed = app.state.diplo.changeRound && app.state.diplo.changeRound[app.state.currentSeat] === dRound;
         el.btnDiplo.disabled = !canAct();
-        el.btnDiplo.textContent = '外交关系 · ' + (!dEven ? '仅查看' : (dUsed ? '本回合已修改' : '可修改'));
-        el.btnDiplo.classList.toggle('pulse', canAct() && dEven && !dUsed);
+        el.btnDiplo.textContent = '外交关系 · ' + (!dOdd ? '仅查看' : (dUsed ? '本回合已修改' : '可修改'));
+        el.btnDiplo.classList.toggle('pulse', canAct() && dOdd && !dUsed);
       }
     }
   }
@@ -10060,12 +10073,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       if (!s || s.phase !== 'playing') { closeModal(true); return; }
       var seat = s.currentSeat;
       var round = s.round;
-      var even = (round % 2) === 0;
+      var odd = (round % 2) === 1;
       var used = s.diplo.changeRound[seat] === round;
       var html = '<h3 class="modal-title">外交关系</h3>' +
-        '<div class="modal-sub">' + esc(pname(seat)) + ' · 第 ' + round + ' 回合（' + (even ? '偶数回合' : '奇数回合') + '）</div>' +
-        '<div class="preview-box"><div><b>关系修改机会：</b>' + (even ? (used ? '本偶数回合已修改 1 次（已用完）' : '本偶数回合可修改 1 次（提案合作/互不侵犯，或宣布敌对；被拒也消耗机会）') : '奇数回合不能修改关系，也不能回答提案或赠礼；仅可查看。') + '</div>' +
-        '<div style="margin-top:4px" class="tiny">外交只在偶数回合进行。每名玩家每个偶数回合最多发起 1 次关系修改；回答提案与合作赠礼不占修改次数。初始所有玩家两两为「互不侵犯」。合作与互不侵犯期间双方不能攻击或占领对方领土，必须先宣布敌对。所有关系与结果公开。</div></div>';
+        '<div class="modal-sub">' + esc(pname(seat)) + ' · 第 ' + round + ' 回合（' + (odd ? '奇数回合' : '偶数回合') + '）</div>' +
+        '<div class="preview-box"><div><b>关系修改机会：</b>' + (odd ? (used ? '本奇数回合已修改 1 次（已用完）' : '本奇数回合可修改 1 次（提案合作/互不侵犯，或宣布敌对；被拒也消耗机会）') : '偶数回合不能修改关系或回答提案；仍可查看关系，并在合作中赠送物资。') + '</div>' +
+        '<div style="margin-top:4px" class="tiny">关系修改与回答提案只在奇数回合进行。每名玩家每个奇数回合最多发起 1 次关系修改；回答提案不占修改次数。合作赠礼只要轮到自己就可以进行。初始所有玩家两两为「互不侵犯」。合作与互不侵犯期间双方不能攻击或占领对方领土，必须先宣布敌对。所有关系与结果公开。</div></div>';
       var incoming = (s.diplo.proposals || []).filter(function (p) { return p.to === seat && s.players[p.from] && s.players[p.from].alive; });
       var outgoing = (s.diplo.proposals || []).filter(function (p) { return p.from === seat && s.players[p.to] && s.players[p.to].alive; });
       if (incoming.length) {
@@ -10087,7 +10100,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
         for (var o = 0; o < outgoing.length; o++) {
           var op = outgoing[o];
           html += '<div class="diplo-msg"><div class="diplo-head"><b style="color:' + ptcolor(op.to) + '">' + esc(pname(op.to)) + '</b>' +
-            '<span class="diplo-kind ' + op.rel + '">「' + diploRelText(op.rel) + '」提案</span><span class="tiny">第 ' + op.round + ' 回合发起 · 等待对方在其偶数回合回答；逾期失效</span></div></div>';
+            '<span class="diplo-kind ' + op.rel + '">「' + diploRelText(op.rel) + '」提案</span><span class="tiny">第 ' + op.round + ' 回合发起 · 等待对方在其奇数回合回答；逾期失效</span></div></div>';
         }
         html += '</div>';
       }
@@ -10113,12 +10126,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
           html += '<div class="diplo-gift"><span>合作赠礼</span><input type="number" class="diplo-gift-num" data-giftnum="' + j + '" min="1" value="1">' +
             '<button class="pbtn small" data-gift="food" data-to="' + j + '"' + (gf.ok ? '' : ' disabled') + ' title="' + esc(gf.ok ? '赠送粮草' : gf.reason) + '">赠粮</button>' +
             '<button class="pbtn small" data-gift="gold" data-to="' + j + '"' + (gg.ok ? '' : ' disabled') + ' title="' + esc(gg.ok ? '赠送金银' : gg.reason) + '">赠金</button>' +
-            ((gf.ok || gg.ok) ? '<span class="tiny">不占修改次数</span>' : '<span class="tiny">' + (even ? '自己物资不足' : '仅偶数回合可赠礼') + '</span>') + '</div>';
+            ((gf.ok || gg.ok) ? '<span class="tiny">不占修改次数，轮到自己即可赠送</span>' : '<span class="tiny">自己物资不足</span>') + '</div>';
         }
         html += '</div>';
       }
       html += '</div>' +
-        '<div class="info">合作：双方不可互相攻击/占领，可在偶数回合互相赠送粮草或金银。互不侵犯：双方不可互相攻击/占领。敌对：单方宣布即可，双方可互相攻击/占领。提案与宣布敌对均消耗当前偶数回合的 1 次修改机会；提案被拒或逾期也消耗。</div>' +
+        '<div class="info">合作：双方不可互相攻击/占领；只要轮到自己，就可以向合作方赠送粮草或金银。互不侵犯：双方不可互相攻击/占领。敌对：单方宣布即可，双方可互相攻击/占领。关系修改与回答提案只在奇数回合进行；提案与宣布敌对均消耗当前奇数回合的 1 次修改机会，提案被拒或逾期也消耗。</div>' +
         '<div class="modal-actions"><button class="pbtn primary" id="diplo-close">关闭</button></div>';
       el.modalBox.innerHTML = html;
       $('diplo-close').onclick = function () { closeModal(); };
@@ -10144,10 +10157,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
         if (!doAction({ type: 'propose', seat: seat, to: to, rel: rel })) return;
         if (targetP && targetP.kind === 'ai') {
           var accNow = Core.relationOf(app.state, seat, to) === rel;
-          if (accNow) toast(pname(to) + ' 接受了「' + diploRelText(rel) + '」；你本偶数回合的修改机会已用。');
-          else toast(pname(to) + ' 拒绝了「' + diploRelText(rel) + '」；你本偶数回合的修改机会已用。', true);
+          if (accNow) toast(pname(to) + ' 接受了「' + diploRelText(rel) + '」；你本奇数回合的修改机会已用。');
+          else toast(pname(to) + ' 拒绝了「' + diploRelText(rel) + '」；你本奇数回合的修改机会已用。', true);
         } else {
-          toast('已向 ' + pname(to) + ' 发出「' + diploRelText(rel) + '」提案；对方将在自己的偶数回合回答，你本偶数回合的修改机会已用。');
+          toast('已向 ' + pname(to) + ' 发出「' + diploRelText(rel) + '」提案；对方将在自己的奇数回合回答，你本奇数回合的修改机会已用。');
         }
         renderAll(); paint();
       };
@@ -10155,7 +10168,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       for (var h = 0; h < hs.length; h++) hs[h].onclick = function () {
         var to = parseInt(this.getAttribute('data-dhostile'), 10);
         if (!doAction({ type: 'declareHostile', seat: seat, to: to })) return;
-        toast('已对 ' + pname(to) + ' 宣布敌对；双方现在可以互相攻击/占领。你本偶数回合的修改机会已用。', true);
+        toast('已对 ' + pname(to) + ' 宣布敌对；双方现在可以互相攻击/占领。你本奇数回合的修改机会已用。', true);
         renderAll(); paint();
       };
       var gs = el.modalBox.querySelectorAll('button[data-gift]');
@@ -10177,7 +10190,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     if (!s || s.phase !== 'playing' || app.tutorial || app.replayViewer) return;
     if (!diplomacyV2On(s)) return;
     if (!canAct()) return;
-    if ((s.round % 2) !== 0) return;
+    if ((s.round % 2) !== 1) return;
     var seat = s.currentSeat;
     var pend = (s.diplo.proposals || []).filter(function (p) { return p.to === seat && s.players[p.from] && s.players[p.from].alive; });
     if (!pend.length) return;
@@ -10979,18 +10992,18 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       },
       {
         from: null, to: null,
+        title: '宣布敌对',
+        text: '开局所有玩家互为“互不侵犯”，不能互相攻击。关系修改与回答提案只在奇数回合进行；当前是第 1 回合（奇数回合），打开右侧“外交关系”，对红方点击“宣布敌对”。每名玩家每个奇数回合只有 1 次修改关系的机会。',
+        hint: '点击右侧“外交关系”→ 红方一栏“宣布敌对”→ 关闭面板。',
+        check: function (st) { return hostile(st); }
+      },
+      {
+        from: null, to: null,
         title: '结束回合',
         endTurn: true,
         text: '点击“结束回合”。红方是脚本对手，会直接让过；再轮到你时进入第 2 回合，首都 +1 粮 +20 金 +5 兵。',
         hint: '点击右下角“结束回合”→ 确认。',
         check: function (st) { return st.round === 2 && st.currentSeat === 0; }
-      },
-      {
-        from: null, to: null,
-        title: '宣布敌对',
-        text: '开局所有玩家互为“互不侵犯”，不能互相攻击。外交只能在偶数回合进行；当前是第 2 回合，打开右侧“外交关系”，对红方点击“宣布敌对”。每名玩家每个偶数回合只有 1 次修改关系的机会。',
-        hint: '点击右侧“外交关系”→ 红方一栏“宣布敌对”→ 关闭面板。',
-        check: function (st) { return hostile(st); }
       },
       {
         from: A, to: R1,
@@ -11095,7 +11108,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       '<div class="preview-box">' +
       '<div>你控制<b style="color:#4c86e0">蓝方</b>，目标是占领红方首都 (7,7)。</div>' +
       '<div>· 点击自己的格子，再点击相邻目标；调遣、攻击、调兵占领各消耗 1 粮草。</div>' +
-      '<div>· 开局所有玩家互为“互不侵犯”；外交只能在偶数回合进行，宣布敌对后才能进攻。</div>' +
+      '<div>· 开局所有玩家互为“互不侵犯”；关系修改与回答提案只在奇数回合进行，宣布敌对后才能进攻。</div>' +
       '<div>· 攻击只清空兵力；目标 0 兵后从相邻己方格按比例调兵占领，调多少驻多少。</div>' +
       '<div>· 建筑用金银修建并升级；首都被占领就淘汰。</div></div>' +
       '<div class="modal-actions" style="justify-content:center">' +
@@ -11216,8 +11229,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       '<div class="preview-box">' +
       '<div>接下来可以：</div>' +
       '<div>· 在设置里选择地图、改每个座位的颜色、人数与电脑难度。</div>' +
-      '<div>· 外交只在偶数回合进行；每个偶数回合只有 1 次修改关系机会。</div>' +
-      '<div>· 合作或互不侵犯期间不能攻击、占领对方；合作中可赠礼。</div>' +
+      '<div>· 关系修改与回答提案只在奇数回合进行；每个奇数回合只有 1 次修改关系机会。</div>' +
+      '<div>· 合作或互不侵犯期间不能攻击、占领对方；合作中只要轮到自己就可以赠礼。</div>' +
       '<div>· 占领其他所有玩家的首都即可获胜。</div></div>' +
       '<div class="modal-actions" style="justify-content:center">' +
       '<button class="pbtn primary" id="tut-again">再学一次</button>' +
