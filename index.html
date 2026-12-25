@@ -633,6 +633,20 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
   .replay-info{font-size:10.5px}
   .replay-ctrls .pbtn{padding:3px 7px;font-size:10.5px}
 }
+/* ---------- 存档与地图库 ---------- */
+#screen-saves{overflow:auto}
+#save-list{display:flex;flex-direction:column;gap:10px}
+.save-tag{display:inline-block;font-size:10px;padding:1px 6px;border:1px solid #3b4868;color:#cfe2ff;background:#141c31;margin-right:6px;vertical-align:middle}
+.save-tag.auto{border-color:#3d6b52;color:#9fe0b7}
+.save-tag.online{border-color:#6b5620;color:#ffe9a8}
+.map-library{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.map-lib-title{font-size:11px;color:var(--muted);letter-spacing:1px}
+.map-lib-item{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;background:#121a2c;border:2px solid #26314f;padding:6px 8px;font-size:11.5px}
+.map-lib-item.on{border-color:var(--gold);background:#1d2130}
+.map-lib-name{flex:1 1 120px;min-width:0;color:#dce3f5;font-weight:700;word-break:break-word}
+.map-lib-meta{flex:1 1 100%;font-size:10.5px;color:var(--muted)}
+.map-name-input{width:130px}
+.map-lib-empty{font-size:11px;color:var(--muted);line-height:1.7}
 </style>
 </head>
 <body>
@@ -649,6 +663,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
       <div class="menu-sub">调兵 · 抢地 · 建城 · 夺首都</div>
 <div class="menu-buttons">
         <button class="pbtn big primary" id="btn-start">开始游戏</button>
+        <button class="pbtn big" id="btn-saves">继续游戏</button>
         <button class="pbtn big" id="btn-history-menu">历史还原 · 战国七雄</button>
         <button class="pbtn big" id="btn-replays">对局回放</button>
         <button class="pbtn big" id="btn-tutorial">新手教程</button>
@@ -673,6 +688,23 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
       </div>
       <div id="replay-list"></div>
       <div class="replay-credit">回放只保存在本机浏览器，清除站点数据会同时删除。教程与联机客户端不保存；联机房主对局保存在房主浏览器。</div>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-saves">
+    <header class="setup-head">
+      <button class="pbtn small" id="btn-saves-back">← 返回</button>
+      <h2>继续游戏</h2>
+      <div class="setup-head-right">本机存档 · 最多保留 8 条</div>
+    </header>
+    <div class="replay-body">
+      <div class="replay-intro">
+        <h3>本机存档</h3>
+        <p>同机与联机对局会在行动后自动存档，中途关闭网页也不会丢失；对局中点“保存”可手动存档。同机存档可直接继续；联机存档由房主点“联机继续”创建房间，好友输入房间码后接管各自的人类座位。历史战役存档只能在历史战役模式继续。</p>
+        <div class="replay-sub" id="save-count"></div>
+      </div>
+      <div id="save-list"></div>
+      <div class="replay-credit">存档只保存在当前设备的浏览器里，最多 8 条，超出时删除最旧的。教程与联机客户端不产生存档；清除站点数据会删除全部存档。</div>
     </div>
   </section>
 
@@ -729,7 +761,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
         <div class="online-status" id="online-entry-status"></div>
       </div>
       <div class="online-note">
-<div class="online-version" id="online-version-tag">当前版本：v1.35.1 · 房主与客户端必须使用同一份游戏文件；版本不同将无法加入。</div>
+<div class="online-version" id="online-version-tag">当前版本：v1.36.0 · 房主与客户端必须使用同一份游戏文件；版本不同将无法加入。</div>
         联机说明：<br>
         1. 双方设备需联网，无需安装软件；联机数据经第三方公共服务器转发，没有额外加密，请勿输入隐私信息。离线同机模式不受影响。<br>
         2. 大厅可查看座位：房主、已加入、等待加入、空位。联机房间至少要有房主和 1 位好友共 2 个联机座位。<br>
@@ -844,6 +876,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
             <button type="button" class="pbtn small" id="btn-open-editor">打开地图编辑器</button>
             <span class="hint small" id="custom-summary">尚未编辑自定义地图</span>
           </div>
+          <div id="setup-map-library" class="map-library"></div>
         </div>
         <div id="setup-templates" class="hidden">
           <div class="preset-label">选择地图模板</div>
@@ -889,6 +922,8 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
           <label class="map-field">首都颜色 <select id="editor-cap-color" class="cap-color-select" aria-label="首都颜色"></select></label>
           <input type="color" id="editor-cap-custom" class="cap-color-pick" value="#4c86e0" title="自定义首都颜色" aria-label="自定义首都颜色">
           <button type="button" class="pbtn small" id="btn-editor-reset">重新载入已保存</button>
+          <label class="map-field">地图名称 <input class="map-input map-name-input" id="editor-map-name" maxlength="16" placeholder="可选" aria-label="地图名称"></label>
+          <button type="button" class="pbtn small" id="btn-editor-store">保存到地图库</button>
           <button type="button" class="pbtn small primary" id="btn-editor-save">使用此地图 →</button>
         </div>
         <div class="editor-grid" id="editor-grid"></div>
@@ -906,6 +941,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
       <div class="head-btns">
         <button class="pbtn small hidden" id="btn-ai-speed" title="房主可切换观战倍速">倍速 1×</button>
         <button class="pbtn small hidden" id="btn-pause-ai">暂停观战</button>
+        <button class="pbtn small hidden" id="btn-save-game">保存</button>
         <button class="pbtn small" id="btn-manual-game">说明书</button>
         <button class="pbtn small" id="btn-menu-game">退出</button>
       </div>
@@ -938,7 +974,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
           <div class="tut-head"><span id="tut-step">教程 1 / 10</span><strong id="tut-title">目标</strong></div>
           <div id="tut-text" class="tut-text"></div>
           <div id="tut-hint" class="tut-hint"></div>
-          <div class="tut-actions"><button class="pbtn small" id="btn-tut-reset">重置本步</button><button class="pbtn small" id="btn-tut-skip">跳过教程</button></div>
+          <div class="tut-actions"><button class="pbtn small hidden" id="btn-tut-next">下一步</button><button class="pbtn small" id="btn-tut-reset">重置本步</button><button class="pbtn small" id="btn-tut-skip">跳过教程</button></div>
         </div>
       </div>
       <aside class="side-panel">
@@ -1114,7 +1150,7 @@ canvas{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-renderin
       <li>每格最多一座建筑；不能替换或叠加已有建筑（迁都除外）。有兵的格子一定属于某个玩家（带守军的无主格除外）。</li>
       <li>电脑与人类使用完全相同的规则和公开信息，不获得额外资源或隐藏信息。设置中“AI 针对玩家”默认关闭；开启后只改变电脑选择目标时对人类玩家的偏好强度，不改变规则、数值或信息。</li>
       <li>随机只出现在开局（地图、首都、无主设施与守军、先手）、电脑判断、外交接受判断和天灾；战斗、生产、建造、升级没有随机数。</li>
-      <li><b>历史还原模式</b>：固定 17×17 地图（186 个可通行格、103 个空白格），七国开局领土、都城、建筑、兵力、粮草、金银与电脑风格固定；第 1 回合所有国家不生产，所有都城防守等效兵力 ×4（首轮不会被淘汰），固定秦国先手，之后按秦→楚→齐→赵→魏→韩→燕循环；第 2 回合恢复普通生产与攻城。其余规则与普通对局相同。</li>
+<li><b>历史还原模式</b>：固定 17×17 地图（186 个可通行格、103 个空白格），七国开局领土、都城、建筑、兵力、粮草与金银固定，电脑性格按本局种子随机；第 1 回合所有国家不生产，所有都城防守等效兵力 ×4（首轮不会被淘汰），固定秦国先手，之后按秦→楚→齐→赵→魏→韩→燕循环；第 2 回合恢复普通生产与攻城。其余规则与普通对局相同。</li>
     </ul>
     <div class="manual-close-row"><button class="pbtn" id="btn-manual-close2">关闭说明书</button></div>
   </div>
@@ -1129,7 +1165,7 @@ var GameCore = (function () {
   'use strict';
 
   var CONFIG = {
-    version: '1.35.1',
+    version: '1.36.0',
     minPlayers: 2,
     maxPlayers: 8,
     sizes: [7, 9, 11],
@@ -2405,12 +2441,15 @@ var GameCore = (function () {
   /* ---------- 随机数（种子） ---------- */
   function makeRng(seed) {
     var a = (seed >>> 0) || 1;
-    return function () {
+    function rng() {
       a |= 0; a = (a + 0x6D2B79F5) | 0;
       var t = Math.imul(a ^ (a >>> 15), 1 | a);
       t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
+    }
+    rng.getState = function () { return a | 0; };
+    rng.setState = function (v) { a = (v | 0); };
+    return rng;
   }
   function randInt(rng, n) { return Math.floor(rng() * n); }
   function pick(rng, arr) { return arr[randInt(rng, arr.length)]; }
@@ -3243,7 +3282,8 @@ var GameCore = (function () {
       pl.capitalName = ps.capitalName;
       pl.ruler = ip2.ruler ? cleanPlayerName(ip2.ruler) : null;
       pl.boost = 1;
-      pl.aiStyle = historyStyleObj([ps.aiStyle.aggression, ps.aiStyle.expansion, ps.aiStyle.economy, ps.aiStyle.defense, ps.aiStyle.risk, ps.aiStyle.diplomacy, ps.aiStyle.tech, ps.aiStyle.focus, ps.aiStyle.honor, ps.aiStyle.grudge]);
+      /* v1.36：历史战役的 AI 性格同样每局随机（由 seed 决定，可复现；联机由房主状态同步）。 */
+      pl.aiStyle = makeAiStyle(rng);
       pl.capital = ps.capitalIdx;
       state.food[s] = ps.food;
       state.gold[s] = ps.gold;
@@ -5038,12 +5078,61 @@ var GameCore = (function () {
       if (guardMove) return guardMove;
     }
 
+    /* 0a2b. 多目标防守：除首都与带建筑格之外，也守有价值的受威胁领土（桥、屯兵格、前线格）。
+       对每个本回合将被某个敌对玩家拿下的己方非首都格，按威胁力补到安全守军；
+       优先从安全邻格按比例抽调，不再只会把兵往首都搬。 */
+    if (cfg.defend && food >= 1) {
+      var localGuards = [];
+      var guardCapThreat = capIdx >= 0 ? adjacentEnemyTroops(capIdx) : { count: 0, troops: 0 };
+      for (var lg0 = 0; lg0 < own.length; lg0++) {
+        var lgi = own[lg0];
+        if (lgi === capIdx) continue;
+        var lgc = state.cells[lgi];
+        if (!lgc.building && !bridgeOf(lgi) && (lgc.troops || 0) < 2) continue;
+        var lgMax = 0, lgCan = false;
+        for (var lg1 = 0; lg1 < state.players.length; lg1++) {
+          if (lg1 === me || !state.players[lg1] || !state.players[lg1].alive) continue;
+          var lgInfo = enemyCaptureInfo(lgi, lg1, -1);
+          if (lgInfo.can) { lgCan = true; if (lgInfo.force > lgMax) lgMax = lgInfo.force; }
+        }
+        if (!lgCan) continue;
+        var lgDesired = aiHoldNeed(lgi, lgMax);
+        if ((lgc.troops || 0) >= lgDesired) continue;
+        var lgNeed = lgDesired - (lgc.troops || 0);
+        var lgCost = targetFoodCost(state, lgi);
+        if (food < lgCost) continue;
+        var lgNb = neighbors(state, lgi);
+        for (var lg2 = 0; lg2 < lgNb.length; lg2++) {
+          var lgf = lgNb[lg2];
+          if (lgf === lgi) continue;
+          var lgs = state.cells[lgf];
+          if (lgs.owner !== me || (lgs.troops || 0) < 2) continue;
+          if (lgf === capIdx && (capLethal || guardCapThreat.count > 0)) continue;
+          var lgPct = Math.min(100, Math.max(1, Math.ceil(lgNeed * 100 / lgs.troops)));
+          var lgMoved = Math.floor(lgs.troops * lgPct / 100);
+          if (lgMoved < 1) continue;
+          if (!aiCanSpare(lgf, lgMoved, false)) continue;
+          var lgScore = 820 + buildingValue(lgi) * 6 + (lgc.building ? 8 : 0) + (bridgeOf(lgi) ? 6 : 0)
+            + Math.min(14, (lgc.troops || 0) * 0.25) + (enemyDist[lgi] <= 1 ? 4 : 0) + style.defense * 3 - lgPct * 0.04;
+          localGuards.push({ type: 'dispatch', seat: me, from: lgf, to: lgi, pct: lgPct, score: lgScore });
+        }
+      }
+      var localGuardMove = choose(localGuards);
+      if (localGuardMove) return localGuardMove;
+    }
+
     /* 0a3. 只要付得起一座建筑，就先检查是否有值得修的安全建筑：否则攻击、吞并与扩张动作会占满
        整个回合，使建造阶段永远轮不到执行，出现“有地有钱却不建建筑”的情况。 */
     if ((state.gold[me] || 0) >= 25) {
+      /* 有值得修的安全建筑就先修；修完或没有可修位置时，余钱再用于先占一格安全相邻无主空地，
+         之后即可在这块新领地上继续建造。 */
       var richBuilds = buildOptions(false);
       var richPick = choose(richBuilds);
       if (richPick) return richPick;
+      if ((state.gold[me] || 0) >= 80 && (state.food[me] || 0) >= 1) {
+        var richClaim = claimForBuild();
+        if (richClaim) return richClaim;
+      }
     }
 
     /* 0b. 外交：只在电脑之间进行，每回合最多一条；消息只对收发双方可见，人类看不到也发不了。 */
@@ -5589,7 +5678,7 @@ var GameCore = (function () {
       }
       var dMaxMines = dNeeds.mineCap;
       var dNeedsSlot = dEmptyCells === 0 && (dCounts.barracks < dNeeds.barracksTarget || dInc.food < dNeeds.foodTarget);
-      var dRichTier = Math.min(3, Math.floor(gold / 500));
+      var dRichTier = Math.min(3, Math.floor(Math.max(0, gold - 50) / 250));
       var dKeepMines = Math.max(1, dMaxMines - dRichTier);
       for (var de2 = 0; de2 < own.length; de2++) {
         var dci = own[de2], dcell = state.cells[dci];
@@ -5652,10 +5741,11 @@ var GameCore = (function () {
           }
           if (!dAdjCap) dScore = 14 + dRefund * 0.12;
         }
-        /* ③ 富余矿场：金≥500 后按 500 一档递减保留上限（最多保留 1 座）。
-           需要腾格（无空地且缺粮或兵营）时，金≥500 即可拆；金≥1000 时即使暂无缺口也清理富余矿场。 */
-        if (!dScore && dBuilding === 'mine' && !dNeeded && gold >= 500 && dCounts.mine > 1 && dCounts.mine > dKeepMines && (dNeedsSlot || gold >= 1000) && enemyDist[dci] >= 2 && dAdjEnemy.count === 0 && !buildSiteUnsafe(dci, 1)) {
-          dScore = 12 + dRefund * 0.05 + dRichTier * 2 - dLevel * 0.4 + Math.min(4, (gold - 500) * 0.002);
+        /* ③ 富余矿场（v1.36 放宽）：金≥300 起按每 250 金一档递减保留上限（至少保留 1 座，金越多保留越少）。
+           需要腾格（无空地且缺粮或兵营）时金≥300 即可拆；金≥600 时即使还有空格也清理富余矿场。
+           需要的矿（金银不足 250 且收入未达目标）不拆；贴脸或两步内会被敌对拿走的矿也不拆。 */
+        if (!dScore && dBuilding === 'mine' && !dNeeded && gold >= 300 && dCounts.mine > 1 && dCounts.mine > dKeepMines && (dNeedsSlot || gold >= 600) && enemyDist[dci] >= 2 && dAdjEnemy.count === 0 && !buildSiteUnsafe(dci, 1)) {
+          dScore = 14 + dRefund * 0.05 + dRichTier * 2 - dLevel * 0.4 + Math.min(4, (gold - 300) * 0.003);
         }
         if (dScore > 0) demos.push({ type: 'demolish', seat: me, cell: dci, score: dScore + random() * 0.2 });
       }
@@ -5701,9 +5791,11 @@ var GameCore = (function () {
            有需求上限兜底，不会再把所有空格铺满。简单难度更保守。贴脸格只建碉堡。 */
         /* 金银富余（120 金以上）时，只要不在贴脸格且对手本回合拿不下，就允许把余钱建成农田/矿场，
            即使该格处在对手两步威胁内；避免“有地有钱却因为过于保守而一直空着”。 */
+        /* v1.36：金银很多时，连贴脸但有守军（≥3）、且对手本回合拿不下的格子也允许把余钱建成农田/矿场，
+           避免“有钱、有己方空格却一直不建”。 */
         var econAllowed = level === 'easy'
           ? (!siteUnsafe && !immediateUnsafe && (safety >= 4 || (safety === 3 && garrison >= 4)))
-          : (!immediateUnsafe && safety >= 2 && (!siteUnsafe || fgold >= 120));
+          : (!immediateUnsafe && ((safety >= 2 && (!siteUnsafe || fgold >= 120)) || (fgold >= 160 && safety >= 1 && garrison >= 3)));
         if (fgold >= costMine && counts.mine < maxMines && finc.gold < fNeeds.goldTarget && gold < 250 && econAllowed && demoTypes[ci] !== 'mine') {
           builds.push({ type: 'build', seat: me, cell: ci, building: 'mine', score: 8 + safeBonus + garrisonBonus + style.economy * 4 + (fgold < 100 ? 3 : 0) - counts.mine * 2 - (costMine > CONFIG.buildings.mine.cost ? 1.5 : 0) });
         }
@@ -7886,7 +7978,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     el.btnEditorCaps = $('btn-editor-caps');
     el.editorCapColor = $('editor-cap-color');
     el.editorCapCustom = $('editor-cap-custom');
+    el.editorMapName = $('editor-map-name');
+    el.btnEditorStore = $('btn-editor-store');
     el.btnEditorSave = $('btn-editor-save');
+    el.setupMapLibrary = $('setup-map-library');
+    el.screenSaves = $('screen-saves');
+    el.saveList = $('save-list');
+    el.saveCount = $('save-count');
+    el.btnSaveGame = $('btn-save-game');
+    el.btnTutNext = $('btn-tut-next');
     el.setupSeats = $('setup-seats');
     el.setupPlayerCount = $('setup-player-count');
     el.setupPresets = $('setup-presets');
@@ -7933,6 +8033,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     if (el.screenHistory) el.screenHistory.classList.toggle('active', name === 'history');
     if (el.screenHistorySetup) el.screenHistorySetup.classList.toggle('active', name === 'history-setup');
     if (el.screenReplays) el.screenReplays.classList.toggle('active', name === 'replays');
+    if (el.screenSaves) el.screenSaves.classList.toggle('active', name === 'saves');
     document.body.style.overflow = name === 'game' ? 'hidden' : 'auto';
     if (name === 'game') {
       setTimeout(drawBoard, 30);
@@ -8167,6 +8268,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       el.btnStartGame.textContent = spectateSetup ? '创建观战房并进入大厅 →' : (onlineSetup ? '创建房间并进入大厅 →' : '进入战场 →');
       if (spectateSetup) { el.btnStartGame.disabled = false; el.btnStartGame.title = ''; }
     }
+    renderMapLibrary();
   }
 
   function setPreset(humans) {
@@ -8314,7 +8416,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
         '<select data-h-level="' + i + '"' + (isHuman ? ' disabled' : '') + '>' +
           ['easy', 'normal', 'hard', 'hell'].map(function (k) { return '<option value="' + k + '"' + ((st.level || 'normal') === k ? ' selected' : '') + '>电脑·' + AI_LEVELS[k] + '</option>'; }).join('') +
         '</select>' +
-        '<div class="hseat-stats">领地 ' + s.ownedCount + ' 格 · 初始兵力 ' + total + '（都城 ' + s.capitalTroops + '）· 粮 ' + s.food + ' · 金 ' + s.gold + ' · 固定 AI 风格</div>' +
+         '<div class="hseat-stats">领地 ' + s.ownedCount + ' 格 · 初始兵力 ' + total + '（都城 ' + s.capitalTroops + '）· 粮 ' + s.food + ' · 金 ' + s.gold + ' · 随机 AI 风格（每局按种子生成）</div>' +
       '</div>';
     });
     $('hsetup-seats').innerHTML = html;
@@ -8484,7 +8586,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     } else {
       for (var j = 0; j < w * h; j++) mask.push(1);
     }
-    app.editor = { width: w, height: h, mask: mask, capitalsByColor: caps, capColor: COLORS[0], capMode: false };
+    app.editor = { width: w, height: h, mask: mask, capitalsByColor: caps, capColor: COLORS[0], capMode: false, mapId: (saved && saved.mapId) || null, mapName: (saved && saved.mapName) || '' };
     app.editorPaint = false;
     renderEditor();
     showScreen('editor');
@@ -8515,6 +8617,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       el.editorCapColor.style.color = cc;
     }
     if (el.editorCapCustom) el.editorCapCustom.value = (Core.normalizeColor(ed.capColor) || COLORS[0]);
+    if (el.editorMapName && document.activeElement !== el.editorMapName) el.editorMapName.value = ed.mapName || '';
     updateEditorStatus();
   }
 
@@ -8535,6 +8638,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     el.editorStatus.textContent = txt;
     el.editorStatus.className = 'editor-status ' + (bad ? 'bad' : 'ok');
     if (el.btnEditorSave) el.btnEditorSave.disabled = bad;
+    if (el.btnEditorStore) el.btnEditorStore.disabled = bad;
   }
 
   function paintEditorCell(idx, val) {
@@ -8604,15 +8708,113 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     if (!ed) return;
     var capsSave = {};
     for (var sk in (ed.capitalsByColor || {})) if (Object.prototype.hasOwnProperty.call(ed.capitalsByColor, sk)) capsSave[sk] = ed.capitalsByColor[sk];
-    var chk = Core.validateCustomMap({ width: ed.width, height: ed.height, mask: ed.mask, capitalsByColor: capsSave });
+    var chk = editorValidate();
     if (!chk.ok) { toast(chk.reason, true); return; }
-    app.settings.customMap = { width: chk.width, height: chk.height, mask: Array.prototype.slice.call(chk.mask), landCount: chk.landCount, capitals: (chk.capitals || []).slice(), capitalsByColor: chk.capitalsByColor || {} };
-    app.settings.shape = 'custom';
-    app.settings.width = chk.width;
-    app.settings.height = chk.height;
+    applyEditorMapToSettings(chk);
     showScreen('setup');
     renderSetup();
     toast('自定义地图已保存：' + chk.width + '×' + chk.height + '，可通行 ' + chk.landCount + ' 格' + ((chk.capitals && chk.capitals.length) ? ('，固定首都 ' + chk.capitals.length + ' 个（按颜色绑定）') : '，首都自动分散') + '。');
+  }
+
+  function editorValidate() {
+    var ed = app.editor;
+    if (!ed) return { ok: false, reason: '没有正在编辑的地图。' };
+    var capsSave = {};
+    for (var sk in (ed.capitalsByColor || {})) if (Object.prototype.hasOwnProperty.call(ed.capitalsByColor, sk)) capsSave[sk] = ed.capitalsByColor[sk];
+    return Core.validateCustomMap({ width: ed.width, height: ed.height, mask: ed.mask, capitalsByColor: capsSave });
+  }
+  function applyEditorMapToSettings(chk) {
+    var ed = app.editor;
+    var name = (ed && ed.mapName) ? String(ed.mapName).trim().slice(0, 16) : '';
+    var cm = { width: chk.width, height: chk.height, mask: Array.prototype.slice.call(chk.mask), landCount: chk.landCount, capitals: (chk.capitals || []).slice(), capitalsByColor: chk.capitalsByColor || {} };
+    if (ed && ed.mapId) { cm.mapId = ed.mapId; cm.mapName = name || '自定义地图'; }
+    else if (name) { cm.mapName = name; }
+    app.settings.customMap = cm;
+    app.settings.shape = 'custom';
+    app.settings.width = chk.width;
+    app.settings.height = chk.height;
+    return cm;
+  }
+
+  /* ---------- 地图库（本机保存，最多 8 张） ---------- */
+  var MAP_KEY = 'zst_maps_v1', MAP_MAX = 8;
+  function mapStoreRead() {
+    try {
+      var raw = localStorage.getItem(MAP_KEY);
+      if (!raw) return [];
+      var obj = JSON.parse(raw);
+      var list = (obj && obj.list) || [];
+      if (!Array.isArray(list)) return [];
+      return list.filter(function (r) { return r && r.v === 1 && r.mask && r.width >= CONFIG.minDim && r.width <= CONFIG.maxDim && r.height >= CONFIG.minDim && r.height <= CONFIG.maxDim; }).slice(0, MAP_MAX);
+    } catch (e) { return []; }
+  }
+  function mapStoreWrite(list) {
+    try { localStorage.setItem(MAP_KEY, JSON.stringify({ v: 1, list: list.slice(0, MAP_MAX) })); return true; } catch (e) { return false; }
+  }
+  function mapCapCount(rec) { return rec.capitalsByColor ? Object.keys(rec.capitalsByColor).length : ((rec.capitals && rec.capitals.length) || 0); }
+  function renderMapLibrary() {
+    if (!el.setupMapLibrary) return;
+    var list = mapStoreRead();
+    if (!list.length) {
+      el.setupMapLibrary.innerHTML = '<div class="map-lib-title">地图库（最多 ' + MAP_MAX + ' 张）</div><div class="map-lib-empty">还没有保存的地图。打开地图编辑器画好后，点“保存到地图库”。</div>';
+      return;
+    }
+    var cur = app.settings.customMap;
+    el.setupMapLibrary.innerHTML = '<div class="map-lib-title">地图库（最多 ' + MAP_MAX + ' 张）</div>' + list.map(function (r, idx) {
+      var on = !!(cur && cur.mapId && cur.mapId === r.id);
+      var capN = mapCapCount(r);
+      return '<div class="map-lib-item' + (on ? ' on' : '') + '">' +
+        '<span class="map-lib-name">' + esc(r.name || '未命名地图') + '</span>' +
+        '<button type="button" class="pbtn small' + (on ? ' primary' : '') + '" data-map-load="' + idx + '">' + (on ? '已选用' : '载入') + '</button>' +
+        '<button type="button" class="pbtn small" data-map-del="' + idx + '">删除</button>' +
+        '<span class="map-lib-meta">' + r.width + '×' + r.height + ' · 可通行 ' + r.landCount + ' 格' + (capN ? (' · 固定首都 ' + capN + ' 个（按颜色）') : '') + ' · ' + esc(replayDateText(r.savedAt)) + '</span></div>';
+    }).join('');
+  }
+  function loadMapFromLibrary(idx) {
+    var list = mapStoreRead(), rec = list[idx];
+    if (!rec) return;
+    var chk = Core.validateCustomMap({ width: rec.width, height: rec.height, mask: rec.mask, capitalsByColor: rec.capitalsByColor || {} });
+    if (!chk.ok) { toast('这张地图无法使用：' + chk.reason, true); return; }
+    app.settings.customMap = { width: chk.width, height: chk.height, mask: Array.prototype.slice.call(chk.mask), landCount: chk.landCount, capitals: (chk.capitals || []).slice(), capitalsByColor: chk.capitalsByColor || {}, mapId: rec.id, mapName: rec.name || '未命名地图' };
+    app.settings.shape = 'custom';
+    app.settings.width = chk.width;
+    app.settings.height = chk.height;
+    renderSetup();
+    toast('已载入地图：' + (rec.name || '未命名地图') + '（' + chk.width + '×' + chk.height + '，可通行 ' + chk.landCount + ' 格）。');
+  }
+  function deleteMapFromLibrary(idx) {
+    var list = mapStoreRead(), rec = list[idx];
+    if (!rec) return;
+    openModal('<div class="modal-title">删除地图</div>' +
+      '<p class="modal-desc">确定删除地图库里的「' + esc(rec.name || '未命名地图') + '」吗？删除后无法恢复' + ((app.settings.customMap && app.settings.customMap.mapId === rec.id) ? '；当前已选用的地图会保留到刷新或切换前' : '') + '。</p>' +
+      '<div class="modal-actions"><button class="pbtn" id="map-del-cancel">取消</button><button class="pbtn danger" id="map-del-ok">删除</button></div>');
+    $('map-del-cancel').onclick = function () { closeModal(true); };
+    $('map-del-ok').onclick = function () {
+      var l2 = mapStoreRead().filter(function (r) { return r.id !== rec.id; });
+      mapStoreWrite(l2);
+      if (app.settings.customMap && app.settings.customMap.mapId === rec.id) { delete app.settings.customMap.mapId; delete app.settings.customMap.mapName; }
+      closeModal(true); renderSetup(); toast('已从地图库删除。');
+    };
+  }
+  function storeEditorMap() {
+    var ed = app.editor;
+    if (!ed) return;
+    var chk = editorValidate();
+    if (!chk.ok) { toast(chk.reason, true); return; }
+    var list = mapStoreRead();
+    var nm = (el.editorMapName && el.editorMapName.value.trim()) ? el.editorMapName.value.trim().slice(0, 16) : (ed.mapName || '');
+    if (!nm) nm = '自定义地图 ' + (list.length + 1);
+    var id = ed.mapId || ('map-' + Date.now() + '-' + Math.floor(Math.random() * 1e6));
+    ed.mapId = id; ed.mapName = nm;
+    var rec = { v: 1, id: id, name: nm, savedAt: Date.now(), width: chk.width, height: chk.height, mask: Array.prototype.slice.call(chk.mask), landCount: chk.landCount, capitals: (chk.capitals || []).slice(), capitalsByColor: chk.capitalsByColor || {} };
+    list = list.filter(function (r) { return r.id !== id; });
+    list.unshift(rec);
+    while (list.length > MAP_MAX) list.pop();
+    while (list.length && !mapStoreWrite(list)) list.pop();
+    applyEditorMapToSettings(chk);
+    if (el.editorMapName) el.editorMapName.value = nm;
+    renderEditor();
+    toast('已保存到地图库：' + nm + '（本机共 ' + mapStoreRead().length + ' 张，最多 ' + MAP_MAX + ' 张）。');
   }
 
   /* ---------- 天灾画面特效 ---------- */
@@ -8708,6 +8910,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     stopAi();
     closeModal(true);
     closeManual();
+    clearAutoSave();
     app.tutorial = null;
     TUT = [];
     app.online = onlineInfo || null;
@@ -8980,6 +9183,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       el.btnPauseAi.classList.toggle('hidden', !pauseable);
       el.btnPauseAi.textContent = app.aiPaused ? '继续观战' : '暂停观战';
       el.btnPauseAi.classList.toggle('paused', !!app.aiPaused);
+    }
+    if (el.btnSaveGame) {
+      el.btnSaveGame.classList.toggle('hidden', !(s.phase === 'playing' && !app.tutorial && !app.replayViewer && (!app.online || app.online.role === 'host')));
     }
     var spSuf = app.aiSpeed > 1 ? ' · ' + app.aiSpeed + '×' : '';
     var speedable = s.phase === 'playing' && !app.tutorial && !app.replayViewer && (onlineSpecHost || (!app.online && countHumanAlive() === 0));
@@ -9691,8 +9897,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     el.btnEndTurn.classList.toggle('pulse', canAct() && !app.tutorial);
     if (el.btnDiplo) {
       var dv2 = diplomacyV2On(app.state);
-      el.btnDiplo.classList.toggle('hidden', !dv2 || !!app.tutorial || !!app.replayViewer);
-      if (dv2 && !app.tutorial && !app.replayViewer) {
+      el.btnDiplo.classList.toggle('hidden', !dv2 || !!app.replayViewer);
+      if (dv2 && !app.replayViewer) {
         var dRound = app.state.round;
         var dOdd = (dRound % 2) === 1;
         var dUsed = app.state.diplo.changeRound && app.state.diplo.changeRound[app.state.currentSeat] === dRound;
@@ -9708,6 +9914,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     renderLog();
     renderPanel();
     drawBoard();
+    scheduleAutoSave();
   }
 
   /* ---------- 选中 / 点击 ---------- */
@@ -10060,7 +10267,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       '<div class="modal-actions"><button class="pbtn" id="relo-cancel">取消</button><button class="pbtn primary" id="relo-ok">确认迁都（本局唯一一次）</button></div>';
     openModal(html, { after: function () {
       $('relo-cancel').onclick = function () { closeModal(); };
-      $('relo-ok').onclick = function () { closeModal(); doAction({ type: 'relocate', seat: s.currentSeat, cell: idx }); };
+      $('relo-ok').onclick = function () {
+        closeModal();
+        var cur = app.state;
+        if (!cur) return;
+        var again = Core.canRelocate(cur, cur.currentSeat, idx);
+        if (!again.ok) { toast(again.reason || '现在不能迁都。', true); return; }
+        doAction({ type: 'relocate', seat: cur.currentSeat, cell: idx });
+      };
     } });
   }
 
@@ -10505,6 +10719,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     app.aiPaused = false;
     stopAi();
     closeModal(true);
+    clearAutoSave();
     saveCompletedReplay();
     renderAll();
     setTimeout(showResult, 650);
@@ -10635,6 +10850,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       replayRecordAction(a);
       app.aiActions++;
       app.lastAction = { type: a.type, from: a.from, to: a.to, cell: a.cell, at: Date.now() };
+      scheduleAutoSave();
       if (s.phase === 'over') {
         app.busy = true;
         renderAll();
@@ -10798,6 +11014,324 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
           toast('回放已删除。');
         };
       } });
+  }
+  /* ================= 本地存档（同机与联机房主互通，自动/手动，最多 8 条） ================= */
+  var SAVE_KEY = 'zst_saves_v1', SAVE_MAX = 8, autoSaveTimer = null;
+  function saveStoreRead() {
+    try {
+      var raw = window.localStorage.getItem(SAVE_KEY);
+      if (!raw) return [];
+      var data = JSON.parse(raw);
+      if (!data || !Array.isArray(data.list)) return [];
+      return data.list.filter(function (r) { return r && r.v === 1 && r.state && r.settings; }).slice(0, SAVE_MAX);
+    } catch (e) { return []; }
+  }
+  function saveStoreWrite(list) {
+    try { window.localStorage.setItem(SAVE_KEY, JSON.stringify({ v: 1, list: list.slice(0, SAVE_MAX) })); return true; } catch (e) { return false; }
+  }
+  function saveNewId() { return 's' + Date.now().toString(36) + Math.floor(Math.random() * 1e9).toString(36); }
+  function canSaveGame() {
+    if (!app.state || app.state.phase !== 'playing') return false;
+    if (app.tutorial || app.replayViewer) return false;
+    if (app.online) return app.online.role === 'host';
+    return true;
+  }
+  function saveSeatsFromState(s) {
+    return s.players.map(function (p, i) {
+      var base = (app.settings && app.settings.seats && app.settings.seats[i]) || {};
+      return {
+        kind: p.kind === 'human' ? 'human' : 'ai',
+        level: p.level || 'normal',
+        name: (s.mode === 'history' ? p.name : (p.name || ('玩家' + (i + 1)))),
+        boost: base.boost || 1,
+        color: p.color || pcolor(i),
+        ruler: p.ruler || null,
+        nickname: p.ruler || null
+      };
+    });
+  }
+  function buildSaveRecord(auto) {
+    if (!canSaveGame()) return null;
+    var s = app.state;
+    var isOnline = !!(app.online && app.online.role === 'host');
+    var hostSeat = isOnline ? app.online.seat : (Number(app.settings && app.settings.hostSeat) || 0);
+    if (!(s.players[hostSeat] && s.players[hostSeat].kind === 'human')) {
+      for (var hs = 0; hs < s.players.length; hs++) if (s.players[hs].kind === 'human') { hostSeat = hs; break; }
+    }
+    var st = cloneData(s);
+    if (st.log && st.log.length > 240) st.log = st.log.slice(-240);
+    var setg = cloneData(app.settings || {});
+    setg.mode = s.mode === 'history' ? 'history' : 'normal';
+    setg.hostSeat = hostSeat;
+    setg.seats = saveSeatsFromState(s);
+    setg.width = s.width; setg.height = s.height;
+    if (s.mode === 'history') {
+      setg.scenarioId = s.scenarioId || setg.scenarioId;
+      setg.scenarioTitle = s.scenarioTitle || setg.scenarioTitle;
+      setg.scenarioEra = s.scenarioEra || setg.scenarioEra;
+      setg.shape = 'rect'; setg.customMap = null;
+    } else {
+      setg.shape = s.shape || 'rect';
+      if (s.shape !== 'custom' && s.shape !== 'template') setg.customMap = null;
+      if (s.shape === 'irregular') { setg.cellCount = s.landCount; }
+    }
+    var curName = pname(s.currentSeat);
+    var title = (s.mode === 'history' ? ((s.scenarioTitle || '历史还原') + ' · ') : '') + '第 ' + s.round + ' 回合 · ' + curName + ' 行动中';
+    return {
+      v: 1,
+      id: saveNewId(),
+      savedAt: Date.now(),
+      auto: !!auto,
+      online: isOnline,
+      mode: s.mode === 'history' ? 'history' : 'normal',
+      hostSeat: hostSeat,
+      round: s.round,
+      currentSeat: s.currentSeat,
+      seed: s.mode === 'history' ? null : s.seed,
+      mapText: replayMapText(s),
+      title: title,
+      titleColor: ptcolor(s.currentSeat),
+      scenarioTitle: s.scenarioTitle || null,
+      scenarioEra: s.scenarioEra || null,
+      players: s.players.map(function (p, i) { return { name: pname(i), color: pcolor(i), sub: psub(i), kind: p.kind }; }),
+      settings: setg,
+      state: st,
+      rngs: (app.rngs || []).map(function (r) { try { return (r && typeof r.getState === 'function') ? r.getState() : null; } catch (e) { return null; } }),
+      replay: app.replay ? cloneData(app.replay) : null
+    };
+  }
+  function savePutRecord(rec, replaceId) {
+    var list = saveStoreRead();
+    if (replaceId) list = list.filter(function (x) { return x.id !== replaceId; });
+    list.unshift(rec);
+    while (list.length > SAVE_MAX) {
+      var dropped = list.pop();
+      if (dropped && app.autoSaveId === dropped.id) app.autoSaveId = null;
+    }
+    while (list.length) {
+      if (saveStoreWrite(list)) return true;
+      var d2 = list.pop();
+      if (d2 && app.autoSaveId === d2.id) app.autoSaveId = null;
+    }
+    return false;
+  }
+  function doAutoSave(force) {
+    if (!canSaveGame()) return false;
+    var s = app.state;
+    var key = [s.round, s.turnSeq, s.actionSeq, s.currentSeat].join(':');
+    if (!force && app.autoSaveId && app.lastAutoKey === key) return false;
+    var rec = null;
+    try { rec = buildSaveRecord(true); } catch (e) { return false; }
+    if (!rec) return false;
+    var replaceId = app.autoSaveId || null;
+    if (replaceId) rec.id = replaceId;
+    var ok = savePutRecord(rec, replaceId);
+    if (ok) {
+      app.autoSaveId = rec.id;
+      app.lastAutoKey = key;
+      return true;
+    }
+    return false;
+  }
+  function scheduleAutoSave(force) {
+    if (autoSaveTimer) { clearTimeout(autoSaveTimer); autoSaveTimer = null; }
+    if (!canSaveGame()) return;
+    if (force) { doAutoSave(true); return; }
+    autoSaveTimer = setTimeout(function () { autoSaveTimer = null; doAutoSave(false); }, 700);
+  }
+  function clearAutoSave() {
+    if (autoSaveTimer) { clearTimeout(autoSaveTimer); autoSaveTimer = null; }
+    if (app.autoSaveId) {
+      var list = saveStoreRead().filter(function (x) { return x.id !== app.autoSaveId; });
+      saveStoreWrite(list);
+    }
+    app.autoSaveId = null;
+    app.lastAutoKey = null;
+  }
+  function manualSaveGame() {
+    if (!canSaveGame()) { toast('当前不能保存（只有进行中的本地对局或联机房主对局可以保存）。', true); return; }
+    var rec = null;
+    try { rec = buildSaveRecord(false); } catch (e) { rec = null; }
+    if (!rec) { toast('保存失败，请重试。', true); return; }
+    if (savePutRecord(rec, null)) toast('已保存到本机：' + rec.title + '（可在主菜单“继续游戏”读取）。');
+    else toast('保存失败：浏览器本地存储空间不足。', true);
+    renderSaveList();
+  }
+  function renderSaveList() {
+    if (!el.saveList) return;
+    var list = saveStoreRead();
+    if (el.saveCount) el.saveCount.textContent = list.length ? ('已保存 ' + list.length + ' 条 · 最多保留 ' + SAVE_MAX + ' 条') : ('最多保留 ' + SAVE_MAX + ' 条');
+    if (!list.length) {
+      el.saveList.innerHTML = '<div class="replay-empty"><div class="replay-empty-title">还没有存档</div>' +
+        '<div class="replay-empty-text">进行中的同机对局、历史战役或联机房主对局会自动保存到本机浏览器（轮次变化或每次行动后）。<br>也可以在对局中点顶栏“保存”手动存档；教程与联机客户端不保存。</div></div>';
+      return;
+    }
+    el.saveList.innerHTML = list.map(function (r, idx) {
+      var seedTxt = r.seed != null ? (' · 种子 ' + esc(String(r.seed))) : '';
+      var players = (r.players || []).map(function (p) {
+        return '<span class="replay-player"><i style="background:' + esc(p.color || '#888') + '"></i>' + esc(p.name || '') + '</span>';
+      }).join('');
+      var tags = r.auto ? '<span class="save-tag auto">自动存档</span>' : '<span class="save-tag">手动存档</span>';
+      if (r.online) tags += '<span class="save-tag online">联机</span>';
+      if (r.mode === 'history') tags += '<span class="save-tag">历史战役</span>';
+      var onlineOk = (r.players || []).some(function (p) { return p.kind === 'human'; });
+      return '<div class="replay-card">' +
+        '<div class="replay-card-main">' +
+        '<div class="replay-card-title" style="color:' + esc(r.titleColor || '#f2f2f2') + '">★ ' + esc(r.title || '对局存档') + '</div>' +
+        '<div class="replay-card-sub">' + tags + ' ' + esc(r.mapText || '对局') + ' · 第 ' + (r.round || 0) + ' 回合 · ' + esc(replayDateText(r.savedAt)) + seedTxt + '</div>' +
+        '<div class="replay-card-players">' + players + '</div></div>' +
+        '<div class="replay-card-actions"><button class="pbtn small primary" data-save-local="' + idx + '">继续</button>' +
+        (onlineOk ? '<button class="pbtn small" data-save-online="' + idx + '">联机继续</button>' : '') +
+        '<button class="pbtn small" data-save-del="' + idx + '">删除</button></div></div>';
+    }).join('');
+  }
+  function openSavesScreen() {
+    closeModal(true);
+    closeManual();
+    stopReplayViewer();
+    app.replay = null;
+    renderSaveList();
+    showScreen('saves');
+  }
+  function deleteSaveConfirm(rec) {
+    openModal('<div class="modal-title">删除存档</div>' +
+      '<p class="modal-desc">确定删除「' + esc(rec.title || '对局存档') + ' · ' + esc(replayDateText(rec.savedAt)) + '」吗？删除后无法恢复。</p>' +
+      '<div class="modal-actions"><button class="pbtn" id="save-del-cancel">取消</button><button class="pbtn danger" id="save-del-ok">删除</button></div>',
+      { narrow: true, after: function () {
+        $('save-del-cancel').onclick = function () { closeModal(true); };
+        $('save-del-ok').onclick = function () {
+          var arr = saveStoreRead().filter(function (x) { return x.id !== rec.id; });
+          saveStoreWrite(arr);
+          if (app.autoSaveId === rec.id) { app.autoSaveId = null; app.lastAutoKey = null; }
+          closeModal(true);
+          renderSaveList();
+          toast('存档已删除。');
+        };
+      } });
+  }
+  function resetGameTransient() {
+    app.selected = null;
+    app.hover = null;
+    app.lastAction = null;
+    app.busy = false;
+    app.paused = false;
+    app.aiPaused = false;
+    app.aiSpeed = 1;
+    app.diploAutoKey = null;
+    app.gameOverShown = false;
+    app.aiSeat = -1;
+    app.aiMemo = new Set();
+    app.aiActions = 0;
+    el.spectatorBanner.classList.add('hidden');
+    el.boardHint.classList.add('hidden');
+  }
+  function restoreRngsFromSave(rec, state) {
+    var seed = state.seed || 1;
+    var arr = (rec.rngs && rec.rngs.length === state.players.length) ? rec.rngs : null;
+    return state.players.map(function (p, i) {
+      var r = Core.makeRng((seed * 2654435761 + i * 7919 + 17) >>> 0);
+      if (arr && arr[i] != null && typeof r.setState === 'function') { try { r.setState(arr[i]); } catch (e) {} }
+      return r;
+    });
+  }
+  function restoreLocalSave(rec) {
+    if (!rec || !rec.state) { toast('存档内容无效。', true); return false; }
+    try {
+      stopAi();
+      stopReplayViewer();
+      closeModal(true);
+      closeManual();
+      stopFx();
+      app.tutorial = null;
+      TUT = [];
+      app.online = null;
+      app.setupContext = 'local';
+      app.state = cloneData(rec.state);
+      app.settings = cloneData(rec.settings || {});
+      if (rec.mode === 'history') app.settings.mode = 'history'; else app.settings.mode = 'normal';
+      app.settings.shape = app.state.shape || app.settings.shape || 'rect';
+      app.settings.width = app.state.width; app.settings.height = app.state.height;
+      app.rngs = restoreRngsFromSave(rec, app.state);
+      app.replay = rec.replay ? cloneData(rec.replay) : { initial: cloneData(app.state), actions: [], saved: false };
+      app.autoSaveId = rec.auto ? rec.id : null;
+      app.lastAutoKey = null;
+      resetGameTransient();
+      showScreen('game');
+      renderAll();
+      setTimeout(function () { drawBoard(); }, 40);
+      startTurnFlow(true);
+      toast('已读取' + (rec.auto ? '自动' : '手动') + '存档：' + (rec.title || '对局') + '。');
+      return true;
+    } catch (e) {
+      toast('读取存档失败：' + ((e && e.message) || '存档损坏'), true);
+      return false;
+    }
+  }
+  function resumeOnlineSaveGame(rec, hostSeat, clients) {
+    if (!rec || !rec.state || rec.state.phase !== 'playing') throw new Error('存档无效或对局已结束');
+    stopAi(); stopReplayViewer(); closeModal(true); closeManual(); stopFx();
+    app.tutorial = null; TUT = [];
+    var st = cloneData(rec.state);
+    var hs = Number(hostSeat);
+    if (!(hs >= 0 && hs < st.players.length) || !st.players[hs] || st.players[hs].kind !== 'human' || !st.players[hs].alive) {
+      hs = -1;
+      for (var k = 0; k < st.players.length; k++) if (st.players[k] && st.players[k].alive && st.players[k].kind === 'human') { hs = k; break; }
+    }
+    if (hs < 0) throw new Error('存档中没有存活的人类座位，无法联机继续');
+    var occupied = {}; occupied[hs] = true;
+    var names = {};
+    (clients || []).forEach(function (c) {
+      if (c && c.seat != null && c.seat !== hs && st.players[c.seat] && st.players[c.seat].alive) { occupied[c.seat] = true; names[c.seat] = c.name || ''; }
+    });
+    for (var i = 0; i < st.players.length; i++) {
+      var p = st.players[i];
+      if (!p) continue;
+      if (i === hs || occupied[i]) {
+        p.kind = 'human';
+        if (!st.mode || st.mode !== 'history') {
+          if (names[i]) p.name = names[i];
+          p.aiStyle = null; p.level = 'normal';
+        } else if (names[i]) { p.ruler = names[i]; }
+      } else if (p.kind === 'human') {
+        p.kind = 'ai'; p.level = 'normal';
+        if (st.mode !== 'history') p.aiStyle = null;
+      }
+    }
+    var base = cloneData(rec.settings || {});
+    base.mode = (st.mode === 'history') ? 'history' : 'normal';
+    base.hostSeat = hs;
+    base.width = st.width; base.height = st.height;
+    base.shape = st.shape || 'rect';
+    if (base.mode === 'history') {
+      base.scenarioId = st.scenarioId || base.scenarioId; base.scenarioTitle = st.scenarioTitle || base.scenarioTitle; base.scenarioEra = st.scenarioEra || base.scenarioEra;
+    } else { base.mode = 'normal'; }
+    base.seats = st.players.map(function (p, idx) {
+      var old = (rec.settings && rec.settings.seats && rec.settings.seats[idx]) || {};
+      return {
+        kind: (p.alive && p.kind === 'human') ? 'human' : 'ai',
+        level: p.level || 'normal',
+        name: (base.mode === 'history' ? p.name : (p.name || ('玩家' + (idx + 1)))),
+        boost: old.boost || 1,
+        color: p.color || pcolor(idx),
+        ruler: p.ruler || null, nickname: p.ruler || null
+      };
+    });
+    app.settings = cloneData(base);
+    app.state = st;
+    app.rngs = restoreRngsFromSave(rec, st);
+    app.replay = rec.replay ? cloneData(rec.replay) : { initial: cloneData(st), actions: [], saved: false };
+    app.online = { role: 'host', seat: hs, roomCode: (window.GameOnline && window.GameOnline._state.roomCode) || null, clientId: 'host', spectator: false };
+    app.autoSaveId = null;
+    app.lastAutoKey = null;
+    app.setupContext = 'local';
+    resetGameTransient();
+    showScreen('game');
+    renderAll();
+    setTimeout(function () { drawBoard(); }, 40);
+    if (window.GameOnline && window.GameOnline.onHostGameStart) window.GameOnline.onHostGameStart();
+    startTurnFlow(true);
+    toast('联机继续存档：' + (rec.title || '对局') + '。等待好友加入后可点击大厅“开始游戏”。');
+    return true;
   }
   function replayDescribe(entry, res) {
     if (!entry) return '开局 · ' + pname(app.state.currentSeat) + ' 先手';
@@ -11075,6 +11609,36 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
         text: '点击“结束回合”，红方会让过。再轮到你时进入第 3 回合：首都 +1 粮 +20 金 +5 兵，Lv.2 田地 +2 粮。本步目标：7 粮、50 金。',
         hint: '点击右下角“结束回合”→ 确认。',
         check: function (st) { return st.round === 3 && st.currentSeat === 0 && st.food[0] === 7 && st.gold[0] === 50; }
+      },
+      {
+        from: null, to: null, next: true,
+        title: '资源与建筑',
+        text: '粮草用于调遣、攻击和占领（各 1 粮）；金银只用于建造、升级和迁都。每回合开始，首都 +1 粮、+20 金、+5 兵；农田每回合 +1 粮（Lv.2 +2、Lv.3 +3），兵营在本格 +10 兵（Lv.2 +20、Lv.3 +30），矿场 +20 金（Lv.2 +40、Lv.3 +60），碉堡不生产、防守时每 1 兵抵消 2 兵。造价：农田 35 金、兵营 25 金、矿场 40 金、碉堡 50 金。',
+        hint: '选中自己的格子，在右侧“格子情报”里修建或升级建筑。'
+      },
+      {
+        from: null, to: null, next: true,
+        title: '升级、拆除与迁都',
+        text: '非首都建筑最高 Lv.3：升到 Lv.2 花原价，升到 Lv.3 花双倍价。每回合最多升级 1 个格子，同一格可以连续升级。已有建筑不能替换；拆除返还总投入的一半，每回合拆除次数不限。迁都花 70 金，每局每名玩家限 1 次，且只能在自己的回合进行；旧都变成普通领地，新首都替换原有建筑，被占领则淘汰。',
+        hint: '升级与拆除都在“格子情报”里操作。'
+      },
+      {
+        from: null, to: null, next: true,
+        title: '占领、孤立与天灾',
+        text: '攻击只清空兵力，不改变归属；目标 0 兵后，从相邻己方格按比例调兵进入才能占领（1 粮），调出多少就驻多少，每次至少调 1 兵。有建筑的格子被占领后连同等级一起归你；无主设施可能带 6–10 或 12–20 守军，要先清空再花 1 粮占领。你的非首都格在一次占领后，若周围 8 格没有其他己方领地，会孤立变为无主。天灾每若干玩家回合随机发生：雷暴清空一格，蝗灾夺走田地一半粮草并降 1 级，洪水使 2×2 区域兵力减半并让非首都建筑降 1 级；不会直接淘汰玩家或毁掉首都建筑。',
+        hint: '天灾结果会在回合之间弹出并写入公开战报。'
+      },
+      {
+        from: null, to: null, next: true,
+        title: '外交规则',
+        text: '所有关系公开显示在顶部玩家栏。关系分合作、互不侵犯、敌对：合作与互不侵犯期间双方不能攻击或占领对方领土，必须先宣布敌对；敌对由单方宣布、立即生效。关系和待答提案只在奇数回合处理：每个奇数回合，每名玩家可发起 1 次修改（提案合作/互不侵犯，或宣布敌对），被拒绝或逾期也会消耗本次机会；回答提案不占次数。合作中，只要你自己的回合就可以赠送粮草或金银，不占修改次数。',
+        hint: '点击右侧“外交关系”可以查看完整说明和操作。'
+      },
+      {
+        from: null, to: null, next: true,
+        title: '其他规则与实战',
+        text: '每局 2–8 名玩家，可选矩形、不规则、中国地图模板或自定义地图（宽高 5–20）；座位颜色可自定义，固定首都按颜色匹配。电脑与人类使用完全相同的规则和公开信息，不会获得额外资源或隐藏信息。随机只影响开局、电脑判断、外交回答和天灾，战斗、生产、建造、升级没有随机。历史战役每局开局相同，电脑性格按种子随机；第一回合各国不生产且都城坚守。占领其他所有玩家的首都即可获胜；只剩一名玩家时立即结束。',
+        hint: '现在可以在“设置”里自由配置对局，或从主菜单进入历史战役、联机对战。'
       }
     ];
   }
@@ -11107,9 +11671,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
   function openTutorialIntro() {
     var html = '<div class="result-win"><div class="crown" style="color:#ffe9a8">★</div>' +
       '<div class="win-name" style="color:#ffe9a8">新手教程</div>' +
-      '<div class="win-sub">固定 7×7 局面 · 约 3 分钟</div></div>' +
+      '<div class="win-sub">固定 7×7 局面 · 约 4 分钟</div></div>' +
       '<div class="preview-box">' +
       '<div>你控制<b style="color:#4c86e0">蓝方</b>，目标是占领红方首都 (7,7)。</div>' +
+      '<div>· 先动手完成调遣、合并、外交、攻防、建造与升级，再用 5 步了解其余规则。</div>' +
       '<div>· 点击自己的格子，再点击相邻目标；调遣、攻击、调兵占领各消耗 1 粮草。</div>' +
       '<div>· 开局所有玩家互为“互不侵犯”；关系修改与回答提案只在奇数回合进行，宣布敌对后才能进攻。</div>' +
       '<div>· 攻击只清空兵力；目标 0 兵后从相邻己方格按比例调兵占领，调多少驻多少。</div>' +
@@ -11144,10 +11709,17 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     el.tutText.textContent = d.text;
     el.tutHint.textContent = d.hint ? ('提示：' + d.hint) : '';
     el.btnTutReset = el.btnTutReset || $('btn-tut-reset');
+    if (!el.btnTutNext) el.btnTutNext = $('btn-tut-next');
+    if (el.btnTutReset) el.btnTutReset.classList.toggle('hidden', !!d.next);
+    if (el.btnTutNext) {
+      el.btnTutNext.classList.toggle('hidden', !d.next);
+      el.btnTutNext.textContent = st >= TUT.length - 1 ? '完成教程 →' : '下一步 →';
+    }
   }
 
   function resetTutorialStep() {
     if (!app.tutorial || app.tutorial.done || app.tutorial.step < 1) return;
+    if (TUT[app.tutorial.step] && TUT[app.tutorial.step].next) return;
     var snap = app.tutorial.snapshots[app.tutorial.step];
     if (!snap) return;
     app.state = JSON.parse(snap);
@@ -11228,7 +11800,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     renderAll();
     var html = '<div class="result-win"><div class="crown" style="color:#ffe9a8">★</div>' +
       '<div class="win-name" style="color:#ffe9a8">教程完成</div>' +
-      '<div class="win-sub">你已经掌握调遣、合并、外交、攻击、占领、建造、升级与生产</div></div>' +
+      '<div class="win-sub">你已经掌握调遣、合并、外交、攻击、占领、建造、升级与主要规则</div></div>' +
       '<div class="preview-box">' +
       '<div>接下来可以：</div>' +
       '<div>· 在设置里选择地图、改每个座位的颜色、人数与电脑难度。</div>' +
@@ -11283,7 +11855,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     if (!app.state) { showScreen('menu'); return; }
     var isTut = !!app.tutorial;
     openModal('<h3 class="modal-title">' + (isTut ? '退出教程？' : '退出对局？') + '</h3>' +
-      '<div class="preview-box">' + (isTut ? '教程进度不会保存。' : '当前对局进度不会保存。') + '</div>' +
+      '<div class="preview-box">' + (isTut ? '教程进度不会保存。' : '当前对局会自动保存到本机，退出后可在主菜单“继续游戏”读取。') + '</div>' +
       '<div class="modal-actions"><button class="pbtn" id="exit-cancel">继续游戏</button>' +
       '<button class="pbtn primary" id="exit-ok">退出到主菜单</button></div>',
       { narrow: true, after: function () {
@@ -11292,6 +11864,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       } });
   }
   function exitToMenu() {
+    if (canSaveGame()) doAutoSave(true);
     stopAi();
     stopReplayViewer();
     closeModal(true);
@@ -11360,6 +11933,38 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
 
   function bindEvents() {
     $('btn-start').onclick = function () { closeModal(true); closeManual(); showScreen('mode'); };
+    if ($('btn-saves')) $('btn-saves').onclick = openSavesScreen;
+    if ($('btn-saves-back')) $('btn-saves-back').onclick = function () { showScreen('menu'); };
+    if (el.btnSaveGame) el.btnSaveGame.onclick = manualSaveGame;
+    if (el.saveList) el.saveList.addEventListener('click', function (e) {
+      var lb = e.target.closest('[data-save-local]');
+      if (lb) {
+        var li = parseInt(lb.getAttribute('data-save-local'), 10);
+        var lr = saveStoreRead()[li];
+        if (lr) restoreLocalSave(lr);
+        return;
+      }
+      var ob = e.target.closest('[data-save-online]');
+      if (ob) {
+        var oi = parseInt(ob.getAttribute('data-save-online'), 10);
+        var or = saveStoreRead()[oi];
+        if (or) {
+          if (window.GameOnline && window.GameOnline.hostResumeSave) window.GameOnline.hostResumeSave(or);
+          else toast('联机组件未加载，无法联机继续。', true);
+        }
+        return;
+      }
+      var db = e.target.closest('[data-save-del]');
+      if (db) {
+        var di = parseInt(db.getAttribute('data-save-del'), 10);
+        var dr = saveStoreRead()[di];
+        if (dr) deleteSaveConfirm(dr);
+      }
+    });
+    try {
+      window.addEventListener('pagehide', function () { if (canSaveGame()) doAutoSave(true); });
+      document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && canSaveGame()) doAutoSave(true); });
+    } catch (e) {}
     if ($('btn-replays')) $('btn-replays').onclick = openReplayList;
     if ($('btn-replays-back')) $('btn-replays-back').onclick = function () { showScreen('menu'); };
     if (el.replayList) el.replayList.addEventListener('click', function (e) {
@@ -11426,8 +12031,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     $('btn-manual-close2').onclick = closeManual;
     $('btn-manual-game').onclick = openManual;
     $('btn-menu-game').onclick = requestExit;
-    $('btn-tut-reset').onclick = resetTutorialStep;
-    $('btn-tut-skip').onclick = skipTutorial;
+        $('btn-tut-reset').onclick = resetTutorialStep;
+        $('btn-tut-skip').onclick = skipTutorial;
+        $('btn-tut-next').onclick = tutorialAdvance;
     el.btnEndTurn.onclick = function () {
       if (app.tutorial && !tutorialEndStep()) {
         toast('教程尚未完成，请跟随教程提示。', true);
@@ -11520,9 +12126,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
             if (COLORS[rsi] && typeof rsv === 'number' && rsv >= 0 && rsv < nm.length && nm[rsv]) nc[COLORS[rsi]] = rsv;
           }
         }
-        app.editor = { width: saved.width, height: saved.height, mask: nm, capitalsByColor: nc, capColor: (ed && ed.capColor) || COLORS[0], capMode: false };
+        app.editor = { width: saved.width, height: saved.height, mask: nm, capitalsByColor: nc, capColor: (ed && ed.capColor) || COLORS[0], capMode: false, mapId: saved.mapId || null, mapName: saved.mapName || '' };
       } else {
-        app.editor = { width: 9, height: 9, mask: (function () { var m = []; for (var z = 0; z < 81; z++) m.push(1); return m; })(), capitalsByColor: {}, capColor: COLORS[0], capMode: false };
+        app.editor = { width: 9, height: 9, mask: (function () { var m = []; for (var z = 0; z < 81; z++) m.push(1); return m; })(), capitalsByColor: {}, capColor: COLORS[0], capMode: false, mapId: null, mapName: '' };
       }
       renderEditor();
     };
@@ -11539,6 +12145,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       renderEditor();
     });
     if (el.btnEditorSave) el.btnEditorSave.onclick = saveEditorMap;
+    if (el.btnEditorStore) el.btnEditorStore.onclick = storeEditorMap;
+    if (el.editorMapName) el.editorMapName.addEventListener('input', function () { if (app.editor) app.editor.mapName = el.editorMapName.value.trim().slice(0, 16); });
+    if (el.setupMapLibrary) el.setupMapLibrary.addEventListener('click', function (e) {
+      var ld = e.target.closest('[data-map-load]');
+      if (ld) { loadMapFromLibrary(parseInt(ld.getAttribute('data-map-load'), 10)); return; }
+      var dl = e.target.closest('[data-map-del]');
+      if (dl) { deleteMapFromLibrary(parseInt(dl.getAttribute('data-map-del'), 10)); return; }
+    });
     if (el.editorWidth) el.editorWidth.addEventListener('change', function () { if (app.editor) resizeEditor(el.editorWidth.value, app.editor.height); });
     if (el.editorHeight) el.editorHeight.addEventListener('change', function () { if (app.editor) resizeEditor(app.editor.width, el.editorHeight.value); });
     if (el.editorGrid) {
@@ -11796,6 +12410,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       saveCompletedReplay: saveCompletedReplay
       ,maybeDiplomacyPrompt: maybeDiplomacyPrompt
       ,openDiplomacyModal: openDiplomacyModal
+      ,resumeOnlineSaveGame: resumeOnlineSaveGame
     };
   }
 
@@ -12604,6 +13219,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     joiningCode: '',
     joining: false,
     reconnecting: false,
+    resumeSave: null,
     attempts: 0,
     connectTimer: null,
     reconnectTimer: null,
@@ -13180,6 +13796,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     S.hostSeat = 0; S.baseSettings = null; S.clients = {}; S.readySeat = -1;
     clearTakeover(); clearStateTimer(); clearLobbyTimers(); clearStartTimers(); clearSyncTimer(); clearHostHeartbeat();
     S.lastLobby = null; S.startId = null; S.startAcks = {}; S.lastStartId = null;
+    S.resumeSave = null;
     hostResetNet(); S.rtt = null; S.lastPingSent = 0; S.lastPauseRev = 0;
     for (var i = 0; i < conns.length; i++) { try { conns[i].close(); } catch (e) {} }
     if (peer) { try { peer.destroy(); } catch (e) {} }
@@ -13197,6 +13814,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     var f = F();
     if (S.role === 'client' || S.joining) { resetClientSession(); f.app.online = null; }
     if (S.role === 'host') { return; }
+    S.resumeSave = null;
     if (!window.Peer) { f.toast('联机组件未加载，请刷新页面重试。', true); setStatus('联机组件未加载。', true); return; }
     var settings = f.app.settings;
     if (!settings || !settings.seats || !settings.seats.length) { f.toast('请先完成联机设置。', true); return; }
@@ -13221,6 +13839,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     var f = F();
     if (S.role === 'client' || S.joining) { resetClientSession(); f.app.online = null; }
     if (S.role === 'host') return false;
+    S.resumeSave = null;
     if (!window.Peer) { f.toast('联机组件未加载，请刷新页面重试。', true); setStatus('联机组件未加载。', true); return false; }
     // 8 个电脑座位的难度与开局物资倍率由房主在观战设置页逐座位选择。
     var base = makeSpectateSettings();
@@ -13831,6 +14450,50 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
       };
     }
   }
+  function hostResumeSave(rec) {
+    var f = F();
+    if (!rec || !rec.state || rec.state.phase !== 'playing') { f.toast('存档无效或对局已结束。', true); return false; }
+    if (S.role === 'client' || S.joining) { resetClientSession(); f.app.online = null; }
+    if (S.role === 'host') { f.toast('已有联机房间，请先关闭后再继续存档。', true); return false; }
+    if (!window.Peer) { f.toast('联机组件未加载，请刷新页面重试。', true); setStatus('联机组件未加载。', true); return false; }
+    var st = rec.state, settings = clone(rec.settings || {});
+    var baseSeats = st.players.map(function (p, i) {
+      var old = (rec.settings && rec.settings.seats && rec.settings.seats[i]) || {};
+      var human = p.alive !== false && p.kind === 'human';
+      var nm = rec.mode === 'history' ? (p.ruler || p.name || ('玩家' + (i + 1))) : (p.name || ('玩家' + (i + 1)));
+      return {
+        kind: human ? 'human' : 'ai',
+        level: p.level || 'normal',
+        name: p.name || nm,
+        boost: old.boost || 1,
+        color: p.color || old.color || COLORS[i % COLORS.length],
+        ruler: p.ruler || null,
+        nickname: p.ruler || null
+      };
+    });
+    var hs = Number(rec.hostSeat);
+    if (!(st.players[hs] && st.players[hs].alive !== false && st.players[hs].kind === 'human')) {
+      hs = -1;
+      for (var i = 0; i < st.players.length; i++) { if (st.players[i].alive !== false && st.players[i].kind === 'human') { hs = i; break; } }
+    }
+    if (hs < 0) { f.toast('存档中没有存活的人类座位，无法联机继续。', true); return false; }
+    var claimable = 0;
+    for (var j = 0; j < baseSeats.length; j++) if (baseSeats[j].kind === 'human') claimable++;
+    if (claimable < 1) { f.toast('存档中没有可联机的人类座位。', true); return false; }
+    settings.mode = rec.mode === 'history' ? 'history' : 'normal';
+    settings.hostSeat = hs;
+    settings.seats = baseSeats;
+    settings.spectate = false;
+    settings.width = st.width; settings.height = st.height;
+    if (rec.mode === 'history') { settings.scenarioId = st.scenarioId || settings.scenarioId; }
+    S.role = 'host'; S.baseSettings = settings; S.hostSeat = hs; S.readySeat = -1;
+    S.clients = {}; S.lobbyTimers = {}; S.roomCode = null; S.hostPeerId = null; S.creating = true;
+    S.resumeSave = clone(rec);
+    f.app.setupContext = 'local';
+    f.toast('正在创建房间…');
+    createHostPeer(0);
+    return true;
+  }
   function hostStartGame() {
     var f = F();
     if (S.role !== 'host' || !S.baseSettings) return;
@@ -13838,6 +14501,23 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     for (var cid in S.clients) {
       var c = S.clients[cid];
       if (!c || !isOpen(c.conn)) delete S.clients[cid];
+    }
+    if (S.resumeSave) {
+      var rr = S.resumeSave; S.resumeSave = null;
+      var clist = [];
+      for (var rid in S.clients) {
+        var rc = S.clients[rid];
+        if (rc && rc.seat != null && isOpen(rc.conn)) clist.push({ seat: rc.seat, name: rc.name || '' });
+      }
+      try {
+        if (!f.resumeOnlineSaveGame || f.resumeOnlineSaveGame(rr, S.hostSeat, clist)) return;
+        S.resumeSave = rr;
+        f.toast('继续存档失败：存档状态无效。', true);
+      } catch (e) {
+        S.resumeSave = rr;
+        f.toast('继续存档失败：' + ((e && e.message) || '未知错误'), true);
+      }
+      return;
     }
     var base = S.baseSettings;
     var hist = base.mode === 'history';
@@ -14519,6 +15199,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GameCore;
     showOnlineEntry: showOnlineEntry,
     hostCreateFromSetup: hostCreateFromSetup,
     hostCreateSpectate: hostCreateSpectate,
+    hostResumeSave: hostResumeSave,
     onHostPause: onHostPause,
     onHostSpeed: onHostSpeed,
     onHostGameStart: onHostGameStart,
